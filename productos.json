@@ -973,5 +973,20 @@
         "descripcion": "PRECIO ESTIMADO EN MXN. Verificar variante, proveedor y precio antes de vender.",
         "imagen": "",
         "activo": false
+    },
+    {
+        "id": "a0a6eed2af824e958f49de591bbb55fb",
+        "codigo": "SK-001",
+        "nombre": "cargador",
+        "categoria": "Accesorios",
+        "marca": "HP",
+        "costo": 1000.0,
+        "precio": 1500.0,
+        "stock": 10,
+        "minimo": 1,
+        "proveedor": "Hp",
+        "descripcion": "Cargador marca HP para computadora",
+        "imagen": "690b14078193410fb9a406570aa1a032.jpg",
+        "activo": true
     }
 ]

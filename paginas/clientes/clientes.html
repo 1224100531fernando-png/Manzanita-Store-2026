@@ -1,643 +1,302 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gestión de clientes | Manzanita Store</title>
-
-<link rel="stylesheet" href="/static/clientes/clientes.css">
-
+<title>Clientes | Manzanita Store</title>
+<link rel="stylesheet" href="../../css/navegacion.css">
+<link rel="stylesheet" href="../../css/tema-verde.css">
 <style>
-:root {
-    --verde: #183d32;
-    --medio: #326b43;
-    --limon: #a3d900;
-    --boton: #75ad16;
-    --fondo: #f3f6f1;
-    --texto: #26352c;
-    --gris: #78827a;
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f5;color:#173f32;font-family:Arial,sans-serif}
+header{background:#173f32;color:white;padding:17px 5%}
+header .barra{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+header a{color:white;text-decoration:none;font-size:13px}
+header strong{font-size:19px}
+main{max-width:1200px;margin:30px auto;padding:0 22px}
+.encabezado{text-align:center;margin-bottom:25px}
+.encabezado h1{font-size:22px;margin:0 0 8px}
+.encabezado p{font-size:13px;color:#64766b;margin:0}
+.herramientas{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+input,select{height:39px;padding:0 12px;border:1px solid #c2dbc9;border-radius:9px;background:white;color:#173f32;font-size:13px}
+#buscarCliente{width:250px;max-width:100%}
+.btn{height:39px;padding:0 14px;border:1px solid #c2dbc9;border-radius:9px;background:white;color:#173f32;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.btn:hover{background:#edf5ef}
+.btn.primary{background:#173f32;border-color:#173f32;color:white}
+.btn.primary:hover{background:#28614b}
+.grid-clientes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cliente-card{background:#dceee1;border:1px solid #c2dbc9;border-radius:13px;padding:18px;min-width:0}
+.avatar{width:43px;height:43px;border-radius:50%;background:#173f32;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:13px}
+.cliente-card h2{font-size:16px;margin:0 0 14px;overflow-wrap:anywhere}
+.dato{margin:9px 0;font-size:13px;overflow-wrap:anywhere}
+.dato b{display:block;font-size:11px;color:#526d5b;margin-bottom:4px}
+.estado{display:inline-block;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700;background:#c6e7cf;color:#176339}
+.estado.inactivo{background:#e2e7e3;color:#58675e}
+.acciones{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.vacio{text-align:center;padding:50px 20px;background:#dceee1;border:1px solid #c2dbc9;border-radius:13px}
+.vacio h2{font-size:18px}
+.vacio p{font-size:13px;color:#526d5b}
+.pie{text-align:center;font-size:12px;color:#64766b;margin-top:25px}
+[hidden]{display:none!important}
+@media(max-width:1050px){.grid-clientes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){.grid-clientes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid-clientes{grid-template-columns:1fr}main{padding:0 14px}.herramientas{flex-direction:column}.herramientas>*{width:100%!important}}
+</style>
+<style id="ajustes-finales-clientes">
+.volver-inicio{
+  display:inline-flex;
+  align-items:center;
+  padding:8px 13px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  color:white;
 }
-
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: "Segoe UI", Arial, sans-serif;
-    min-height: 100vh;
+.volver-inicio:hover{background:rgba(255,255,255,.12)}
+.modal-fondo{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
 }
-
-.topbar {
-    background: var(--verde);
-    color: white;
-    padding: 18px 0;
-    box-shadow: 0 4px 15px rgba(24,61,50,.12);
+.modal-fondo[hidden]{display:none!important}
+.modal-cliente{
+  width:100%;
+  max-width:480px;
+  max-height:82vh;
+  overflow-y:auto;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 20px 60px rgba(0,0,0,.22);
 }
-
-.topinner {
-    max-width: 1280px;
-    margin: auto;
-    padding: 0 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
+.modal-cabecera{
+  background:#173f32;
+  color:white;
+  padding:17px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-
-.brand {
-    color: white;
-    font-size: 21px;
-    font-weight: 750;
-    line-height: 1.4;
+.modal-cabecera h2{margin:0;font-size:17px}
+.modal-cerrar{
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:25px;
+  cursor:pointer;
 }
-
-.brand small {
-    display: block;
-    margin-top: 4px;
-    color: #b6cfbe;
-    font-size: 12px;
-    font-weight: 400;
+.modal-contenido{padding:20px}
+.modal-dato{
+  padding:11px 0;
+  border-bottom:1px solid #e4ebe6;
+  font-size:14px;
+  overflow-wrap:anywhere;
 }
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 12px 20px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: white;
-    color: var(--medio);
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: .2s;
+.modal-dato b{
+  display:block;
+  color:#52705e;
+  font-size:12px;
+  margin-bottom:5px;
 }
-
-.btn:hover {
-    background: #eff8dc;
-    border-color: var(--boton);
-    color: var(--verde);
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.btn-inicio {
-    background: var(--medio);
-    border: 1px solid rgba(255,255,255,.25);
-    color: white;
-}
-
-.btn-inicio:hover {
-    background: var(--boton);
-    color: white;
-}
-
-.btn-salir {
-    border: 1px solid rgba(255,255,255,.25);
-    background: transparent;
-    color: white;
-}
-
-.btn-salir:hover {
-    background: var(--medio);
-    color: white;
-}
-
-.container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 38px 25px;
-}
-
-.heading { margin-bottom: 28px; }
-
-.eyebrow {
-    color: var(--boton);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.heading h1 {
-    margin: 9px 0;
-    color: var(--verde);
-    font-size: 34px;
-    font-weight: 800;
-    line-height: 1.3;
-}
-
-.muted { color: var(--gris); }
-
-.heading p {
-    margin-top: 8px;
-    color: var(--gris);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.welcome {
-    background: linear-gradient(115deg, var(--verde), var(--medio));
-    border-radius: 19px;
-    padding: 30px 35px;
-    margin-bottom: 28px;
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.welcome::after {
-    content: "👥";
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 90px;
-    opacity: .15;
-}
-
-.welcome small {
-    display: block;
-    color: var(--limon);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 3px;
-}
-
-.welcome h2 {
-    position: relative;
-    z-index: 1;
-    margin: 10px 0;
-    color: white;
-    font-size: 24px;
-    font-weight: 750;
-}
-
-.welcome p {
-    position: relative;
-    z-index: 1;
-    color: #d8e7dc;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 20px;
-    margin-bottom: 30px;
-}
-
-.card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.card.stat {
-    padding: 25px;
-    border-radius: 17px;
-}
-
-.stat-head {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-}
-
-.stat-icon {
-    display: grid;
-    place-items: center;
-    width: 58px;
-    height: 58px;
-    min-width: 58px;
-    border-radius: 15px;
-    background: #eff8dc;
-    font-size: 27px;
-}
-
-.stat:nth-child(2) .stat-icon { background: #e4f3e9; }
-.stat:nth-child(3) .stat-icon { background: #fee2e2; }
-
-.stat-label {
-    color: var(--gris);
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.stat .value {
-    margin: 0;
-    color: var(--verde);
-    font-size: 30px;
-    font-weight: 800;
-}
-
-.stat .value.green { color: #159447; }
-.stat .value.red { color: #c43b3b; }
-
-.clientes-card {
-    overflow: hidden;
-    padding: 0;
-}
-
-.tabla-heading {
-    padding: 25px 27px;
-    border-bottom: 1px solid #edf1eb;
-}
-
-.tabla-heading h2 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 19px;
-    font-weight: 750;
-}
-
-.tabla-heading p {
-    margin: 7px 0 0;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-.toolbar {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding: 23px 27px;
-    border-bottom: 1px solid #edf1eb;
-}
-
-.field {
-    padding: 14px 17px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: #fbfcfa;
-    color: var(--texto);
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-}
-
-.field:focus {
-    border-color: var(--boton);
-    box-shadow: 0 0 0 3px rgba(117,173,22,.12);
-}
-
-.field.search {
-    flex: 1;
-    min-width: 220px;
-}
-
-#filtroEstado { min-width: 190px; }
-
-#btnLimpiar {
-    background: var(--verde);
-    border-color: var(--verde);
-    color: white;
-}
-
-#btnLimpiar:hover {
-    background: var(--medio);
-}
-
-.table-wrap {
-    overflow-x: auto;
-    width: 100%;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    text-align: left;
-}
-
-thead { background: #f5f8f3; }
-
-th {
-    padding: 18px 21px;
-    background: #f5f8f3;
-    color: #718177;
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-td {
-    padding: 19px 21px;
-    border-top: 1px solid #eef2ed;
-    color: var(--texto);
-    font-size: 14px;
-    vertical-align: middle;
-}
-
-tbody tr:hover { background: #f7faf4; }
-tbody td:first-child {
-    color: var(--verde);
-    font-weight: 700;
-}
-
-.badge {
-    display: inline-block;
-    padding: 7px 13px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.badge.activo {
-    background: #e4f7e7;
-    color: #16813a;
-}
-
-.badge.inactivo {
-    background: #fee2e2;
-    color: #b91c1c;
-}
-
-td a {
-    color: #548b1a;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-td a:hover { text-decoration: underline; }
-
-.empty {
-    text-align: center;
-    padding: 45px 25px;
-    border-top: 1px solid #eef2ed;
-    background: white;
-}
-
-.empty .emoji {
-    font-size: 48px;
-    margin-bottom: 13px;
-}
-
-.empty h2 {
-    margin: 10px 0;
-    color: var(--verde);
-    font-size: 21px;
-    font-weight: 750;
-}
-
-.empty p {
-    margin: 10px 0;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.foot {
-    padding: 18px 27px;
-    border-top: 1px solid #edf1eb;
-    color: var(--gris);
-    font-size: 12px;
-}
-
-.foot strong { color: var(--verde); }
-
-.footer {
-    padding: 25px;
-    text-align: center;
-    color: #929b93;
-    font-size: 12px;
-}
-
-@media(max-width: 900px) {
-    .stats { grid-template-columns: 1fr; }
-}
-
-@media(max-width: 650px) {
-    .container { padding: 25px 15px; }
-    .heading h1 { font-size: 28px; }
-    .welcome { padding: 25px; }
-    .welcome::after { display: none; }
-    .toolbar {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .field.search, #filtroEstado, #btnLimpiar {
-        width: 100%;
-        min-width: 0;
-    }
-}
-
-@media(max-width: 480px) {
-    .topinner { padding: 0 12px; }
-    .header-actions { gap: 7px; }
-    .btn-inicio, .btn-salir {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-    .brand { font-size: 17px; }
+.modal-pie{
+  padding:15px 20px;
+  display:flex;
+  justify-content:flex-end;
+  background:#f4f7f5;
 }
 </style>
-
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
+<style id="inicio-clientes-definitivo">
+.volver-inicio,
+.boton-inicio,
+header a[href="/dashboard"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 15px !important;
+    background: #ffffff !important;
+    color: #173f32 !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
 }
-
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
-}
-
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
+.volver-inicio:hover,
+.boton-inicio:hover,
+header a[href="/dashboard"]:hover {
+    background: #e7f0e9 !important;
 }
 </style>
-
 </head>
-
 <body>
-
-<header class="topbar">
-    <div class="topinner">
-        <div class="brand">
-            🍏 Manzanita Store
-            <small>Sistema de gestión</small>
-        </div>
-
-        <div class="header-actions">
-            <a href=/dashboard class=btn primary>↩ Regresar al menú</a>
-        </div>
-    </div>
+<header>
+  <div class="barra">
+    <strong>🍏 Manzanita Store</strong>
+    <a href="/dashboard" class="volver-inicio">Volver al inicio</a>
+  </div>
 </header>
 
-<main class="container">
+<main>
+  <div class="encabezado">
+    <h1>Gestión de clientes</h1>
+    <p>Consulta y administra los clientes registrados.</p>
+  </div>
 
-    <div class="heading">
-        <div>
-            <div class="eyebrow">ADMINISTRACIÓN / CLIENTES</div>
-            <h1>Gestión de Clientes</h1>
-            <p class="muted">
-                Consulta los clientes que se registran en Manzanita Store.
-            </p>
-        </div>
-    </div>
+  <div class="herramientas">
+    <input id="buscarCliente" type="search" placeholder="Buscar cliente..." autocomplete="off">
+    <select id="filtroEstado">
+      <option value="todos">Todos los estados</option>
+      <option value="activo">Activos</option>
+      <option value="inactivo">Inactivos</option>
+    </select>
+    <button class="btn" id="btnLimpiar" type="button">Limpiar</button>
+    <a class="btn primary" href="{{ url_for('registro_cliente') }}">+ Nuevo cliente</a>
+  </div>
 
-    <section class="welcome">
-        <small>CONTROL DE CLIENTES</small>
-        <h2>Administración de clientes</h2>
-        <p>
-            Consulta los clientes registrados desde la tienda,
-            revisa sus estados y su información desde un solo lugar.
-        </p>
-    </section>
+  <section class="grid-clientes" id="listaClientes">
+    {% for cliente in clientes|sort(attribute='nombre', case_sensitive=false) %}
+    <article class="cliente-card" data-estado="{{ cliente.estado|default('activo')|lower }}" data-busqueda="{{ ((cliente.nombre|default('')) ~ ' ' ~ (cliente.telefono|default('')) ~ ' ' ~ (cliente.correo|default('')))|lower }}">
+      <div class="avatar">{{ cliente.nombre|default('?')|trim|first|upper }}</div>
+      <h2>{{ cliente.nombre|default('Sin nombre', true) }}</h2>
+      <div class="dato"><b>Teléfono</b>{{ cliente.telefono|default('No registrado', true) }}</div>
+      <div class="dato"><b>Correo</b>{{ cliente.correo|default('No registrado', true) }}</div>
+      <div class="dato">
+        <b>Estado</b>
+        <span class="estado {% if cliente.estado == 'inactivo' %}inactivo{% endif %}">
+          {{ cliente.estado|default('activo')|capitalize }}
+        </span>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn primary ver-detalle" data-nombre="{{ cliente.nombre|default('Sin nombre', true)|e }}" data-telefono="{{ cliente.telefono|default('No registrado', true)|e }}" data-correo="{{ cliente.correo|default('No registrado', true)|e }}" data-estado="{{ cliente.estado|default('activo')|e }}" data-fecha="{{ cliente.fecha|default('No registrada', true)|e }}">Ver detalles</button>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
 
-    <section class="stats">
+  <div class="vacio" id="sinClientes" hidden>
+    <h2 id="mensajeVacioTitulo">No hay clientes registrados</h2>
+    <p id="mensajeVacioTexto">Cuando registres un cliente, aparecerá aquí.</p>
+    <a id="enlacePrimerCliente" class="btn primary" href="{{ url_for('registro_cliente') }}">+ Registrar cliente</a>
+  </div>
 
-        <div class="card stat">
-            <div class="stat-head">
-                <div class="stat-icon">👥</div>
-                <div>
-                    <div class="stat-label">Total de clientes</div>
-                    <div id="totalClientes" class="value">{{ clientes|length }}</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card stat">
-            <div class="stat-head">
-                <div class="stat-icon">✅</div>
-                <div>
-                    <div class="stat-label">Clientes activos</div>
-                    <div id="clientesActivos" class="value green">
-                        {{ clientes|selectattr("estado", "equalto", "activo")|list|length }}
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card stat">
-            <div class="stat-head">
-                <div class="stat-icon">⛔</div>
-                <div>
-                    <div class="stat-label">Clientes inactivos</div>
-                    <div id="clientesInactivos" class="value red">
-                        {{ clientes|selectattr("estado", "equalto", "inactivo")|list|length }}
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="card clientes-card">
-
-        <div class="tabla-heading">
-            <h2>Listado de clientes</h2>
-            <p>
-                Los datos se obtienen directamente de las cuentas registradas.
-            </p>
-        </div>
-
-        <div class="toolbar">
-            <input
-                id="buscarCliente"
-                class="field search"
-                type="search"
-                placeholder="Buscar por nombre, teléfono o correo...">
-
-            <select id="filtroEstado" class="field">
-                <option value="todos">Todos los estados</option>
-                <option value="activo">Activos</option>
-                <option value="inactivo">Inactivos</option>
-            </select>
-
-            <button id="btnLimpiar" class="btn" type="button">
-                Limpiar
-            </button>
-        </div>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Cliente</th>
-                        <th>Teléfono</th>
-                        <th>Correo</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tablaClientes">
-                    {% for cliente in clientes %}
-                    <tr data-estado="{{ cliente.estado }}">
-                        <td>{{ cliente.nombre }}</td>
-                        <td>{{ cliente.telefono or "No registrado" }}</td>
-                        <td>{{ cliente.correo or "No registrado" }}</td>
-                        <td>
-                            <span class="badge {{ cliente.estado }}">
-                                {{ "Activo" if cliente.estado == "activo" else "Inactivo" }}
-                            </span>
-                        </td>
-                        <td>
-                            <a href="{{ url_for('detalle_cliente', id=cliente.id) }}">
-                                Ver detalles
-                            </a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-
-        <div id="sinResultados" class="empty"
-             {% if clientes %}hidden{% endif %}>
-            <div class="emoji">👥</div>
-            <h2 id="tituloVacio">
-                {% if clientes %}
-                    No se encontraron clientes
-                {% else %}
-                    Aún no hay clientes registrados
-                {% endif %}
-            </h2>
-            <p id="mensajeVacio" class="muted">
-                {% if clientes %}
-                    Prueba otra búsqueda o cambia el filtro.
-                {% else %}
-                    Los clientes aparecerán aquí cuando creen una cuenta en la tienda.
-                {% endif %}
-            </p>
-        </div>
-
-        <div class="foot">
-            Mostrando
-            <strong id="resultadosBusqueda">{{ clientes|length }}</strong>
-            clientes
-        </div>
-
-    </section>
-
+  <p class="pie">Mostrando <span id="resultadosBusqueda">0</span> de <span id="totalClientes">0</span> clientes</p>
 </main>
 
-<footer class="footer">
-    Manzanita Store · 2026
-</footer>
+<script>
+const buscador = document.getElementById('buscarCliente');
+const filtro = document.getElementById('filtroEstado');
+const tarjetas = [...document.querySelectorAll('.cliente-card')];
+const vacio = document.getElementById('sinClientes');
 
-<script src="/static/clientes/clientes.js"></script>
+function normalizar(texto) {
+  return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
 
+function actualizarClientes() {
+  const busqueda = normalizar(buscador.value);
+  let visibles = 0;
+
+  tarjetas.forEach(tarjeta => {
+    const coincideTexto = normalizar(tarjeta.dataset.busqueda).includes(busqueda);
+    const coincideEstado = filtro.value === 'todos' || tarjeta.dataset.estado === filtro.value;
+    const mostrar = coincideTexto && coincideEstado;
+    tarjeta.hidden = !mostrar;
+    if (mostrar) visibles++;
+  });
+
+  document.getElementById('resultadosBusqueda').textContent = visibles;
+  document.getElementById('totalClientes').textContent = tarjetas.length;
+
+  vacio.hidden = visibles !== 0;
+
+  document.getElementById('mensajeVacioTitulo').textContent =
+    tarjetas.length ? 'No se encontraron clientes' : 'No hay clientes registrados';
+
+  document.getElementById('mensajeVacioTexto').textContent =
+    tarjetas.length ? 'Prueba con otra búsqueda o filtro.' : 'Cuando registres un cliente, aparecerá aquí.';
+
+  document.getElementById('enlacePrimerCliente').hidden = tarjetas.length !== 0;
+}
+
+buscador.addEventListener('input', actualizarClientes);
+filtro.addEventListener('change', actualizarClientes);
+
+document.getElementById('btnLimpiar').addEventListener('click', () => {
+  buscador.value = '';
+  filtro.value = 'todos';
+  actualizarClientes();
+  buscador.focus();
+});
+
+actualizarClientes();
+</script>
+<script src="../../js/acceso.js"></script>
+<script src="../../js/navegacion.js"></script>
+<div id="modalDetalleCliente" class="modal-fondo" hidden>
+  <div class="modal-cliente" role="dialog" aria-modal="true" aria-labelledby="tituloDetalle">
+    <div class="modal-cabecera">
+      <h2 id="tituloDetalle">Detalles del cliente</h2>
+      <button type="button" class="modal-cerrar" id="cerrarDetalleX" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-contenido">
+      <div class="modal-dato"><b>Nombre completo</b><span id="detalleNombre"></span></div>
+      <div class="modal-dato"><b>Teléfono</b><span id="detalleTelefono"></span></div>
+      <div class="modal-dato"><b>Correo electrónico</b><span id="detalleCorreo"></span></div>
+      <div class="modal-dato"><b>Estado</b><span id="detalleEstado"></span></div>
+      <div class="modal-dato"><b>Fecha de registro</b><span id="detalleFecha"></span></div>
+    </div>
+    <div class="modal-pie">
+      <button type="button" class="btn primary" id="cerrarDetalle">Regresar a clientes</button>
+    </div>
+  </div>
+</div>
+
+<script id="script-detalles-clientes">
+(function(){
+  const modal = document.getElementById('modalDetalleCliente');
+  const cerrar = document.getElementById('cerrarDetalle');
+  const cerrarX = document.getElementById('cerrarDetalleX');
+  let botonAnterior = null;
+
+  document.querySelectorAll('.ver-detalle').forEach(boton => {
+    boton.addEventListener('click', () => {
+      botonAnterior = boton;
+      document.getElementById('detalleNombre').textContent = boton.dataset.nombre;
+      document.getElementById('detalleTelefono').textContent = boton.dataset.telefono;
+      document.getElementById('detalleCorreo').textContent = boton.dataset.correo;
+      document.getElementById('detalleEstado').textContent = boton.dataset.estado;
+      document.getElementById('detalleFecha').textContent = boton.dataset.fecha;
+      modal.hidden = false;
+      cerrarX.focus();
+    });
+  });
+
+  function cerrarModal(){
+    modal.hidden = true;
+    if(botonAnterior) botonAnterior.focus();
+  }
+
+  cerrar.addEventListener('click', cerrarModal);
+  cerrarX.addEventListener('click', cerrarModal);
+
+  modal.addEventListener('click', e => {
+    if(e.target === modal) cerrarModal();
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && !modal.hidden) cerrarModal();
+  });
+})();
+</script>
 </body>
 </html>
 

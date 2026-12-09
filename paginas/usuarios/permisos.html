@@ -1,409 +1,134 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Roles y permisos | Manzanita Store</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-<style id="manzanita-permisos-profesional">
-:root {
-    --ms-verde: #14532d;
-    --ms-verde-claro: #166534;
-    --ms-fondo: #f3f7f5;
-    --ms-borde: #dce8df;
-}
-
-body {
-    background-color: var(--ms-fondo) !important;
-    color: #17352a !important;
-}
-
-/* Encabezado principal */
-header {
-    background: #123d2e !important;
-    border-bottom: 1px solid #245d46 !important;
-}
-
-header h1,
-header h2,
-header p,
-header span {
-    color: #ffffff !important;
-}
-
-/* Boton regresar */
-header a[href] {
-    background: #176847 !important;
-    color: #ffffff !important;
-    border-color: #176847 !important;
-    border-radius: 10px !important;
-}
-
-header a[href]:hover {
-    background: #14532d !important;
-}
-
-/* Titulos */
-main h1,
-main h2,
-main h3 {
-    color: #123d2e !important;
-}
-
-/* Tarjetas y contenedores */
-main section,
-main article {
-    border-color: var(--ms-borde) !important;
-}
-
-/* Tabla de permisos */
-table {
-    border-collapse: collapse;
-}
-
-thead {
-    background: #e8f2ec !important;
-}
-
-thead th {
-    color: #14532d !important;
-}
-
-tbody tr:hover {
-    background: #f2faf5 !important;
-}
-
-/* Controles */
-button,
-input,
-select {
-    accent-color: #15803d;
-}
-
-button[type="submit"] {
-    background: var(--ms-verde) !important;
-    color: #ffffff !important;
-    border-radius: 10px !important;
-}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roles y permisos | Manzanita Store</title>
+<style>
+:root{--verde:#174b37;--verde2:#23734d;--fondo:#f5f8f6;--borde:#dce8df;--texto:#1c3329;--gris:#6a7b71;--suave:#e8f3ec}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto)}
+.barra{background:#123e2e;color:white}.barra-contenido{max-width:1150px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.marca{font-weight:700;font-size:19px}
+.volver{color:#174b37;background:white;text-decoration:none;border:1px solid #dce8df;border-radius:9px;padding:11px 17px;font-size:13px;font-weight:700;transition:background .2s}.volver:hover{background:#edf6ef}
+main{max-width:1150px;margin:35px auto;padding:0 24px}.ruta{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--verde2);margin:0 0 10px}h1{font-size:30px;margin:0 0 10px;color:var(--verde)}.subtitulo{color:var(--gris);font-size:14px;margin:0 0 28px}
+.panel{background:white;border:1px solid var(--borde);border-radius:15px;padding:27px;box-shadow:0 4px 16px rgba(20,58,37,.035)}.panel h2{font-size:18px;margin:0 0 19px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.rol{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid var(--borde);border-radius:12px;background:#fff;padding:22px;cursor:pointer;color:var(--texto);font:inherit;transition:border-color .2s,background .2s,transform .2s}.rol:hover,.rol:focus-visible{background:#f3f9f5;border-color:#94c5a6;transform:translateY(-1px);outline:none}.rol strong{display:block;font-size:16px;margin-bottom:7px}.rol small{display:block;color:var(--gris);font-size:13px}.rol .flecha{color:var(--verde2);font-size:21px}.nota{margin:20px 0 0;color:var(--gris);font-size:12px;line-height:1.5}footer{text-align:center;color:var(--gris);font-size:12px;padding:25px}
+/* Modal compacto con desplazamiento exclusivo en la lista */
+.modal-fondo[hidden]{display:none}.modal-fondo{position:fixed;inset:0;z-index:1000;background:rgba(18,38,29,.27);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:22px}
+.modal{width:min(100%,720px);max-height:min(790px,calc(100dvh - 44px));background:#fff;border:1px solid #d5e5d9;border-radius:22px;box-shadow:0 24px 65px rgba(17,42,30,.23);display:flex;flex-direction:column;overflow:hidden}
+.modal-encabezado{background:linear-gradient(115deg,#173e30 0%,#184b37 68%,#4e886c 100%);color:#fff;padding:27px 32px 25px;position:relative;flex:none}.modal-ruta{font-size:12px;font-weight:700;letter-spacing:1.2px;color:#b7e0c5;margin:0 55px 11px 0}.modal-encabezado h2{font-size:26px;margin:0 45px 8px 0;line-height:1.2}.modal-descripcion{font-size:14px;line-height:1.5;margin:0 40px 0 0;color:#f0f7f2}.cerrar-x{position:absolute;top:22px;right:24px;border:0;border-radius:11px;background:#fff;color:#163d2d;width:43px;height:43px;font-size:26px;line-height:1;cursor:pointer}.cerrar-x:hover{background:#e9f5ed}
+.modal-cuerpo{padding:24px 32px 8px;display:flex;flex-direction:column;min-height:0;flex:1}.busqueda{width:100%;padding:13px 15px;border:1px solid #d3e0d7;border-radius:10px;font-size:14px;flex:none;margin-bottom:14px}.busqueda:focus{outline:2px solid #a7cfb3;outline-offset:1px}.lista-permisos{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:5px}.permiso{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 2px;border-bottom:1px solid #e7ede8}.permiso:last-child{border-bottom:0}.permiso strong{display:block;font-size:14px;margin-bottom:5px}.permiso small{display:block;font-size:12px;color:var(--gris);line-height:1.5}.estado{flex:none;font-size:12px;font-weight:700;border-radius:15px;padding:7px 11px;white-space:nowrap}.estado.si{color:#1b693b;background:#e7f4e8}.estado.no{color:#69776e;background:#eef1ee}.vacio{font-size:13px;color:var(--gris);padding:16px 0}.vacio[hidden]{display:none}
+.modal-pie{padding:17px 32px 21px;border-top:1px solid #e4ebe5;display:flex;justify-content:flex-end;flex:none;background:white}.btn-volver{background:white;color:#174b37;border:1px solid #cddbd1;border-radius:10px;padding:12px 20px;font-size:13px;font-weight:700;cursor:pointer}.btn-volver:hover{background:#f0f7f2}body.modal-abierto{overflow:hidden}
+@media(max-width:650px){.roles{grid-template-columns:1fr}.panel{padding:20px}.rol{padding:18px}main{padding:0 15px;margin-top:25px}h1{font-size:26px}.barra-contenido{padding:15px;gap:8px}.marca{font-size:16px}.volver{font-size:12px;padding:10px}.modal-fondo{padding:12px}.modal{max-height:calc(100dvh - 24px);border-radius:17px}.modal-encabezado{padding:22px 20px}.modal-encabezado h2{font-size:22px}.cerrar-x{right:16px;top:17px;width:39px;height:39px}.modal-cuerpo{padding:18px 20px 7px}.modal-pie{padding:14px 20px}.permiso{gap:10px}.estado{font-size:11px;padding:6px 8px}}
 </style>
-
-
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
-}
-
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
-}
-
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
-}
-</style>
-
 </head>
-
-<body class="min-h-screen bg-slate-100 text-slate-800">
-
-    <!-- ENCABEZADO -->
-    <header class="bg-slate-950 text-white shadow-lg">
-        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
-
-            <div>
-                <h1 class="text-2xl font-bold">
-                    <span class="text-blue-400">Manzanita</span> Store
-                </h1>
-
-                <p class="mt-1 text-sm text-slate-300">
-                    Administración del sistema
-                </p>
-            </div>
-
-            <a href="{{ url_for('usuarios') }}"
-               class="inline-flex items-center justify-center rounded-lg bg-slate-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-600">
-                ← Regresar a usuarios
-            </a>
-
-        </div>
-    </header>
-
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="mx-auto max-w-7xl px-6 py-10">
-
-        <!-- TITULO -->
-        <section class="mb-8">
-
-            <p class="text-sm font-semibold uppercase tracking-wider text-blue-600">
-                Seguridad
-            </p>
-
-            <h2 class="mt-2 text-3xl font-bold text-slate-900">
-                Roles y permisos
-            </h2>
-
-            <p class="mt-2 max-w-3xl text-slate-600">
-                Consulta los permisos asignados a cada tipo de usuario
-                dentro del sistema Manzanita Store.
-            </p>
-
-        </section>
-
-
-        <!-- TARJETAS DE ROLES -->
-        <section class="mb-8 grid gap-5 md:grid-cols-3">
-
-            <!-- ADMINISTRADOR -->
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-
-                <h3 class="mb-3 font-bold text-slate-900">
-                    Administrador
-                </h3>
-
-                <p class="text-sm leading-6 text-slate-600">
-                    Tiene acceso a todos los módulos y puede administrar
-                    usuarios, permisos y operaciones del sistema.
-                </p>
-
-            </div>
-
-
-            <!-- VENDEDOR -->
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-
-                <h3 class="mb-3 font-bold text-slate-900">
-                    Vendedor
-                </h3>
-
-                <p class="text-sm leading-6 text-slate-600">
-                    Puede consultar y gestionar clientes, consultar inventario
-                    y registrar ventas.
-                </p>
-
-            </div>
-
-
-            <!-- TECNICO -->
-            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-
-                <h3 class="mb-3 font-bold text-slate-900">
-                    Técnico
-                </h3>
-
-                <p class="text-sm leading-6 text-slate-600">
-                    Puede consultar clientes y gestionar reparaciones
-                    y tickets de soporte.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- TABLA DE PERMISOS -->
-        <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
-            <div class="border-b border-slate-200 px-6 py-5">
-
-                <h3 class="text-lg font-bold text-slate-900">
-                    Matriz de permisos
-                </h3>
-
-                <p class="mt-1 text-sm text-slate-500">
-                    Acceso permitido a los módulos según el rol del usuario.
-                </p>
-
-            </div>
-
-
-            <div class="overflow-x-auto">
-
-                <table class="w-full min-w-[650px] text-left text-sm">
-
-                    <thead class="bg-slate-100 text-slate-700">
-
-                        <tr>
-                            <th class="px-6 py-4 font-bold">
-                                Permiso o módulo
-                            </th>
-
-                            <th class="px-6 py-4 text-center font-bold">
-                                Administrador
-                            </th>
-
-                            <th class="px-6 py-4 text-center font-bold">
-                                Vendedor
-                            </th>
-
-                            <th class="px-6 py-4 text-center font-bold">
-                                Técnico
-                            </th>
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody class="divide-y divide-slate-200">
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Gestionar usuarios
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                        </tr>
-
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Consultar clientes
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                        </tr>
-
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Registrar y editar clientes
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                        </tr>
-
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Gestionar reparaciones
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                        </tr>
-
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Gestionar tickets
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                        </tr>
-
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Consultar y gestionar inventario
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                        </tr>
-
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Registrar ventas
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                        </tr>
-
-
-                        <tr class="hover:bg-slate-50">
-                            <td class="px-6 py-4 font-medium">
-                                Consultar reportes
-                            </td>
-
-                            <td class="px-6 py-4 text-center font-bold text-green-600">✓</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                            <td class="px-6 py-4 text-center text-slate-400">—</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-            <!-- LEYENDA -->
-            <div class="border-t border-slate-200 bg-slate-50 px-6 py-4">
-
-                <div class="flex flex-wrap items-center gap-6 text-sm">
-
-                    <span class="flex items-center gap-2">
-                        <span class="font-bold text-green-600">✓</span>
-                        Acceso permitido
-                    </span>
-
-                    <span class="flex items-center gap-2">
-                        <span class="font-bold text-slate-400">—</span>
-                        Sin acceso
-                    </span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- NOTA INFORMATIVA -->
-        <section class="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-5">
-
-            <h3 class="font-bold text-blue-900">
-                Información sobre los permisos
-            </h3>
-
-            <p class="mt-2 text-sm leading-6 text-blue-800">
-                Esta matriz muestra la distribución prevista de accesos
-                para cada rol. Los permisos efectivos dependen de las
-                restricciones configuradas en el servidor mediante Flask.
-                Esta página es informativa y no modifica automáticamente
-                los permisos del sistema.
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <!-- PIE DE PAGINA -->
-    <footer class="mt-10 border-t border-slate-200 bg-white">
-
-        <div class="mx-auto max-w-7xl px-6 py-5 text-center text-sm text-slate-500">
-
-            Manzanita Store © 2026 |
-            Sistema Web de Gestión
-
-        </div>
-
-    </footer>
-
+<body>
+<header class="barra"><div class="barra-contenido"><div class="marca">Manzanita Store</div><a class="volver" href="{{ url_for('usuarios') }}">Regresar a usuarios</a></div></header>
+<main>
+<p class="ruta">SEGURIDAD / CONTROL DE ACCESOS</p>
+<h1>Roles y permisos</h1>
+<p class="subtitulo">Consulta las funciones disponibles para cada perfil del sistema.</p>
+<section class="panel" aria-labelledby="tituloPerfiles">
+<h2 id="tituloPerfiles">Perfiles del sistema</h2>
+<div class="roles">
+<button class="rol" type="button" data-rol="Administrador"><span><strong>Administrador</strong><small>Control general</small></span><span class="flecha" aria-hidden="true">›</span></button>
+<button class="rol" type="button" data-rol="Técnico"><span><strong>Técnico</strong><small>Servicio técnico</small></span><span class="flecha" aria-hidden="true">›</span></button>
+<button class="rol" type="button" data-rol="Vendedor"><span><strong>Vendedor</strong><small>Atención y ventas</small></span><span class="flecha" aria-hidden="true">›</span></button>
+<button class="rol" type="button" data-rol="Cliente"><span><strong>Cliente</strong><small>Consulta personal</small></span><span class="flecha" aria-hidden="true">›</span></button>
+</div>
+<p class="nota">Esta pantalla es informativa. Los permisos no se modifican desde aquí.</p>
+</section>
+</main>
+<footer>Manzanita Store · 2026</footer>
+<div class="modal-fondo" id="fondoPermisos" hidden>
+<section class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal" aria-describedby="descripcionModal">
+<div class="modal-encabezado">
+<p class="modal-ruta">MANZANITA STORE / PERMISOS</p>
+<h2 id="tituloModal">Permisos del Administrador</h2>
+<p class="modal-descripcion" id="descripcionModal"></p>
+<button class="cerrar-x" id="cerrarPermisos" type="button" aria-label="Cerrar ventana">×</button>
+</div>
+<div class="modal-cuerpo">
+<input id="buscarPermiso" class="busqueda" type="search" placeholder="Buscar permiso..." aria-label="Buscar permiso">
+<div class="lista-permisos" id="listaPermisos"></div>
+<p class="vacio" id="sinResultados" hidden>No se encontraron permisos.</p>
+</div>
+<div class="modal-pie"><button class="btn-volver" id="volverRoles" type="button">Volver a roles</button></div>
+</section>
+</div>
+<script>
+// Se conserva la matriz informativa original. Los accesos del Cliente siguen siendo propuestas.
+const catalogo = [
+      {nombre:'Gestionar usuarios',detalle:'Registrar, editar y administrar cuentas del sistema',roles:['Administrador']},
+      {nombre:'Consultar clientes',detalle:'Consultar información de clientes',roles:['Administrador','Técnico','Vendedor']},
+      {nombre:'Registrar y editar clientes',detalle:'Crear y actualizar registros de clientes',roles:['Administrador','Vendedor']},
+      {nombre:'Gestionar reparaciones',detalle:'Registrar y actualizar órdenes de reparación',roles:['Administrador','Técnico']},
+      {nombre:'Gestionar tickets',detalle:'Consultar y dar seguimiento a tickets de soporte',roles:['Administrador','Técnico','Vendedor']},
+      {nombre:'Gestionar inventario',detalle:'Consultar y administrar inventario según el perfil',roles:['Administrador','Técnico','Vendedor']},
+      {nombre:'Registrar ventas',detalle:'Registrar operaciones de venta',roles:['Administrador','Vendedor']},
+      {nombre:'Consultar reportes',detalle:'Consultar reportes administrativos',roles:['Administrador']},
+      {nombre:'Consultar sus propios datos',detalle:'Visualizar únicamente la información de su cuenta',roles:['Cliente']},
+      {nombre:'Consultar sus reparaciones',detalle:'Revisar el estado de sus propias reparaciones',roles:['Cliente']},
+      {nombre:'Consultar sus tickets',detalle:'Consultar sus propios tickets de soporte',roles:['Cliente']}
+    ];
+const descripciones = {
+      'Administrador':'Acceso a la administración y operación general del sistema.',
+      'Técnico':'Acceso al servicio técnico, reparaciones y tickets.',
+      'Vendedor':'Acceso a clientes, inventario, tickets y ventas.',
+      'Cliente':'Consulta exclusiva de sus propios datos, reparaciones y tickets (funciones propuestas).'
+    };
+let rolActual='Administrador';
+let disparadorAnterior=null;
+const fondo=document.getElementById('fondoPermisos');
+const busqueda=document.getElementById('buscarPermiso');
+const lista=document.getElementById('listaPermisos');
+const cerrar=document.getElementById('cerrarPermisos');
+function actualizar(){
+  document.getElementById('tituloModal').textContent='Permisos del '+rolActual;
+  document.getElementById('descripcionModal').textContent=descripciones[rolActual];
+  const texto=busqueda.value.toLocaleLowerCase('es').trim();
+  const resultados=catalogo.filter(p=>(p.nombre+' '+p.detalle).toLocaleLowerCase('es').includes(texto));
+  lista.replaceChildren();
+  for(const p of resultados){
+    const fila=document.createElement('div');fila.className='permiso';
+    const info=document.createElement('div');
+    const nombre=document.createElement('strong');nombre.textContent=p.nombre;
+    const detalle=document.createElement('small');detalle.textContent=p.detalle;
+    info.append(nombre,detalle);
+    const permitido=p.roles.includes(rolActual);
+    const estado=document.createElement('span');estado.className='estado '+(permitido?'si':'no');estado.textContent=permitido?'Permitido':'Restringido';
+    fila.append(info,estado);lista.appendChild(fila);
+  }
+  document.getElementById('sinResultados').hidden=resultados.length>0;
+}
+function abrirPermisos(boton){
+  disparadorAnterior=boton;
+  rolActual=boton.dataset.rol;
+  busqueda.value='';
+  actualizar();
+  fondo.hidden=false;
+  document.body.classList.add('modal-abierto');
+  cerrar.focus();
+}
+function cerrarPermisos(){
+  fondo.hidden=true;
+  document.body.classList.remove('modal-abierto');
+  if(disparadorAnterior)disparadorAnterior.focus();
+}
+document.querySelectorAll('[data-rol]').forEach(b=>b.addEventListener('click',()=>abrirPermisos(b)));
+cerrar.addEventListener('click',cerrarPermisos);
+document.getElementById('volverRoles').addEventListener('click',cerrarPermisos);
+fondo.addEventListener('click',e=>{if(e.target===fondo)cerrarPermisos();});
+document.addEventListener('keydown',e=>{
+  if(fondo.hidden)return;
+  if(e.key==='Escape'){cerrarPermisos();return;}
+  if(e.key==='Tab'){
+    const controles=[cerrar,busqueda,document.getElementById('volverRoles')];
+    const i=controles.indexOf(document.activeElement);
+    if(e.shiftKey&&i===0){e.preventDefault();controles[2].focus();}
+    else if(!e.shiftKey&&i===2){e.preventDefault();controles[0].focus();}
+  }
+});
+busqueda.addEventListener('input',actualizar);
+</script>
 </body>
 </html>

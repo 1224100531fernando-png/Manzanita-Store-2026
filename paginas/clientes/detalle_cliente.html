@@ -2,733 +2,521 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Detalle del cliente | Manzanita Store</title>
-
-<!-- CSS ORIGINAL DE CARLOS -->
-<link rel="stylesheet" href="/static/clientes/clientes.css">
-
-<style>
-:root {
-    --verde: #183d32;
-    --medio: #326b43;
-    --limon: #a3d900;
-    --boton: #75ad16;
-    --fondo: #f3f6f1;
-    --texto: #26352c;
-    --gris: #78827a;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-/* ENCABEZADO */
-
-.topbar {
-    background: var(--verde);
-    color: white;
-    padding: 18px 0;
-    border-bottom: none;
-    box-shadow: 0 4px 15px rgba(24,61,50,.12);
-}
-
-.topinner {
-    max-width: 1280px;
-    margin: auto;
-    padding: 0 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.brand {
-    color: white;
-    font-size: 21px;
-    font-weight: 750;
-    line-height: 1.4;
-}
-
-.brand small {
-    display: block;
-    margin-top: 4px;
-    color: #b6cfbe;
-    font-size: 12px;
-    font-weight: 400;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* BOTONES */
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 12px 20px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: white;
-    color: var(--medio);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.4;
-    text-decoration: none;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.btn:hover {
-    background: #eff8dc;
-    border-color: var(--boton);
-    color: var(--verde);
-}
-
-.btn.primary {
-    background: var(--boton);
-    border-color: var(--boton);
-    color: white;
-}
-
-.btn.primary:hover {
-    background: #608f12;
-    border-color: #608f12;
-    color: white;
-    transform: translateY(-2px);
-}
-
-/* BOTÓN INICIO */
-
-.btn-inicio {
-    background: var(--medio);
-    border: 1px solid rgba(255,255,255,.25);
-    color: white;
-}
-
-.btn-inicio:hover {
-    background: var(--boton);
-    border-color: var(--boton);
-    color: white;
-}
-
-/* BOTÓN SALIR */
-
-.btn-salir {
-    background: transparent;
-    border: 1px solid rgba(255,255,255,.25);
-    color: white;
-}
-
-.btn-salir:hover {
-    background: var(--medio);
-    border-color: rgba(255,255,255,.4);
-    color: white;
-}
-
-/* CONTENIDO */
-
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 38px 25px;
-}
-
-.volver {
-    display: inline-block;
-    margin-bottom: 22px;
-    color: #548b1a;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.volver:hover {
-    text-decoration: underline;
-}
-
-.eyebrow {
-    color: var(--boton);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-h1 {
-    margin: 9px 0;
-    color: var(--verde);
-    font-size: 34px;
-    font-weight: 800;
-    line-height: 1.3;
-}
-
-.page-description {
-    margin: 8px 0 28px;
-    color: var(--gris);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.muted {
-    color: var(--gris);
-}
-
-/* BIENVENIDA */
-
-.welcome {
-    position: relative;
-    overflow: hidden;
-    padding: 30px 35px;
-    margin-bottom: 27px;
-    border-radius: 19px;
-    background: linear-gradient(115deg, var(--verde), var(--medio));
-    color: white;
-}
-
-.welcome::after {
-    content: "👤";
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 90px;
-    opacity: .15;
-    pointer-events: none;
-}
-
-.welcome small {
-    display: block;
-    color: var(--limon);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 3px;
-}
-
-.welcome h2 {
-    position: relative;
-    z-index: 1;
-    margin: 10px 0;
-    color: white;
-    font-size: 24px;
-    font-weight: 750;
-}
-
-.welcome p {
-    position: relative;
-    z-index: 1;
-    color: #d8e7dc;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* TARJETA PRINCIPAL */
-
-.card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.formcard {
-    padding: 30px;
-    margin-bottom: 25px;
-}
-
-/* CABECERA DEL EXPEDIENTE */
-
-.heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 18px;
-    padding-bottom: 25px;
-    margin-bottom: 26px;
-    border-bottom: 1px solid #e8eee7;
-}
-
-.cliente-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.cliente-icon {
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    min-width: 60px;
-    border-radius: 16px;
-    background: #eff8dc;
-    font-size: 29px;
-}
-
-.cliente-label {
-    margin-bottom: 7px;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-#detalleNombre {
-    margin: 0;
-    color: var(--verde);
-    font-size: 25px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
-
-/* ESTADO */
-
-.pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 16px;
-    border-radius: 30px;
-    background: #eff8dc;
-    color: var(--medio);
-    font-size: 12px;
-    font-weight: 750;
-    white-space: nowrap;
-}
-
-.pill.activo,
-.pill.active,
-.pill.success,
-.pill.green {
-    background: #e4f7e7;
-    color: #16813a;
-}
-
-.pill.inactivo,
-.pill.inactive,
-.pill.danger,
-.pill.red {
-    background: #fee2e2;
-    color: #b91c1c;
-}
-
-/* DATOS DEL CLIENTE */
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    margin-bottom: 24px;
-}
-
-.section-icon {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    border-radius: 13px;
-    background: #eff8dc;
-    font-size: 23px;
-}
-
-.section-heading h3 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 19px;
-    font-weight: 750;
-}
-
-.section-heading p {
-    margin: 5px 0 0;
-    color: var(--gris);
-    font-size: 12px;
-}
-
-.detailgrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 20px;
-}
-
-.detail-item {
-    padding: 22px;
-    border: 1px solid #e8eee7;
-    border-radius: 14px;
-    background: #fbfcfa;
-    min-width: 0;
-}
-
-.detail-item span {
-    display: block;
-    margin-bottom: 12px;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-.detail-item strong {
-    display: block;
-    color: var(--verde);
-    font-size: 16px;
-    font-weight: 750;
-    overflow-wrap: anywhere;
-}
-
-/* MENSAJES DE CARLOS */
-
-.notice {
-    margin: 0 0 22px;
-    padding: 16px 20px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: #eff8dc;
-    color: var(--verde);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.notice[hidden] {
-    display: none !important;
-}
-
-.notice.error,
-.notice.danger {
-    background: #fee2e2;
-    border-color: #fecaca;
-    color: #b91c1c;
-}
-
-.notice.success {
-    background: #e4f7e7;
-    border-color: #bde5c5;
-    color: #16813a;
-}
-
-/* BOTONES DEL EXPEDIENTE */
-
-.detailactions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 13px;
-    margin-top: 30px;
-    padding-top: 26px;
-    border-top: 1px solid #e8eee7;
-}
-
-.btn.danger {
-    background: #fff3dc;
-    border-color: #f4d79d;
-    color: #a66b13;
-}
-
-.btn.danger:hover {
-    background: #fee2e2;
-    border-color: #fecaca;
-    color: #b91c1c;
-}
-
-/* PIE */
-
-.footer {
-    padding: 25px;
-    text-align: center;
-    color: #929b93;
-    font-size: 12px;
-}
-
-/* RESPONSIVO */
-
-@media(max-width: 700px) {
-    .container {
-        padding: 25px 15px;
-    }
-
-    h1 {
-        font-size: 28px;
-    }
-
-    .welcome {
-        padding: 25px;
-    }
-
-    .welcome::after {
-        display: none;
-    }
-
-    .formcard {
-        padding: 23px 19px;
-    }
-
-    .detailgrid {
-        grid-template-columns: 1fr;
-    }
-
-    .detailactions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .detailactions .btn {
-        width: 100%;
-    }
-
-    #detalleNombre {
-        font-size: 21px;
-    }
-}
-
-@media(max-width: 480px) {
-    .topinner {
-        padding: 0 12px;
-    }
-
-    .brand {
-        font-size: 17px;
-    }
-
-    .header-actions {
-        gap: 7px;
-    }
-
-    .btn-inicio,
-    .btn-salir {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-
-    .cliente-header {
-        align-items: flex-start;
-    }
-
-    .cliente-icon {
-        width: 48px;
-        height: 48px;
-        min-width: 48px;
-        font-size: 23px;
-    }
-}
-</style>
-
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
-}
-
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
-}
-
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
-}
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del cliente | Manzanita Store</title>
+
+    <style>
+        :root {
+            --verde: #173f32;
+            --verde-hover: #245442;
+            --fondo: #f4f6f4;
+            --blanco: #ffffff;
+            --texto: #26352c;
+            --gris: #65746b;
+            --borde: #dce3de;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        /* ENCABEZADO */
+
+        .encabezado {
+            background: var(--verde);
+            color: var(--blanco);
+        }
+
+        .encabezado-contenido {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .marca {
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+        /* CONTENIDO */
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 36px 24px;
+        }
+
+        .titulo-seccion {
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: var(--verde);
+            font-size: 28px;
+            font-weight: 650;
+        }
+
+        .descripcion {
+            margin: 0;
+            color: var(--gris);
+            line-height: 1.5;
+        }
+
+        /* PANEL PRINCIPAL */
+
+        .panel {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .panel-superior {
+            padding: 25px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .cliente-nombre {
+            margin: 0;
+            color: var(--verde);
+            font-size: 21px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .cliente-subtitulo {
+            margin: 6px 0 0;
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        /* ESTADO */
+
+        .estado {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            color: var(--gris);
+        }
+
+        .estado.activo,
+        .estado.active,
+        .estado.success,
+        .estado.green {
+            color: #26734a;
+        }
+
+        .estado.inactivo,
+        .estado.inactive,
+        .estado.danger,
+        .estado.red {
+            color: #a33a3a;
+        }
+
+        /* INFORMACIÓN */
+
+        .panel-contenido {
+            padding: 28px;
+        }
+
+        .seccion-titulo {
+            margin: 0 0 25px;
+            color: var(--verde);
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .datos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 35px;
+            row-gap: 30px;
+        }
+
+        .dato {
+            min-width: 0;
+        }
+
+        .dato-etiqueta {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--gris);
+            font-size: 12px;
+        }
+
+        .dato-valor {
+            display: block;
+            color: var(--texto);
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        /* BOTONES UNIFORMES */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0 16px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .15s,
+                        border-color .15s;
+            white-space: nowrap;
+        }
+
+        .btn-principal {
+            background: var(--verde);
+            color: var(--blanco);
+            border-color: var(--verde);
+        }
+
+        .btn-principal:hover {
+            background: var(--verde-hover);
+            border-color: var(--verde-hover);
+            color: var(--blanco);
+        }
+
+        .btn-secundario {
+            background: var(--blanco);
+            color: var(--verde);
+            border-color: var(--borde);
+        }
+
+        .btn-secundario:hover {
+            background: #eef3ef;
+            border-color: #bfcfc3;
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid #6d9b80;
+            outline-offset: 2px;
+        }
+
+        .btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        /* ACCIONES */
+
+        .acciones {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 22px 28px;
+            border-top: 1px solid var(--borde);
+        }
+
+        /* MENSAJES */
+
+        .notice {
+            margin-bottom: 20px;
+            padding: 14px 16px;
+            background: #eef3ef;
+            color: var(--verde);
+            border: 1px solid var(--borde);
+            border-radius: 5px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .notice.error,
+        .notice.danger {
+            background: #fff2f2;
+            border-color: #e7baba;
+            color: #a33a3a;
+        }
+
+        .notice.success {
+            background: #edf7ef;
+            border-color: #bedfc5;
+            color: #26734a;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 650px) {
+            .encabezado-contenido {
+                padding: 15px;
+            }
+
+            .marca {
+                font-size: 16px;
+            }
+
+            .contenedor {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .panel-superior {
+                padding: 20px 15px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .panel-contenido {
+                padding: 20px 15px;
+            }
+
+            .datos-grid {
+                grid-template-columns: 1fr;
+                row-gap: 22px;
+            }
+
+            .acciones {
+                padding: 20px 15px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .acciones .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body data-pagina="detalle">
 
-<!-- ENCABEZADO -->
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="encabezado-contenido">
 
-<header class="topbar">
+            <div class="marca">
+                Manzanita Store
+            </div>
 
-    <div class="topinner">
-
-        <div class="brand">
-            🍏 Manzanita Store
-            <small>Sistema de gestión</small>
-        </div>
-
-        <div class="header-actions">
-
-            <a href=/dashboard class=btn primary>↩ Regresar al menú</a>
+            <a href="/dashboard" class="btn btn-secundario">
+                Regresar al menú
+            </a>
 
         </div>
+    </header>
 
-    </div>
+    <main class="contenedor">
 
-</header>
+        <!-- TÍTULO -->
+        <section class="titulo-seccion">
+            <h1>Detalle del cliente</h1>
 
-<main class="container">
+            <p class="descripcion">
+                Información y administración del cliente registrado.
+            </p>
+        </section>
 
-    <!-- VOLVER -->
+        <!-- MENSAJES -->
+        <div id="mensaje" class="notice" hidden></div>
 
-    <a href="/clientes" class="volver">
-        ← Volver a clientes
-    </a>
+        <!-- INFORMACIÓN DEL CLIENTE -->
+        <section id="detalleCliente" class="panel">
 
-    <!-- TÍTULO -->
-
-    <div class="eyebrow">
-        ADMINISTRACIÓN / CLIENTES / EXPEDIENTE
-    </div>
-
-    <h1>Expediente del cliente</h1>
-
-    <p class="page-description">
-        Consulta los datos registrados y
-        administra la información del cliente.
-    </p>
-
-    <!-- BIENVENIDA -->
-
-    <section class="welcome">
-
-        <small>INFORMACIÓN DEL CLIENTE</small>
-
-        <h2>Consulta de expediente</h2>
-
-        <p>
-            Revisa la información personal,
-            los datos de contacto y el estado
-            actual del cliente seleccionado.
-        </p>
-
-    </section>
-
-    <!-- MENSAJE ORIGINAL -->
-
-    <div id="mensaje" class="notice" hidden></div>
-
-    <!-- EXPEDIENTE -->
-
-    <section id="detalleCliente" class="card formcard">
-
-        <!-- NOMBRE Y ESTADO -->
-
-        <div class="heading">
-
-            <div class="cliente-header">
-
-                <div class="cliente-icon">👤</div>
+            <!-- NOMBRE Y ESTADO -->
+            <div class="panel-superior">
 
                 <div>
-                    <div class="cliente-label">
-                        Cliente
+                    <h2 id="detalleNombre" class="cliente-nombre">
+                        {{ cliente.nombre or "Sin nombre registrado" }}
+                    </h2>
+
+                    <p class="cliente-subtitulo">
+                        Información del cliente
+                    </p>
+                </div>
+
+                <span id="detalleEstado" class="estado {{ cliente.estado }}">{{ "Activo" if cliente.estado == "activo" else "Inactivo" }}</span>
+
+            </div>
+
+            <!-- DATOS GENERALES -->
+            <div class="panel-contenido">
+
+                <h3 class="seccion-titulo">
+                    Datos generales
+                </h3>
+
+                <div class="datos-grid">
+
+                    <div class="dato">
+                        <span class="dato-etiqueta">
+                            Nombre completo
+                        </span>
+
+                        <strong
+                            id="detalleNombreCompleto"
+                            class="dato-valor">
+                            {{ cliente.nombre or "No registrado" }}
+                        </strong>
                     </div>
 
-                    <h2 id="detalleNombre">
-                        Cargando...
-                    </h2>
+                    <div class="dato">
+                        <span class="dato-etiqueta">
+                            Teléfono
+                        </span>
+
+                        <strong
+                            id="detalleTelefono"
+                            class="dato-valor">
+                            {{ cliente.telefono or "No registrado" }}
+                        </strong>
+                    </div>
+
+                    <div class="dato">
+                        <span class="dato-etiqueta">
+                            Correo electrónico
+                        </span>
+
+                        <strong
+                            id="detalleCorreo"
+                            class="dato-valor">
+                            {{ cliente.correo or "No registrado" }}
+                        </strong>
+                    </div>
+
+                    <div class="dato">
+                        <span class="dato-etiqueta">
+                            Fecha de registro
+                        </span>
+
+                        <strong
+                            id="detalleFecha"
+                            class="dato-valor">
+                            {{ cliente.fecha or "No registrada" }}
+                        </strong>
+                    </div>
+
                 </div>
 
             </div>
 
-            
+            <!-- ACCIONES -->
+            <div class="acciones">
 
-        </div>
+                <a
+                    href="/clientes"
+                    class="btn btn-secundario">
+                    Regresar a clientes
+                </a>
 
-        <!-- DATOS GENERALES -->
+                
+{% if rol == "Administrador" %}
 
-        <div class="section-heading">
+<form
+    action="{{ url_for('cambiar_estado_usuario', id=cliente.id) }}"
+    method="POST"
+    onsubmit="return confirm('¿Deseas {{ 'desactivar' if cliente.estado == 'activo' else 'activar' }} la cuenta de {{ cliente.nombre | e }}?');">
 
-            <div class="section-icon">📋</div>
+    <input
+        type="hidden"
+        name="activo"
+        value="{{ 'false' if cliente.estado == 'activo' else 'true' }}">
 
-            <div>
-                <h3>Información del cliente</h3>
-                <p>Datos de contacto y registro</p>
-            </div>
+    <button
+        id="btnEstado"
+        type="submit"
+        class="btn btn-secundario">
+        {{ "Desactivar cuenta" if cliente.estado == "activo" else "Activar cuenta" }}
+    </button>
 
-        </div>
+</form>
 
-        <div class="detailgrid">
+{% endif %}
 
-            <!-- TELÉFONO -->
 
-            <div class="detail-item">
-
-                <span class="muted">
-                    📞 Teléfono
-                </span>
-
-                <strong id="detalleTelefono"></strong>
-
-            </div>
-
-            <!-- CORREO -->
-
-            <div class="detail-item">
-
-                <span class="muted">
-                    ✉️ Correo electrónico
-                </span>
-
-                <strong id="detalleCorreo"></strong>
-
-            </div>
-
-            <!-- FECHA -->
-
-            <div class="detail-item">
-
-                <span class="muted">
-                    📅 Fecha de registro
-                </span>
-
-                <strong id="detalleFecha"></strong>
+                <a
+                    id="btnEditarDetalle"
+                    href="{{ url_for('editar_usuario', id=cliente.id) }}"
+                    class="btn btn-principal">
+                    Editar cliente
+                </a>
 
             </div>
 
-        </div>
+        </section>
 
-        <!-- ACCIONES -->
+    </main>
 
-        <div class="detailactions">
+    <!-- JAVASCRIPT EXISTENTE -->
+    
 
-            <a
-                id="btnEditarDetalle"
-                class="btn primary"
-                href="#">
-                ✏️ Editar cliente
-            </a>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const nombre = document.getElementById("detalleNombre");
+            const nombreCompleto = document.getElementById(
+                "detalleNombreCompleto"
+            );
 
-            <button
-                id="btnEstado"
-                class="btn danger"
-                type="button">
-                🔄 Cambiar estado
-            </button>
+            if (!nombre || !nombreCompleto) return;
 
-            <a class="btn" href="/clientes">
-                Regresar
-            </a>
+            function actualizarNombre() {
+                const valor = nombre.textContent.trim();
 
-        </div>
+                if (
+                    valor &&
+                    valor !== "{{ cliente.nombre or "Sin nombre registrado" }}" &&
+                    valor !== "—"
+                ) {
+                    nombreCompleto.textContent = valor;
+                }
+            }
 
-    </section>
+            actualizarNombre();
 
-</main>
+            const observador = new MutationObserver(
+                actualizarNombre
+            );
 
-<footer class="footer">
-    Manzanita Store · 2026
-</footer>
-
-<!-- JAVASCRIPT ORIGINAL DE CARLOS -->
-<script src="/static/clientes/clientes.js"></script>
+            observador.observe(nombre, {
+                childList: true,
+                characterData: true,
+                subtree: true
+            });
+        });
+    </script>
 
 </body>
 </html>
+
 
 

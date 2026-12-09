@@ -1,0 +1,81 @@
+﻿@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/fraunces";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+
+  --color-paper: #f5f3ee;
+  --color-surface: #fffdf9;
+  --color-ink: #14171a;
+  --color-muted: #5b6168;
+  --color-line: #e3dfd6;
+  --color-brand: #0e5a4a;
+  --color-brand-dark: #0a4337;
+  --color-danger: #b3261e;
+
+  --color-dark-paper: #121815;
+  --color-dark-surface: #1c2520;
+  --color-dark-ink: #edf4ef;
+  --color-dark-muted: #a9b9b0;
+  --color-dark-line: #34443b;
+  --color-dark-brand: #68d5aa;
+  --color-dark-brand-hover: #8ae5c1;
+  --color-dark-danger: #f87171;
+
+  --animate-spin-slow: spin 70s linear infinite;
+  --animate-spin-slow-reverse: spin 110s linear infinite reverse;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  html.dark {
+    color-scheme: dark;
+
+    --color-paper: var(--color-dark-paper);
+    --color-surface: var(--color-dark-surface);
+    --color-ink: var(--color-dark-ink);
+    --color-muted: var(--color-dark-muted);
+    --color-line: var(--color-dark-line);
+    --color-brand: var(--color-dark-brand);
+    --color-brand-dark: var(--color-dark-brand-hover);
+    --color-danger: var(--color-dark-danger);
+  }
+
+  html.dark input,
+  html.dark select,
+  html.dark textarea {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .dark .bg-brand.text-white,
+  .dark .bg-danger.text-white {
+    color: #121815;
+  }
+
+  .dark .bg-green-100 {
+    background-color: #204d36;
+  }
+
+  .dark .text-green-700 {
+    color: #86efac;
+  }
+
+  .dark .bg-red-100 {
+    background-color: #542c30;
+  }
+
+  .dark .text-red-700 {
+    color: #fca5a5;
+  }
+}

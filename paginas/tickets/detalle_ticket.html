@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -467,6 +467,70 @@ a:has(> svg:only-child) > svg {
 }
 </style>
 
+<style id="detalle-tickets-unificado">
+body {
+    background: #f4f7f5;
+}
+.header {
+    background: #173f32;
+    padding: 15px 0;
+}
+.brand h1 {
+    color: #ffffff;
+    font-size: 21px;
+}
+.salir {
+    background: white;
+    color: #173f32;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+}
+.salir:hover {
+    background: #edf5ef;
+}
+.contenido {
+    max-width: 850px;
+    padding-top: 25px;
+}
+.page-title h2 {
+    font-size: 27px;
+}
+.card {
+    background: #dceee1;
+    border: 1px solid #c2dbc9;
+    border-radius: 12px;
+    padding: 22px;
+}
+.card-heading {
+    border-bottom-color: #c2dbc9;
+}
+.card-icon,
+.welcome,
+.volver,
+.error-card > div:first-child {
+    display: none !important;
+}
+.etiqueta {
+    background: white !important;
+    border: 1px solid #c2dbc9;
+    color: #173f32;
+}
+.info-box {
+    background: white;
+    border: 1px solid #c2dbc9;
+}
+.btn-editar,
+.btn-regresar {
+    background: #173f32;
+    color: white;
+    border-radius: 9px;
+    padding: 11px 16px;
+}
+@media(max-width: 700px) {
+    .contenido { padding: 20px 15px; }
+}
+</style>
 </head>
 
 <body>
@@ -475,20 +539,12 @@ a:has(> svg:only-child) > svg {
 
 <header class="header">
     <div class="header-content">
-
         <div class="brand">
-            <div class="brand-icon">🍏</div>
-
-            <div>
-                <h1>Manzanita <span>Store</span></h1>
-                <p>Sistema de gestión</p>
-            </div>
+            <h1>Manzanita Store</h1>
         </div>
-
-        <a href="{{ url_for('logout') }}" class="salir">
-            Salir
+        <a href="{{ url_for('tickets') }}" class="salir">
+            Regresar a tickets
         </a>
-
     </div>
 </header>
 
@@ -497,7 +553,7 @@ a:has(> svg:only-child) > svg {
     <!-- VOLVER A TICKETS -->
 
     <a href="{{ url_for('tickets') }}" class="volver">
-        ← Volver a tickets
+        Volver a tickets
     </a>
 
     <!-- TÍTULO -->
@@ -575,9 +631,9 @@ a:has(> svg:only-child) > svg {
                 </div>
 
                 <div class="etiquetas">
-                    
-                    
-                </div>
+    <span id="prioridad" class="etiqueta"></span>
+    <span id="estado" class="etiqueta"></span>
+</div>
 
             </div>
 
@@ -761,7 +817,7 @@ a:has(> svg:only-child) > svg {
 
     // Seleccionar el ticket.
     const ticket = folioSolicitado
-         tickets.find(t => t.folio === folioSolicitado)
+         ? tickets.find(t => t.folio === folioSolicitado)
         : tickets.find(t => t.id === idActual);
 
     // FLASK: RUTA REAL PARA EDITAR.
@@ -852,3 +908,4 @@ a:has(> svg:only-child) > svg {
 
 </body>
 </html>
+
