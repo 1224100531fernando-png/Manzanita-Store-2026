@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -973,7 +973,7 @@ a:has(> svg:only-child) > svg {
 
     // BUSCAR LA VENTA CORRESPONDIENTE.
 
-    const venta = folioSolicitado
+    const venta = folioSolicitado ?
          ventas.find(v => v.folio === folioSolicitado)
         : ventas.find(v => v.id === idActual);
 
@@ -1082,5 +1082,92 @@ a:has(> svg:only-child) > svg {
     }
 </script>
 
+<style id="detalle-venta-compacto">
+/* OCULTAR ENCABEZADO Y ELEMENTOS REPETIDOS */
+header,
+.header,
+.encabezado,
+.page-title,
+.welcome,
+footer,
+.pie,
+.btn-volver,
+.breadcrumb {
+    display: none !important;
+}
+
+/* CONTENIDO */
+body {
+    background: white !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+main,
+.contenido,
+.contenedor {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 14px !important;
+}
+
+/* TARJETAS */
+.card,
+.panel,
+.detalle-card,
+.info-card {
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+    border: 1px solid #dce3de !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+/* TÍTULOS */
+h2, h3 {
+    color: #173f32 !important;
+    font-size: 17px !important;
+}
+
+/* TABLAS */
+th {
+    padding: 10px !important;
+    font-size: 11px !important;
+}
+
+td {
+    padding: 10px !important;
+    font-size: 12px !important;
+}
+
+/* BOTÓN IMPRIMIR */
+.btn-imprimir {
+    background: #173f32 !important;
+    color: white !important;
+    border-radius: 6px !important;
+    padding: 9px 14px !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+}
+
+/* QUITAR DECORACIONES */
+.section-icon,
+.card-icon,
+.resumen-icon {
+    display: none !important;
+}
+</style>
+
+<script id="detalle-venta-limpieza">
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("a").forEach(function (enlace) {
+        if (enlace.textContent.includes("Volver a ventas")) {
+            enlace.style.display = "none";
+        }
+    });
+});
+</script>
 </body>
 </html>
+
+

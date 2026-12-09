@@ -1,1105 +1,322 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reportes | Manzanita Store</title>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-:root {
-    --verde: #183d32;
-    --medio: #326b43;
-    --limon: #a3d900;
-    --boton: #75ad16;
-    --fondo: #f3f6f1;
-    --texto: #26352c;
-    --gris: #78827a;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-/* ENCABEZADO */
-
-.header {
-    background: var(--verde);
-    color: white;
-    padding: 18px 0;
-    box-shadow: 0 4px 15px rgba(24,61,50,.12);
-}
-
-.header-content {
-    max-width: 1280px;
-    margin: auto;
-    padding: 0 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.brand-icon {
-    width: 48px;
-    height: 48px;
-    background: var(--limon);
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 27px;
-}
-
-.brand h1 {
-    font-size: 21px;
-    font-weight: 750;
-    margin: 0;
-}
-
-.brand h1 span {
-    color: var(--limon);
-}
-
-.brand p {
-    color: #b6cfbe;
-    font-size: 12px;
-    margin: 4px 0 0;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.btn-inicio,
-.salir {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 20px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 10px;
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: .2s;
-}
-
-.btn-inicio {
-    background: var(--medio);
-}
-
-.btn-inicio:hover {
-    background: var(--boton);
-}
-
-.salir:hover {
-    background: var(--medio);
-}
-
-/* CONTENIDO */
-
-.contenido {
-    max-width: 1280px;
-    margin: auto;
-    padding: 38px 25px;
-}
-
-.page-title {
-    margin-bottom: 27px;
-}
-
-.page-title small {
-    color: var(--boton);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 2px;
-}
-
-.page-title h2 {
-    margin: 8px 0;
-    color: var(--verde);
-    font-size: 34px;
-    font-weight: 800;
-}
-
-.page-title p {
-    margin: 6px 0;
-    color: var(--gris);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* BIENVENIDA */
-
-.welcome {
-    background: linear-gradient(115deg, var(--verde), var(--medio));
-    border-radius: 19px;
-    padding: 30px 35px;
-    margin-bottom: 28px;
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.welcome::after {
-    content: "📊";
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 90px;
-    opacity: .15;
-    pointer-events: none;
-}
-
-.welcome small {
-    color: var(--limon);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 3px;
-}
-
-.welcome h3 {
-    position: relative;
-    z-index: 1;
-    margin: 10px 0;
-    font-size: 24px;
-    font-weight: 750;
-}
-
-.welcome p {
-    position: relative;
-    z-index: 1;
-    font-size: 14px;
-    color: #d8e7dc;
-    line-height: 1.7;
-}
-
-/* AVISO */
-
-.aviso-demo {
-    margin-bottom: 25px;
-    padding: 14px 19px;
-    border-radius: 11px;
-    background: #fff7e6;
-    border: 1px solid #f4d79d;
-    color: #875b13;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-/* ESTADÍSTICAS */
-
-.resumen {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 30px;
-}
-
-.resumen-card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 17px;
-    padding: 23px;
-    box-shadow: 0 5px 18px rgba(24,61,50,.035);
-}
-
-.resumen-icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    background: #eff8dc;
-    border-radius: 13px;
-    font-size: 23px;
-    margin-bottom: 17px;
-}
-
-.resumen-card:nth-child(2) .resumen-icon {
-    background: #e4f3e9;
-}
-
-.resumen-card:nth-child(3) .resumen-icon {
-    background: #fff3dc;
-}
-
-.resumen-card:nth-child(4) .resumen-icon {
-    background: #fee2e2;
-}
-
-.resumen-card p {
-    margin: 0 0 9px;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-.resumen-card h3 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 28px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
-
-.resumen-card .detalle {
-    display: block;
-    margin-top: 10px;
-    font-size: 12px;
-    color: #929b93;
-}
-
-#ingresos {
-    color: #159447;
-}
-
-#reparaciones {
-    color: #326b43;
-}
-
-#tickets {
-    color: #d97706;
-}
-
-#stockBajo {
-    color: #c43b3b;
-}
-
-/* SECCIÓN DE GRÁFICAS */
-
-.graficas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.grafica-card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    padding: 27px;
-    min-width: 0;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.grafica-heading {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #e8eee7;
-    margin-bottom: 24px;
-}
-
-.grafica-icon {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    background: #eff8dc;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-}
-
-.grafica-heading h3 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 17px;
-    font-weight: 750;
-}
-
-.grafica-heading p {
-    margin: 5px 0 0;
-    color: var(--gris);
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.grafica-area {
-    position: relative;
-    height: 290px;
-    width: 100%;
-}
-
-.grafica-area canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-/* REPORTES DETALLADOS */
-
-.reportes-card {
-    margin-top: 29px;
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    padding: 29px;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.reportes-heading {
-    margin-bottom: 22px;
-}
-
-.reportes-heading h3 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 19px;
-    font-weight: 750;
-}
-
-.reportes-heading p {
-    margin: 7px 0 0;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-.reportes-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.reporte-enlace {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 22px;
-    border: 1px solid #dfe9dd;
-    border-radius: 15px;
-    background: #fbfdf9;
-    color: inherit;
-    text-decoration: none;
-    transition: .2s;
-}
-
-.reporte-enlace:hover {
-    border-color: var(--boton);
-    background: #f3f9e9;
-    transform: translateY(-2px);
-}
-
-.reporte-icon {
-    display: grid;
-    place-items: center;
-    width: 51px;
-    height: 51px;
-    min-width: 51px;
-    border-radius: 13px;
-    background: #eff8dc;
-    font-size: 25px;
-}
-
-.reporte-texto h4 {
-    margin: 3px 0 8px;
-    color: var(--medio);
-    font-size: 16px;
-    font-weight: 750;
-}
-
-.reporte-texto p {
-    margin: 0;
-    color: var(--gris);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-footer {
-    padding: 26px;
-    text-align: center;
-    color: #929b93;
-    font-size: 12px;
-}
-
-/* RESPONSIVO */
-
-@media(max-width: 1000px) {
-    .resumen {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Manzanita Store</title>
+
+    <style>
+        :root {
+            --verde: #173f32;
+            --verde-hover: #245442;
+            --fondo: #f4f6f4;
+            --texto: #26352c;
+            --gris: #65746b;
+            --borde: #dce3de;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--texto);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .encabezado {
+            background: var(--verde);
+            padding: 16px 28px;
+        }
+
+        .encabezado-contenido {
+            max-width: 1350px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .marca {
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 40px;
+            padding: 10px 18px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secundario {
+            background: white;
+            color: var(--verde);
+        }
+
+        .btn-secundario:hover {
+            background: #edf3ee;
+        }
+
+        .contenedor {
+            max-width: 1350px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: var(--verde);
+            font-size: 28px;
+        }
+
+        .descripcion {
+            margin: 0 0 25px;
+            color: var(--gris);
+            font-size: 14px;
+        }
+
+        .reportes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 850px;
+        }
+
+        .reporte {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            background: #dceee1;
+            border: 1px solid #c2dbc9;
+            border-radius: 12px;
+            padding: 20px;
+            color: var(--verde);
+        }
+
+        .reporte:hover {
+            background: #d1e8d8;
+        }
+
+        .reporte-titulo {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .reporte-descripcion {
+            color: #526f5e;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .reporte-boton {
+            display: block;
+            margin-top: 7px;
+            padding: 10px;
+            background: white;
+            border: 1px solid #c2dbc9;
+            border-radius: 8px;
+            color: var(--verde);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .pie {
+            padding: 30px;
+            color: var(--gris);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .encabezado {
+                padding: 14px;
+            }
+
+            .contenedor {
+                padding: 0 14px;
+                margin-top: 25px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .reportes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<style id="reportes-compactos">
+    .contenedor {
+        max-width: 1000px;
+        margin: 30px auto;
     }
-}
 
-@media(max-width: 750px) {
-    .graficas,
+    h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .descripcion {
+        margin-bottom: 20px;
+    }
+
     .reportes-grid {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 900px;
     }
 
-    .contenido {
-        padding: 25px 15px;
+    .reporte {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 18px;
+        background: #ffffff;
+        border: 1px solid #dce3de;
+        border-radius: 8px;
+        min-height: 78px;
     }
 
-    .grafica-card,
-    .reportes-card {
-        padding: 22px;
+    .reporte:hover {
+        background: #f1f7f2;
+        border-color: #b8d5c1;
     }
 
-    .page-title h2 {
-        font-size: 28px;
+    .reporte-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
     }
 
-    .welcome {
-        padding: 25px;
+    .reporte-titulo {
+        font-size: 15px;
+        color: #173f32;
     }
 
-    .welcome::after {
-        display: none;
-    }
-}
-
-@media(max-width: 480px) {
-    .header-content {
-        padding: 0 12px;
-    }
-
-    .header-actions {
-        gap: 7px;
-    }
-
-    .btn-inicio,
-    .salir {
-        padding: 10px 12px;
+    .reporte-descripcion {
         font-size: 12px;
+        color: #65746b;
     }
 
-    .resumen {
-        grid-template-columns: 1fr;
+    .reporte-boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 9px 14px;
+        background: #173f32;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
     }
 
-    .grafica-area {
-        height: 260px;
+    .reporte:hover .reporte-boton {
+        background: #245442;
     }
 
-    .reporte-enlace {
-        padding: 17px;
+    @media (max-width: 650px) {
+        .reporte {
+            padding: 13px;
+        }
+
+        .reporte-titulo {
+            font-size: 14px;
+        }
+
+        .reporte-boton {
+            padding: 8px 10px;
+            font-size: 11px;
+        }
     }
-}
 </style>
-
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
-}
-
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
-}
-
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
-}
-</style>
-
 </head>
 
 <body>
 
-<!-- ENCABEZADO -->
-
-<header class="header">
-    <div class="header-content">
-
-        <div class="brand">
-            <div class="brand-icon">🍏</div>
-
-            <div>
-                <h1>Manzanita <span>Store</span></h1>
-                <p>Sistema de gestión</p>
-            </div>
-        </div>
-
-        <!-- BOTONES FLASK -->
-
-        <div class="header-actions">
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <div class="marca">Manzanita Store</div>
 
             <a href="{{ url_for('dashboard') }}"
-               class="btn-inicio">
-                🏠 Inicio
+               class="btn btn-secundario">
+                Regresar al menú
             </a>
-
-            <a href="{{ url_for('logout') }}"
-               class="salir">
-                Salir
-            </a>
-
         </div>
+    </header>
 
-    </div>
-</header>
+    <main class="contenedor">
 
-<main class="contenido">
+        <h1>Gestión de reportes</h1>
 
-    <!-- TÍTULO -->
-
-    <div class="page-title">
-        <small>ADMINISTRACIÓN</small>
-
-        <h2>Panel de reportes</h2>
-
-        <p>
-            Resumen general de las operaciones
-            de Manzanita Store.
+        <p class="descripcion">
+            Consulta los reportes de ventas, inventario, tickets y reparaciones.
         </p>
-    </div>
-
-    <!-- BIENVENIDA -->
-
-    <section class="welcome">
-
-        <small>ANÁLISIS Y CONTROL</small>
-
-        <h3>Estadísticas generales del negocio</h3>
-
-        <p>
-            Visualiza las ventas, reparaciones,
-            tickets de soporte y existencias
-            del inventario desde un solo lugar.
-        </p>
-
-    </section>
-
-    <!-- AVISO DE DATOS DEMOSTRATIVOS -->
-
-    <div class="aviso-demo">
-        ℹ️ Este panel presenta datos de demostración.
-        Las estadísticas todavía no se consultan desde MySQL.
-    </div>
-
-    <!-- ESTADÍSTICAS -->
-
-    <section class="resumen">
-
-        <div class="resumen-card">
-
-            <div class="resumen-icon">💰</div>
-
-            <p>Ingresos por ventas</p>
-            <h3 id="ingresos">$0.00</h3>
-
-            
-
-        </div>
-
-        <div class="resumen-card">
-
-            <div class="resumen-icon">🔧</div>
-
-            <p>Reparaciones</p>
-            <h3 id="reparaciones">0</h3>
-
-            
-
-        </div>
-
-        <div class="resumen-card">
-
-            <div class="resumen-icon">🎫</div>
-
-            <p>Tickets de soporte</p>
-            <h3 id="tickets">0</h3>
-
-            
-
-        </div>
-
-        <div class="resumen-card">
-
-            <div class="resumen-icon">📦</div>
-
-            <p>Productos con stock bajo</p>
-            <h3 id="stockBajo">0</h3>
-
-            <span class="detalle">
-                Incluye productos agotados
-            </span>
-
-        </div>
-
-    </section>
-
-    <!-- GRÁFICAS -->
-
-    <section class="graficas">
-
-        <!-- INGRESOS -->
-
-        <div class="grafica-card">
-
-            <div class="grafica-heading">
-                <div class="grafica-icon">💰</div>
-
-                <div>
-                    <h3>Ingresos por día</h3>
-                    <p>Ventas de demostración de noviembre de 2026</p>
-                </div>
-            </div>
-
-            <div class="grafica-area">
-                <canvas id="graficaVentas"></canvas>
-            </div>
-
-        </div>
-
-        <!-- REPARACIONES -->
-
-        <div class="grafica-card">
-
-            <div class="grafica-heading">
-                <div class="grafica-icon">🔧</div>
-
-                <div>
-                    <h3>Estado de reparaciones</h3>
-                    <p>Distribución de órdenes de servicio</p>
-                </div>
-            </div>
-
-            <div class="grafica-area">
-                <canvas id="graficaReparaciones"></canvas>
-            </div>
-
-        </div>
-
-        <!-- TICKETS -->
-
-        <div class="grafica-card">
-
-            <div class="grafica-heading">
-                <div class="grafica-icon">🎫</div>
-
-                <div>
-                    <h3>Tickets de soporte</h3>
-                    <p>Solicitudes agrupadas por estado</p>
-                </div>
-            </div>
-
-            <div class="grafica-area">
-                <canvas id="graficaTickets"></canvas>
-            </div>
-
-        </div>
-
-        <!-- INVENTARIO -->
-
-        <div class="grafica-card">
-
-            <div class="grafica-heading">
-                <div class="grafica-icon">📦</div>
-
-                <div>
-                    <h3>Existencias del inventario</h3>
-                    <p>Unidades disponibles por producto</p>
-                </div>
-            </div>
-
-            <div class="grafica-area">
-                <canvas id="graficaInventario"></canvas>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- REPORTES DETALLADOS -->
-
-    <section class="reportes-card">
-
-        <div class="reportes-heading">
-            <h3>Reportes detallados</h3>
-
-            <p>
-                Selecciona el reporte que deseas consultar.
-            </p>
-        </div>
 
         <div class="reportes-grid">
 
-            <!-- REPORTE DE VENTAS -->
-
-            <a href="{{ url_for('reporte_ventas') }}"
-               class="reporte-enlace">
-
-                <div class="reporte-icon">💰</div>
-
-                <div class="reporte-texto">
-                    <h4>Reporte de ventas →</h4>
-
-                    <p>
-                        Consulta ingresos, operaciones
-                        y productos vendidos.
-                    </p>
-                </div>
-
-            </a>
-
-            <!-- REPORTE DE INVENTARIO -->
-
-            <a href="{{ url_for('reporte_inventario') }}"
-               class="reporte-enlace">
-
-                <div class="reporte-icon">📦</div>
-
-                <div class="reporte-texto">
-                    <h4>Reporte de inventario →</h4>
-
-                    <p>
-                        Consulta existencias y
-                        alertas de stock.
-                    </p>
-                </div>
-
-            </a>
-
+    <a href="{{ url_for('reporte_ventas') }}" class="reporte">
+        <div class="reporte-info">
+            <span class="reporte-titulo">Reporte de ventas</span>
+            <span class="reporte-descripcion">Consulta las operaciones, clientes e importes registrados.</span>
         </div>
+        <span class="reporte-boton">Ver reporte</span>
+    </a>
 
-    </section>
+    <a href="{{ url_for('reporte_inventario') }}" class="reporte">
+        <div class="reporte-info">
+            <span class="reporte-titulo">Reporte de inventario</span>
+            <span class="reporte-descripcion">Consulta productos, existencias y alertas de stock.</span>
+        </div>
+        <span class="reporte-boton">Ver reporte</span>
+    </a>
 
+    <a href="{{ url_for('reporte_tickets') }}" class="reporte">
+        <div class="reporte-info">
+            <span class="reporte-titulo">Reporte de tickets</span>
+            <span class="reporte-descripcion">Consulta solicitudes, prioridades y estados.</span>
+        </div>
+        <span class="reporte-boton">Ver reporte</span>
+    </a>
+
+    <a href="{{ url_for('reporte_reparaciones') }}" class="reporte">
+        <div class="reporte-info">
+            <span class="reporte-titulo">Reporte de reparaciones</span>
+            <span class="reporte-descripcion">Consulta equipos, diagnósticos y seguimiento.</span>
+        </div>
+        <span class="reporte-boton">Ver reporte</span>
+    </a>
+
+</div>
 </main>
 
-<footer>
-    Manzanita Store · 2026
-</footer>
-
-<!-- JAVASCRIPT -->
-
-<script>
-    // DATOS DE DEMOSTRACIÓN.
-    // NO SE OBTIENEN DESDE MYSQL.
-
-    const ventas = [
-        { fecha: "2026-11-10", total: 9500 },
-        { fecha: "2026-11-11", total: 18500 },
-        { fecha: "2026-11-12", total: 450 },
-        { fecha: "2026-11-12", total: 1200 }
-    ];
-
-    const reparaciones = [
-        { estado: "En proceso" },
-        { estado: "Finalizada" },
-        { estado: "Pendiente" }
-    ];
-
-    const tickets = [
-        { estado: "Abierto" },
-        { estado: "En proceso" },
-        { estado: "Cerrado" }
-    ];
-
-    const productos = [
-        {
-            nombre: "iPhone 13",
-            stock: 8,
-            minimo: 3
-        },
-        {
-            nombre: "MacBook Air",
-            stock: 2,
-            minimo: 3
-        },
-        {
-            nombre: "Cargador USB-C",
-            stock: 15,
-            minimo: 5
-        },
-        {
-            nombre: "Pantalla iPhone 11",
-            stock: 0,
-            minimo: 2
-        }
-    ];
-
-    // FORMATO DE MONEDA.
-
-    function moneda(valor) {
-        return valor.toLocaleString("es-MX", {
-            style: "currency",
-            currency: "MXN"
-        });
-    }
-
-    // CALCULAR ESTADÍSTICAS.
-
-    const ingresos = ventas.reduce(
-        (suma, venta) => suma + venta.total,
-        0
-    );
-
-    const finalizadas = reparaciones.filter(
-        r => r.estado === "Finalizada"
-    ).length;
-
-    const sinCerrar = tickets.filter(
-        t => t.estado !== "Cerrado"
-    ).length;
-
-    const stockBajo = productos.filter(
-        p => p.stock <= p.minimo
-    ).length;
-
-    document.getElementById("ingresos").textContent =
-        moneda(ingresos);
-
-    document.getElementById("reparaciones").textContent =
-        reparaciones.length;
-
-    document.getElementById("tickets").textContent =
-        tickets.length;
-
-    document.getElementById("stockBajo").textContent =
-        stockBajo;
-
-    document.getElementById("detalleVentas").textContent =
-        ventas.length + " ventas de ejemplo";
-
-    document.getElementById("detalleReparaciones").textContent =
-        finalizadas + " finalizada(s)";
-
-    document.getElementById("detalleTickets").textContent =
-        sinCerrar + " sin cerrar";
-
-    // AGRUPAR INGRESOS POR FECHA.
-
-    const ingresosPorDia = {};
-
-    ventas.forEach(venta => {
-        ingresosPorDia[venta.fecha] =
-            (ingresosPorDia[venta.fecha] || 0) +
-            venta.total;
-    });
-
-    const fechas = Object.keys(ingresosPorDia).sort();
-
-    const etiquetasFechas = fechas.map(fecha => {
-        const partes = fecha.split("-");
-        return partes[2] + "/" + partes[1];
-    });
-
-    const valoresIngresos = fechas.map(
-        fecha => ingresosPorDia[fecha]
-    );
-
-    // CONTAR REGISTROS POR ESTADO.
-
-    function contarEstados(datos, estados) {
-        return estados.map(
-            estado => datos.filter(
-                registro => registro.estado === estado
-            ).length
-        );
-    }
-
-    const estadosReparacion = [
-        "Pendiente",
-        "En proceso",
-        "Finalizada"
-    ];
-
-    const estadosTicket = [
-        "Abierto",
-        "En proceso",
-        "Cerrado"
-    ];
-
-    // CREAR GRÁFICAS.
-
-    if (typeof Chart === "undefined") {
-
-        const aviso = document.createElement("div");
-
-        aviso.className = "aviso-demo";
-
-        aviso.textContent =
-            "No se pudo cargar la biblioteca de gráficas. " +
-            "Revisa tu conexión a internet y actualiza la página.";
-
-        document.querySelector(".graficas").before(aviso);
-
-    } else {
-
-        Chart.defaults.font.family =
-            "'Segoe UI', Arial, sans-serif";
-
-        Chart.defaults.color = "#78827a";
-
-        const opciones = {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    labels: {
-                        usePointStyle: true,
-                        padding: 16
-                    }
-                }
-            }
-        };
-
-        // GRÁFICA 1: VENTAS.
-
-        new Chart(
-            document.getElementById("graficaVentas"),
-            {
-                type: "bar",
-                data: {
-                    labels: etiquetasFechas,
-                    datasets: [{
-                        label: "Ingresos (MXN)",
-                        data: valoresIngresos,
-                        backgroundColor: "#75ad16",
-                        borderRadius: 7,
-                        maxBarThickness: 65
-                    }]
-                },
-                options: {
-                    ...opciones,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: value =>
-                                    moneda(value)
-                            }
-                        }
-                    }
-                }
-            }
-        );
-
-        // GRÁFICA 2: REPARACIONES.
-
-        new Chart(
-            document.getElementById("graficaReparaciones"),
-            {
-                type: "doughnut",
-                data: {
-                    labels: estadosReparacion,
-                    datasets: [{
-                        data: contarEstados(
-                            reparaciones,
-                            estadosReparacion
-                        ),
-                        backgroundColor: [
-                            "#a7b0a9",
-                            "#e2a448",
-                            "#75ad16"
-                        ],
-                        borderWidth: 3,
-                        borderColor: "#ffffff"
-                    }]
-                },
-                options: {
-                    ...opciones,
-                    cutout: "65%"
-                }
-            }
-        );
-
-        // GRÁFICA 3: TICKETS.
-
-        new Chart(
-            document.getElementById("graficaTickets"),
-            {
-                type: "bar",
-                data: {
-                    labels: estadosTicket,
-                    datasets: [{
-                        label: "Tickets",
-                        data: contarEstados(
-                            tickets,
-                            estadosTicket
-                        ),
-                        backgroundColor: [
-                            "#326b43",
-                            "#e2a448",
-                            "#75ad16"
-                        ],
-                        borderRadius: 7,
-                        maxBarThickness: 65
-                    }]
-                },
-                options: {
-                    ...opciones,
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                stepSize: 1,
-                                precision: 0
-                            }
-                        }
-                    }
-                }
-            }
-        );
-
-        // GRÁFICA 4: INVENTARIO.
-
-        new Chart(
-            document.getElementById("graficaInventario"),
-            {
-                type: "bar",
-                data: {
-                    labels: productos.map(p => p.nombre),
-                    datasets: [{
-                        label: "Existencias",
-                        data: productos.map(p => p.stock),
-                        backgroundColor: [
-                            "#75ad16",
-                            "#e2a448",
-                            "#326b43",
-                            "#c43b3b"
-                        ],
-                        borderRadius: 7,
-                        maxBarThickness: 48
-                    }]
-                },
-                options: {
-                    ...opciones,
-                    indexAxis: "y",
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            ticks: {
-                                stepSize: 1,
-                                precision: 0
-                            }
-                        }
-                    }
-                }
-            }
-        );
-    }
-</script>
+    <footer class="pie">
+        Manzanita Store · 2026
+    </footer>
 
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -533,6 +533,376 @@ a:has(> svg:only-child) > svg {
 }
 </style>
 
+<style id="ventas-estilo-unificado">
+:root {
+    --verde: #173f32;
+    --medio: #245442;
+    --boton: #173f32;
+    --fondo: #f4f6f4;
+    --gris: #65746b;
+}
+
+body {
+    background: #f4f6f4 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+.header {
+    padding: 16px 28px !important;
+    box-shadow: none !important;
+}
+
+.header-content {
+    max-width: 1350px !important;
+}
+
+.brand-icon,
+.brand p,
+.header-actions .salir {
+    display: none !important;
+}
+
+.brand h1,
+.brand h1 span {
+    color: white !important;
+    font-size: 21px !important;
+}
+
+.btn-inicio {
+    background: white !important;
+    color: #173f32 !important;
+    border-radius: 6px !important;
+}
+
+.contenido {
+    max-width: 1350px !important;
+    margin: 35px auto !important;
+    padding: 0 25px !important;
+}
+
+.page-title {
+    margin-bottom: 25px !important;
+}
+
+.page-title small {
+    display: none !important;
+}
+
+.page-title h2 {
+    font-size: 28px !important;
+    margin: 0 0 8px !important;
+    color: #173f32 !important;
+}
+
+.page-title p {
+    font-size: 14px !important;
+}
+
+.btn-nuevo,
+.btn-buscar {
+    background: #173f32 !important;
+    color: white !important;
+    border-radius: 6px !important;
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+    transform: none !important;
+}
+
+.btn-nuevo:hover,
+.btn-buscar:hover {
+    background: #245442 !important;
+}
+
+.welcome {
+    display: none !important;
+}
+
+.resumen {
+    gap: 16px !important;
+    margin-bottom: 20px !important;
+}
+
+.resumen-card {
+    background: #dceee1 !important;
+    border: 1px solid #c2dbc9 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    padding: 20px !important;
+}
+
+.resumen-icon {
+    background: white !important;
+    border-radius: 8px !important;
+}
+
+.resumen-card h3 {
+    color: #173f32 !important;
+}
+
+.tabla-card {
+    border: 1px solid #dce3de !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+.tabla-heading {
+    padding: 20px !important;
+}
+
+.buscador {
+    padding: 16px 20px !important;
+    gap: 10px !important;
+}
+
+.buscador input {
+    width: 250px !important;
+    max-width: 100% !important;
+    flex: 0 1 250px !important;
+}
+
+.buscador input,
+.buscador select {
+    height: 40px !important;
+    border: 1px solid #dce3de !important;
+    border-radius: 6px !important;
+    background: white !important;
+}
+
+thead {
+    background: #f7f9f7 !important;
+}
+
+th {
+    padding: 15px !important;
+    font-size: 12px !important;
+}
+
+td {
+    padding: 14px 15px !important;
+    font-size: 13px !important;
+}
+
+.ver-detalle {
+    color: #173f32 !important;
+}
+
+@media (max-width: 650px) {
+    .contenido {
+        padding: 0 14px !important;
+    }
+
+    .resumen {
+        grid-template-columns: 1fr !important;
+    }
+
+    .buscador input {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+}
+</style>
+<style id="ventas-ajuste-final">
+/* OCULTAR TARJETAS GRANDES */
+.resumen {
+    display: none !important;
+}
+
+/* BOTONES UNIFORMES */
+.btn-nuevo,
+.btn-buscar,
+.btn-inicio {
+    min-height: 40px !important;
+    padding: 10px 18px !important;
+    border-radius: 6px !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background .2s !important;
+}
+
+/* BOTÓN NUEVA VENTA */
+.btn-nuevo,
+.btn-buscar {
+    background: #173f32 !important;
+    color: white !important;
+    border: 1px solid #173f32 !important;
+}
+
+.btn-nuevo:hover,
+.btn-buscar:hover {
+    background: #245442 !important;
+}
+
+/* BOTÓN REGRESAR AL MENÚ */
+.btn-inicio {
+    background: white !important;
+    color: #173f32 !important;
+    border: 1px solid transparent !important;
+}
+
+.btn-inicio:hover {
+    background: #edf3ee !important;
+}
+
+/* ENLACES DE DETALLE */
+.ver-detalle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 36px !important;
+    padding: 8px 12px !important;
+    background: #dceee1 !important;
+    color: #173f32 !important;
+    border: 1px solid #c2dbc9 !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+.ver-detalle:hover {
+    background: #d1e8d8 !important;
+    text-decoration: none !important;
+}
+
+/* BUSCADOR Y FILTROS */
+.buscador input,
+.buscador select {
+    height: 40px !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+}
+
+/* LISTADO MÁS COMPACTO */
+.tabla-card {
+    margin-top: 0 !important;
+    border-radius: 8px !important;
+}
+
+.tabla-heading {
+    padding: 18px 20px !important;
+}
+
+th {
+    font-size: 12px !important;
+}
+
+td {
+    font-size: 13px !important;
+}
+
+/* ENCABEZADO */
+.header {
+    padding: 16px 28px !important;
+}
+
+@media (max-width: 650px) {
+    .header {
+        padding: 14px !important;
+    }
+}
+</style>
+<style id="ventas-tabla-compacta">
+/* CONTENEDOR DEL LISTADO */
+.tabla-card {
+    max-width: 1050px !important;
+    margin: 0 auto 20px !important;
+    border-radius: 8px !important;
+}
+
+/* ENCABEZADO */
+.tabla-heading {
+    padding: 12px 16px !important;
+}
+
+.tabla-heading h3 {
+    font-size: 16px !important;
+    margin-bottom: 4px !important;
+}
+
+.tabla-heading p {
+    font-size: 12px !important;
+    margin: 0 !important;
+}
+
+/* BUSCADOR */
+.buscador {
+    padding: 12px 16px !important;
+    gap: 8px !important;
+}
+
+.buscador input {
+    width: 250px !important;
+    height: 36px !important;
+    font-size: 12px !important;
+}
+
+.buscador select {
+    width: 175px !important;
+    height: 36px !important;
+    font-size: 12px !important;
+}
+
+.btn-buscar {
+    min-height: 36px !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+}
+
+/* TABLA */
+.tabla-contenedor {
+    overflow-x: auto !important;
+}
+
+table {
+    width: 100% !important;
+    min-width: 750px !important;
+}
+
+th {
+    padding: 10px 12px !important;
+    font-size: 11px !important;
+}
+
+td {
+    padding: 9px 12px !important;
+    font-size: 12px !important;
+}
+
+/* BOTÓN VER DETALLE */
+.ver-detalle {
+    min-height: 30px !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    font-size: 11px !important;
+}
+
+/* MÉTODOS DE PAGO */
+.metodo-etiqueta {
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+}
+
+/* PIE */
+.tabla-footer {
+    padding: 10px 16px !important;
+    font-size: 12px !important;
+}
+
+@media (max-width: 650px) {
+    .tabla-card {
+        max-width: 100% !important;
+    }
+
+    .buscador input,
+    .buscador select,
+    .btn-buscar {
+        width: 100% !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -557,7 +927,7 @@ a:has(> svg:only-child) > svg {
 
             <a href="{{ url_for('dashboard') if rol == 'Administrador' else url_for('ventas') }}"
                class="btn-inicio">
-                🏠 Inicio
+                Regresar al menú
             </a>
 
             <a href="{{ url_for('logout') }}"
@@ -942,12 +1312,142 @@ a:has(> svg:only-child) > svg {
         moneda(total);
 
     document.getElementById("promedio").textContent =
-        moneda(ventas.length  total / ventas.length : 0);
+        moneda(ventas.length ? total / ventas.length : 0);
 
     // MOSTRAR TODOS LOS REGISTROS.
 
     mostrar(ventas);
 </script>
 
+<style id="ventas-modal-estilo">
+.ventas-modal-fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(12,30,23,.65);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+.ventas-modal-fondo.activo {
+    display: flex;
+}
+.ventas-modal-ventana {
+    width: 580px;
+    max-width: 95vw;
+    height: min(90vh, 850px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+.ventas-modal-cabecera {
+    background: #173f32;
+    color: white;
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ventas-modal-cabecera h2 {
+    margin: 0;
+    color: white;
+    font-size: 19px;
+}
+.ventas-modal-cerrar {
+    background: white;
+    color: #173f32;
+    border: 1px solid #c2dbc9;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ventas-modal-marco {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #f4f6f4;
+}
+</style>
+
+<div id="modalVentas" class="ventas-modal-fondo"
+     role="dialog" aria-modal="true"
+     aria-label="Ventana de ventas" aria-hidden="true">
+    <div class="ventas-modal-ventana">
+        <div class="ventas-modal-cabecera">
+            <h2 id="tituloModalVentas">Ventas</h2>
+            <button id="cerrarModalVentas" type="button"
+                    class="ventas-modal-cerrar">Cerrar</button>
+        </div>
+        <iframe id="marcoModalVentas"
+                class="ventas-modal-marco"
+                title="Contenido de ventas"></iframe>
+    </div>
+</div>
+
+<script id="ventas-modal-script">
+document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("modalVentas");
+    const marco = document.getElementById("marcoModalVentas");
+    const titulo = document.getElementById("tituloModalVentas");
+    const cerrar = document.getElementById("cerrarModalVentas");
+
+    function abrirModal(url, nombre) {
+        titulo.textContent = nombre;
+        marco.src = url;
+        modal.classList.add("activo");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        cerrar.focus();
+    }
+
+    function cerrarModal() {
+        modal.classList.remove("activo");
+        modal.setAttribute("aria-hidden", "true");
+        marco.removeAttribute("src");
+        document.body.style.overflow = "";
+    }
+
+    document.addEventListener("click", function (evento) {
+        const enlace = evento.target.closest(
+            "a.btn-nuevo, a.ver-detalle"
+        );
+
+        if (!enlace) return;
+
+        evento.preventDefault();
+
+        const esNueva = enlace.classList.contains("btn-nuevo");
+
+        abrirModal(
+            enlace.href,
+            esNueva ? "Nueva venta" : "Detalle de venta"
+        );
+    });
+
+    cerrar.addEventListener("click", cerrarModal);
+
+    modal.addEventListener("click", function (evento) {
+        if (evento.target === modal) cerrarModal();
+    });
+
+    document.addEventListener("keydown", function (evento) {
+        if (evento.key === "Escape" &&
+            modal.classList.contains("activo")) {
+            cerrarModal();
+        }
+    });
+});
+</script>
 </body>
 </html>
+
+
+
+
+
+

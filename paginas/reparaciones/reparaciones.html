@@ -439,6 +439,7 @@ body {
 </div><p id="registroError" class="registro-error" role="status" aria-live="polite"></p></div>
 <form id="registroFormulario" novalidate>
 <div id="registroCliente" class="registro-pantalla" hidden><button type="button" class="registro-volver" data-volver>Volver a las opciones</button><div class="registro-grid">
+<div class="registro-campo full"><label for="cuentaCliente">Cuenta del cliente *</label><select id="cuentaCliente" name="usuario_cliente" required><option value="">Selecciona una cuenta registrada</option></select></div>
 <div class="registro-campo full"><label for="nuevoCliente">Nombre del cliente *</label><input id="nuevoCliente" name="cliente" required maxlength="100" placeholder="Nombre completo"></div>
 <div class="registro-campo full"><label for="nuevoTelefono">Teléfono *</label><input id="nuevoTelefono" name="telefono" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10 dígitos"></div>
 </div></div>
@@ -463,20 +464,10 @@ body {
 <script>
 // Registros originales de demostración de este archivo. No son una base de datos.
 // El diagnóstico procede del archivo detalle_reparacion.html; trabajo y entrega quedan sin registrar.
-const reparaciones = [
-  {id:1,folio:'REP-001',cliente:'Juan Pérez',equipo:'iPhone 13',estado:'En proceso',diagnostico:'Revisión del puerto de carga pendiente.'},
-  {id:2,folio:'REP-002',cliente:'María González',equipo:'MacBook Air',estado:'Finalizada',diagnostico:'Se realizó revisión y servicio de batería.'},
-  {id:3,folio:'REP-003',cliente:'Carlos López',equipo:'iPad Pro',estado:'Pendiente',diagnostico:'Pendiente de revisión.'}
-];
-// Los cambios de edición se conservan en este navegador (no en MySQL).
-const CLAVE_REPARACIONES='manzanita_reparaciones_demo_v1';
-try {
-  const guardados=JSON.parse(localStorage.getItem(CLAVE_REPARACIONES)||'{}');
-  reparaciones.forEach(r=>{if(guardados[r.id]&&typeof guardados[r.id]==='object')Object.assign(r,guardados[r.id]);});
-} catch(e) { console.warn('No fue posible cargar los cambios locales.',e); }
-// Reparaciones nuevas guardadas en este navegador.
-const CLAVE_NUEVAS='manzanita_reparaciones_nuevas_v1';
-try { const nuevas=JSON.parse(localStorage.getItem(CLAVE_NUEVAS)||'[]');if(Array.isArray(nuevas))nuevas.forEach(r=>{if(r&&Number.isInteger(r.id)&&r.id>0&&!reparaciones.some(x=>x.id===r.id))reparaciones.push(r)}); }catch(e){console.warn('No se pudieron leer reparaciones nuevas',e)}
+const reparaciones = [];
+const cuentasClientes = [];
+const selectorCliente=document.getElementById('cuentaCliente');
+selectorCliente.addEventListener('change',()=>{const c=cuentasClientes.find(x=>x.usuario===selectorCliente.value);if(c)document.getElementById('nuevoCliente').value=c.nombre;});
 const rutaDetalle = {{ url_for('detalle_reparacion', id=0)|tojson }};
 const rutaEditar = {{ url_for('editar_reparacion', id=0)|tojson }};
 const tarjetas=document.getElementById('tarjetas'), buscar=document.getElementById('buscar'), fondo=document.getElementById('modalFondo');
@@ -490,6 +481,7 @@ fondo.hidden=false;document.body.classList.add('modal-abierto');document.getElem
 function cerrarDetalle(){fondo.hidden=true;document.body.classList.remove('modal-abierto');if(ultimoFoco&&ultimoFoco.isConnected)ultimoFoco.focus()}
 function render(){const q=buscar.value.toLocaleLowerCase('es').trim();const datos=reparaciones.filter(r=>[r.folio,r.cliente,r.equipo,r.estado].some(x=>String(x||'').toLocaleLowerCase('es').includes(q)));document.getElementById('conteo').textContent=datos.length+' '+(datos.length===1?'reparación':'reparaciones');tarjetas.replaceChildren();if(!datos.length){const vacio=document.createElement('div');vacio.className='vacio';vacio.textContent='No se encontraron reparaciones.';tarjetas.append(vacio);return}
 for(const r of datos){const tarjeta=document.createElement('button');tarjeta.type='button';tarjeta.className='tarjeta';const arriba=document.createElement('div');arriba.className='tarjeta-superior';const folio=document.createElement('span');folio.className='folio';folio.textContent=r.folio;const estado=document.createElement('span');estado.className='estado '+claseEstado(r.estado);estado.textContent=r.estado;arriba.append(folio,estado);const centro=document.createElement('div');const titulo=document.createElement('h3');titulo.textContent=r.equipo;const cliente=document.createElement('p');cliente.className='cliente';cliente.textContent=r.cliente;centro.append(titulo,cliente);const abajo=document.createElement('div');abajo.className='tarjeta-inferior';const entrega=document.createElement('div');const label=document.createElement('span');label.className='campo-titulo';label.textContent='Entrega estimada';const fecha=document.createElement('span');fecha.className='fecha';fecha.textContent=r.fecha_entrega??r.entrega_estimada??'Sin registrar';entrega.append(label,fecha);const ver=document.createElement('span');ver.className='detalle-link';ver.textContent='Ver detalles';abajo.append(entrega,ver);tarjeta.append(arriba,centro,abajo);tarjeta.addEventListener('click',()=>abrirDetalle(r));tarjetas.append(tarjeta)}}
+fetch('/api/reparaciones').then(r=>{if(!r.ok)throw Error('No se pudo consultar');return r.json()}).then(d=>{reparaciones.push(...d.reparaciones);cuentasClientes.push(...d.clientes);cuentasClientes.forEach(c=>{const o=document.createElement('option');o.value=c.usuario;o.textContent=c.nombre+' ('+c.usuario+')';selectorCliente.append(o)});render()}).catch(e=>{document.getElementById('conteo').textContent='Error al cargar reparaciones';console.error(e)});
 buscar.addEventListener('input',render);document.getElementById('cerrarX').addEventListener('click',cerrarDetalle);document.getElementById('cerrarAbajo').addEventListener('click',cerrarDetalle);fondo.addEventListener('click',e=>{if(e.target===fondo)cerrarDetalle()});document.addEventListener('keydown',e=>{if(fondo.hidden)return;if(e.key==='Escape')cerrarDetalle();if(e.key==='Tab'){const elementos=[...fondo.querySelectorAll('button,a[href]')].filter(x=>!x.disabled);const primero=elementos[0],ultimo=elementos[elementos.length-1];if(e.shiftKey&&document.activeElement===primero){e.preventDefault();ultimo.focus()}else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primero.focus()}}});render();
 
 // Registro modal con tres pantallas; solo guarda al confirmar todas las secciones.
@@ -520,15 +512,13 @@ document.getElementById('registroCancelar').addEventListener('click',cerrarRegis
 regFondo.addEventListener('click',e=>{if(e.target===regFondo)cerrarRegistro()});
 document.querySelectorAll('[data-ir]').forEach(b=>b.addEventListener('click',()=>mostrarRegistro(b.dataset.ir)));
 document.querySelectorAll('[data-volver]').forEach(b=>b.addEventListener('click',()=>mostrarRegistro()));
-regAccion.addEventListener('click',()=>{
+regAccion.addEventListener('click',async ()=>{
  if(seccionRegistro){const invalido=camposSeccion(seccionRegistro).find(c=>!c.checkValidity());if(invalido){invalido.reportValidity();return;}mostrarRegistro();return;}
  for(const sec of seccionesRegistro){const invalido=camposSeccion(sec).find(c=>!c.checkValidity());if(invalido){mostrarRegistro(sec);invalido.reportValidity();return;}}
  const datos=Object.fromEntries(new FormData(regForm).entries());
- let previas=[];try{const x=JSON.parse(localStorage.getItem(CLAVE_NUEVAS)||'[]');if(Array.isArray(x))previas=x}catch(e){}
- const usados=new Set([...reparaciones,...previas].map(x=>Number(x.id)));
- let id=Math.max(0,...usados)+1;while(usados.has(id))id++;
- const nuevo={id,folio:'REP-'+String(id).padStart(3,'0'),cliente:datos.cliente.trim(),telefono:datos.telefono,equipo:datos.dispositivo+(datos.modelo?' '+datos.modelo.trim():''),dispositivo:datos.dispositivo,modelo:datos.modelo,serie:datos.serie,falla:datos.falla,fecha:datos.fecha,tecnico:datos.tecnico,costo:Number(datos.costo),estado:datos.estado,diagnostico:datos.diagnostico,trabajo_realizar:datos.trabajo_realizar,fecha_entrega:datos.fecha_entrega};
- try{localStorage.setItem(CLAVE_NUEVAS,JSON.stringify([...previas,nuevo]));reparaciones.push(nuevo);buscar.value='';render();cerrarRegistro();}catch(e){regError.textContent='No se pudo guardar. Revisa el almacenamiento del navegador.';}
+ const nuevo={usuario_cliente:datos.usuario_cliente,cliente:datos.cliente.trim(),telefono:datos.telefono,equipo:datos.dispositivo+(datos.modelo?' '+datos.modelo.trim():''),dispositivo:datos.dispositivo,modelo:datos.modelo,serie:datos.serie,falla:datos.falla,fecha:datos.fecha,tecnico:datos.tecnico,costo:Number(datos.costo),estado:datos.estado,diagnostico:datos.diagnostico,trabajo_realizar:datos.trabajo_realizar,fecha_entrega:datos.fecha_entrega};
+ try{const respuesta=await fetch('/api/reparaciones',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(nuevo)});const resultado=await respuesta.json();if(!respuesta.ok)throw Error(resultado.error||'No se pudo guardar');reparaciones.push(resultado);buscar.value='';render();cerrarRegistro();}catch(e){regError.textContent=e.message;}
+
 });
 document.addEventListener('keydown',e=>{if(regFondo.hidden)return;if(e.key==='Escape'){e.preventDefault();cerrarRegistro()}if(e.key==='Tab'){const elementos=[...regFondo.querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled&&x.getClientRects().length);if(!elementos.length)return;const primero=elementos[0],ultimo=elementos.at(-1);if(e.shiftKey&&document.activeElement===primero){e.preventDefault();ultimo.focus()}else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primero.focus()}}});
 </script>
