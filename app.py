@@ -1,4 +1,4 @@
-﻿import json
+import json
 import math
 import os
 import secrets
@@ -324,7 +324,7 @@ def panel_cliente():
         return redirect(url_for("login"))
 
     return render_template(
-    "tienda/panel_cliente.html", productos_catalogo=[p for p in cargar_productos() if isinstance(p, dict)],
+    "tienda/panel_cliente.html", reparaciones_cliente=[r for r in cargar_reparaciones_servidor() if r.get("usuario_cliente", "").casefold() == session.get("usuario", "").casefold()], productos_catalogo=[p for p in cargar_productos() if isinstance(p, dict)],
     cuenta=cuenta,
     nombre=session.get("nombre"),
     rol=obtener_rol(),
@@ -1790,6 +1790,84 @@ registrar_pagina(
 )
 
 
+
+# ==========================================================
+# REPARACIONES COMPARTIDAS: persistencia en JSON del servidor
+# ==========================================================
+ARCHIVO_REPARACIONES = os.path.join(app.root_path, "reparaciones_datos.json")
+
+def cargar_reparaciones_servidor():
+    if not os.path.isfile(ARCHIVO_REPARACIONES):
+        return []
+    try:
+        with open(ARCHIVO_REPARACIONES, encoding="utf-8") as f:
+            datos = json.load(f)
+        return datos if isinstance(datos, list) else []
+    except (OSError, ValueError):
+        return []
+
+def guardar_reparaciones_servidor(datos):
+    temporal = ARCHIVO_REPARACIONES + ".tmp"
+    with open(temporal, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent=2)
+    os.replace(temporal, ARCHIVO_REPARACIONES)
+
+def clientes_para_reparaciones():
+    return sorted([
+        {"usuario": u.get("usuario", ""), "nombre": (u.get("nombre", "") + " " + u.get("apellidos", "")).strip()}
+        for u in cargar_usuarios() if str(u.get("rol", "")).casefold() == "cliente" and u.get("usuario")
+    ], key=lambda u: u["nombre"].casefold())
+
+@app.route("/api/reparaciones", methods=["GET", "POST"])
+@requiere_rol("Administrador", "Técnico")
+def api_reparaciones():
+    if request.method == "GET":
+        return {"reparaciones": cargar_reparaciones_servidor(), "clientes": clientes_para_reparaciones()}
+    if request.content_length and request.content_length > 20000:
+        return {"error": "Datos demasiado grandes"}, 413
+    datos = request.get_json(silent=True) or {}
+    usuario = str(datos.get("usuario_cliente", "")).strip()
+    validos = {x["usuario"].casefold(): x for x in clientes_para_reparaciones()}
+    if usuario.casefold() not in validos:
+        return {"error": "Selecciona una cuenta de cliente válida."}, 400
+    if not str(datos.get("equipo", "")).strip():
+        return {"error": "Falta el equipo."}, 400
+    try:
+        costo = float(datos.get("costo", 0))
+        if not math.isfinite(costo) or costo < 0: raise ValueError()
+    except (ValueError, TypeError):
+        return {"error": "Costo no válido"}, 400
+    registros = cargar_reparaciones_servidor()
+    nuevo_id = max([int(r.get("id", 0)) for r in registros if str(r.get("id", "")).isdigit()] or [0]) + 1
+    permitidos = ("cliente", "telefono", "equipo", "dispositivo", "modelo", "serie", "falla", "fecha", "tecnico", "estado", "diagnostico", "trabajo_realizar", "fecha_entrega")
+    nuevo = {k: str(datos.get(k, ""))[:1500] for k in permitidos}
+    nuevo.update(id=nuevo_id, folio=f"REP-{nuevo_id:03d}", costo=costo, usuario_cliente=validos[usuario.casefold()]["usuario"])
+    registros.append(nuevo)
+    guardar_reparaciones_servidor(registros)
+    return nuevo, 201
+
+@app.route("/api/reparaciones/<int:reparacion_id>", methods=["PUT"])
+@requiere_rol("Administrador", "Técnico")
+def api_actualizar_reparacion(reparacion_id):
+    datos = request.get_json(silent=True) or {}
+    registros = cargar_reparaciones_servidor()
+    registro = next((r for r in registros if r.get("id") == reparacion_id), None)
+    if registro is None:
+        return {"error": "Reparación no encontrada"}, 404
+    permitidos = ("cliente", "telefono", "equipo", "serie", "falla", "diagnostico", "trabajo_realizar", "fecha", "fecha_entrega", "tecnico", "estado")
+    for campo in permitidos:
+        if campo in datos:
+            registro[campo] = str(datos[campo])[:1500]
+    if "costo" in datos:
+        try:
+            costo = float(datos["costo"])
+            if not math.isfinite(costo) or costo < 0: raise ValueError()
+            registro["costo"] = costo
+        except (ValueError, TypeError):
+            return {"error": "Costo no válido"}, 400
+    guardar_reparaciones_servidor(registros)
+    return registro
+
 # ==========================================================
 # 16. MÓDULO DE TICKETS
 # ==========================================================
@@ -2062,6 +2140,24 @@ registrar_pagina(
 
 
 # ==========================================================
+@app.context_processor
+def inyectar_productos_ventas():
+    if request.endpoint == "nueva_venta" and "usuario" in session:
+        productos = [
+            {
+                "id": p.get("id"),
+                "codigo": p.get("codigo"),
+                "nombre": p.get("nombre"),
+                "precio": p.get("precio"),
+                "stock": p.get("stock")
+            }
+            for p in cargar_productos()
+            if isinstance(p, dict) and p.get("activo", True)
+        ]
+        return {"productos_venta": productos}
+
+    return {}
+
 # 19. MÓDULO DE REPORTES
 # ==========================================================
 
@@ -2076,6 +2172,21 @@ registrar_pagina(
     "reporte_inventario",
     "/reportes/inventario",
     "reportes/reporte_inventario.html",
+    ("Administrador",)
+)
+
+
+registrar_pagina(
+    "reporte_tickets",
+    "/reportes/tickets",
+    "reportes/reporte_tickets.html",
+    ("Administrador",)
+)
+
+registrar_pagina(
+    "reporte_reparaciones",
+    "/reportes/reparaciones",
+    "reportes/reporte_reparaciones.html",
     ("Administrador",)
 )
 
@@ -2124,5 +2235,6 @@ if __name__ == "__main__":
         port=5000,
         debug=False
     )
+
 
 

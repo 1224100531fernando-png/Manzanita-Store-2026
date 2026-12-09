@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -588,6 +588,84 @@ a:has(> svg:only-child) > svg {
 }
 </style>
 
+<style id="nueva-venta-compacta">
+body {
+    background: #ffffff !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* OCULTAR ELEMENTOS DE LA PÁGINA COMPLETA */
+header,
+.header,
+.encabezado,
+.page-title,
+.welcome,
+footer,
+.pie {
+    display: none !important;
+}
+
+/* AJUSTAR CONTENIDO A LA VENTANA */
+.contenido,
+.contenedor,
+main {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px !important;
+}
+
+/* TARJETAS DEL FORMULARIO */
+.form-card,
+.card,
+.panel,
+.seccion-card {
+    border: 1px solid #dce3de !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 16px !important;
+    margin-bottom: 15px !important;
+}
+
+/* TÍTULOS */
+h2, h3 {
+    color: #173f32 !important;
+}
+
+/* CAMPOS */
+input,
+select,
+textarea {
+    max-width: 100% !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+}
+
+/* BOTONES */
+button,
+.btn,
+.btn-principal,
+.btn-agregar,
+.btn-guardar {
+    border-radius: 6px !important;
+    font-size: 13px !important;
+}
+
+button[type="submit"],
+.btn-principal,
+.btn-guardar {
+    background: #173f32 !important;
+    color: white !important;
+}
+
+@media (max-width: 650px) {
+    main,
+    .contenido,
+    .contenedor {
+        padding: 12px !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -940,32 +1018,7 @@ a:has(> svg:only-child) > svg {
     // PRODUCTOS DEMOSTRATIVOS.
     // NO SE CONSULTAN DESDE MYSQL.
 
-    const productos = [
-        {
-            codigo: "PROD-001",
-            nombre: "iPhone 13",
-            precio: 9500,
-            stock: 8
-        },
-        {
-            codigo: "PROD-002",
-            nombre: "MacBook Air M2",
-            precio: 18500,
-            stock: 2
-        },
-        {
-            codigo: "PROD-003",
-            nombre: "Cargador USB-C",
-            precio: 450,
-            stock: 15
-        },
-        {
-            codigo: "PROD-004",
-            nombre: "Pantalla iPhone 11",
-            precio: 1200,
-            stock: 0
-        }
-    ];
+    const productos = {{ productos_venta | tojson }};
 
     // ELEMENTOS DEL FORMULARIO.
 
@@ -1167,7 +1220,7 @@ a:has(> svg:only-child) > svg {
             );
 
             const acumulado =
-                cantidad + (existente.cantidad || 0);
+                cantidad + (existente?.cantidad || 0);
 
             if (
                 !Number.isSafeInteger(cantidad) ||
@@ -1255,5 +1308,188 @@ a:has(> svg:only-child) > svg {
     mostrarCarrito();
 </script>
 
+<style id="nueva-venta-minimalista">
+/* ESTRUCTURA GENERAL */
+body {
+    background: white !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* OCULTAR ELEMENTOS DECORATIVOS */
+header,
+.header,
+.encabezado,
+.page-title,
+.welcome,
+footer,
+.pie,
+.volver,
+.btn-volver,
+.breadcrumb,
+.section-icon,
+.card-icon,
+.form-icon,
+.resumen-icon,
+.icono-seccion {
+    display: none !important;
+}
+
+/* CONTENIDO COMPACTO */
+main,
+.contenido,
+.contenedor {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px 14px !important;
+}
+
+/* TARJETAS */
+.form-card,
+.card,
+.panel,
+.seccion-card {
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+    border: 1px solid #dce3de !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+/* TÍTULOS */
+h2, h3 {
+    color: #173f32 !important;
+    font-size: 17px !important;
+    margin-bottom: 12px !important;
+}
+
+/* CAMPOS */
+label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #26352c !important;
+}
+
+input,
+select,
+textarea {
+    min-height: 38px !important;
+    padding: 8px 11px !important;
+    border: 1px solid #dce3de !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+}
+
+/* BOTONES */
+button,
+.btn {
+    min-height: 38px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+button[type="submit"],
+.btn-principal,
+.btn-guardar {
+    background: #173f32 !important;
+    color: white !important;
+}
+
+/* TABLA */
+th {
+    padding: 10px !important;
+    font-size: 11px !important;
+}
+
+td {
+    padding: 10px !important;
+    font-size: 12px !important;
+}
+
+/* OCULTAR TEXTO DECORATIVO Y DE DEMOSTRACIÓN */
+.descripcion,
+.section-description,
+.card-description,
+.nota-demo,
+.demo-note,
+.aviso-demo {
+    display: none !important;
+}
+</style>
+
+<script id="nueva-venta-limpieza">
+document.addEventListener("DOMContentLoaded", function () {
+    const raiz = document.querySelector("main") || document.body;
+
+    /* QUITAR ENLACE DE REGRESO */
+    raiz.querySelectorAll("a").forEach(function (enlace) {
+        if (enlace.textContent.trim().includes("Volver a ventas")) {
+            enlace.style.display = "none";
+        }
+    });
+
+    /* QUITAR FIGURAS DECORATIVAS */
+    raiz.querySelectorAll("span, div").forEach(function (elemento) {
+        if (elemento.children.length !== 0) return;
+
+        const texto = elemento.textContent.trim();
+
+        if (/^[👤👨👩🧑📦💰💵🛍️📊]+$/u.test(texto)) {
+            elemento.style.display = "none";
+        }
+    });
+
+    /* QUITAR AVISOS DE DEMOSTRACIÓN */
+    raiz.querySelectorAll("p, small").forEach(function (elemento) {
+        const texto = elemento.textContent.toLowerCase();
+
+        if (
+            texto.includes("son datos de demostración") ||
+            texto.includes("sistema definitivo deberá")
+        ) {
+            elemento.style.display = "none";
+        }
+    });
+
+    /* OCULTAR DESGLOSE DE IVA, SIN BORRAR SUS ELEMENTOS */
+    raiz.querySelectorAll("label, span, p, div").forEach(function (elemento) {
+        if (elemento.children.length > 2) return;
+
+        const texto = elemento.textContent.trim();
+
+        if (
+            texto === "IVA de demostración" ||
+            texto === "IVA"
+        ) {
+            const fila = elemento.closest(".resumen-fila, .total-fila");
+            if (fila) fila.style.display = "none";
+        }
+    });
+
+    /* FIJAR IVA EN CERO SI EXISTE EL SELECTOR */
+    const selectorIVA = Array.from(
+        raiz.querySelectorAll("select")
+    ).find(function (select) {
+        return /iva|impuesto/i.test(select.id + " " + select.name);
+    });
+
+    if (selectorIVA) {
+        const opcionCero = Array.from(selectorIVA.options).find(
+            opcion => Number(opcion.value) === 0
+        );
+
+        if (opcionCero) {
+            selectorIVA.value = opcionCero.value;
+            selectorIVA.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+    }
+});
+</script>
 </body>
 </html>
+
+
+
+

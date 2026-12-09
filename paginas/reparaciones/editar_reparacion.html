@@ -12,34 +12,24 @@
 </style></head><body>
 <header class="header"><div class="header-inner"><div class="logo">🍏 Manzanita <span>Store</span></div><a class="nav" href="{{ url_for('reparaciones') }}">Reparaciones</a></div></header>
 <div class="fondo"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo"><div class="modal-head"><div><small>MANZANITA STORE / SERVICIO TÉCNICO</small><h1 id="titulo">Editar servicio</h1><p id="subtitulo">Actualiza la información de la reparación</p></div><a class="cerrar" aria-label="Cerrar" href="{{ url_for('reparaciones') }}">×</a></div>
-<form id="formulario" style="display:flex;flex-direction:column;min-height:0" hidden><div class="form-scroll"><p class="aviso">Los cambios se guardan temporalmente en este navegador. Todavía no se sincronizan con una base de datos.</p>
+<form id="formulario" style="display:flex;flex-direction:column;min-height:0" hidden><div class="form-scroll"><p class="aviso">Los cambios se guardan en el servidor y el cliente podrá consultar el avance.</p>
 <div class="section"><h2>Cliente y equipo</h2><div class="grid"><div class="campo"><label for="cliente">Cliente</label><input id="cliente" required maxlength="100"></div><div class="campo"><label for="telefono">Teléfono</label><input id="telefono" maxlength="10" inputmode="numeric" pattern="[0-9]{10}"></div><div class="campo"><label for="equipo">Dispositivo</label><input id="equipo" required maxlength="100"></div><div class="campo"><label for="serie">Número de serie</label><input id="serie" maxlength="100"></div></div></div>
 <div class="section"><h2>Diagnóstico y trabajo</h2><div class="grid"><div class="campo full"><label for="falla">Falla reportada</label><textarea id="falla" maxlength="1000"></textarea></div><div class="campo full"><label for="diagnostico">Diagnóstico técnico</label><textarea id="diagnostico" maxlength="1000"></textarea></div><div class="campo full"><label for="trabajo_realizar">Trabajo a realizar</label><textarea id="trabajo_realizar" maxlength="1500" placeholder="Describe qué se le hará al equipo..."></textarea></div></div></div>
 <div class="section"><h2>Seguimiento y entrega</h2><div class="grid"><div class="campo"><label for="fecha">Fecha de recepción</label><input type="date" id="fecha"></div><div class="campo"><label for="fecha_entrega">Entrega estimada</label><input type="date" id="fecha_entrega"></div><div class="campo"><label for="tecnico">Técnico responsable</label><input id="tecnico" maxlength="100"></div><div class="campo"><label for="costo">Costo estimado (MXN)</label><input id="costo" type="number" min="0" step="0.01"></div><div class="campo full"><label for="estado">Estado</label><select id="estado"><option>Pendiente</option><option>En proceso</option><option>Finalizada</option><option>Entregada</option><option>Cancelada</option></select></div></div></div>
 </div><div class="footer"><span id="mensaje" class="mensaje" role="status" aria-live="polite"></span><div class="acciones"><a class="btn cancelar" href="{{ url_for('reparaciones') }}">Cancelar</a><button class="btn guardar" type="submit">Guardar cambios</button></div></div></form>
 <div id="error" class="error" hidden>No se encontró la reparación solicitada.</div></section></div>
 <script>
-// Datos originales de demostración; no se conectan a MySQL.
-const registros=[
-{id:1,folio:'REP-001',cliente:'Juan Pérez',telefono:'4151234567',equipo:'iPhone 13',serie:'SN-IP13-001',falla:'El dispositivo no carga correctamente.',diagnostico:'Revisión del puerto de carga pendiente.',tecnico:'Técnico asignado',fecha:'2026-11-10',costo:1200,estado:'En proceso'},
-{id:2,folio:'REP-002',cliente:'María González',telefono:'4159876543',equipo:'MacBook Air',serie:'SN-MBA-002',falla:'La batería se descarga rápidamente.',diagnostico:'Se realizó revisión y servicio de batería.',tecnico:'Técnico asignado',fecha:'2026-11-09',costo:1800,estado:'Finalizada'},
-{id:3,folio:'REP-003',cliente:'Carlos López',telefono:'4155551234',equipo:'iPad Pro',serie:'SN-IPAD-003',falla:'La pantalla no responde correctamente.',diagnostico:'Pendiente de revisión.',tecnico:'Sin asignar',fecha:'2026-11-12',costo:950,estado:'Pendiente'}
-];
-try {const nuevas=JSON.parse(localStorage.getItem('manzanita_reparaciones_nuevas_v1')||'[]');if(Array.isArray(nuevas))nuevas.forEach(x=>{if(x&&Number.isInteger(x.id)&&!registros.some(r=>r.id===x.id))registros.push(x)});}catch(e){console.warn('No se pudieron cargar registros nuevos',e)}
-const CLAVE='manzanita_reparaciones_demo_v1';
 const idActual={{ id|default(0)|int }};
-const folioSolicitado=new URLSearchParams(location.search).get('folio');
-const r=folioSolicitado?registros.find(x=>x.folio===folioSolicitado):registros.find(x=>x.id===idActual);
 const campos=['cliente','telefono','equipo','serie','falla','diagnostico','trabajo_realizar','fecha','fecha_entrega','tecnico','costo','estado'];
 const form=document.getElementById('formulario');
-let guardados={};try{guardados=JSON.parse(localStorage.getItem(CLAVE)||'{}')||{}}catch(e){guardados={}}
-if(!r){document.getElementById('error').hidden=false;}else{
-Object.assign(r,guardados[r.id]||{});
-form.hidden=false;document.getElementById('subtitulo').textContent=r.folio+' · '+r.equipo;
-campos.forEach(k=>document.getElementById(k).value=r[k]??'');
-form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;
-const cambios={};campos.forEach(k=>{cambios[k]=document.getElementById(k).value.trim()});
-cambios.costo=cambios.costo===''?'':Number(cambios.costo);
-try{guardados[r.id]={...(guardados[r.id]||{}),...cambios};localStorage.setItem(CLAVE,JSON.stringify(guardados));location.href={{ url_for('reparaciones')|tojson }};}catch(error){document.getElementById('mensaje').textContent='No se pudo guardar en este navegador.';}
-});}
+fetch('/api/reparaciones').then(r=>{if(!r.ok)throw Error('Error al consultar');return r.json()}).then(d=>{
+ const r=d.reparaciones.find(x=>x.id===idActual);
+ if(!r){document.getElementById('error').hidden=false;return;}
+ form.hidden=false;document.getElementById('subtitulo').textContent=r.folio+' · '+r.equipo;
+ campos.forEach(k=>document.getElementById(k).value=r[k]??'');
+ form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;
+ const cambios={};campos.forEach(k=>cambios[k]=document.getElementById(k).value.trim());
+ try{const res=await fetch('/api/reparaciones/'+idActual,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cambios)});const json=await res.json();if(!res.ok)throw Error(json.error||'Error al guardar');location.href={{ url_for('reparaciones')|tojson }};}catch(err){document.getElementById('mensaje').textContent=err.message;}
+ });
+}).catch(e=>{document.getElementById('error').hidden=false;document.getElementById('error').textContent=e.message});
 </script></body></html>

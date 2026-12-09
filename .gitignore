@@ -1,3 +1,38 @@
 usuarios.json
 __pycache__/
 *.pyc
+# Datos locales de reparaciones
+reparaciones_datos.json
+
+# Entorno y archivos temporales
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Respaldos y archivos comprimidos
+respaldo_reparaciones_*/
+panel_cliente_respaldo_*.html
+*.zip
+
+# Archivos generados
+*.tsbuildinfo
+*.bak
+*.respaldo
+*_respaldo*.html
+*_revision.txt
+
+# Respaldos de trabajo
+respaldo_tickets_*/
+inventario_respaldo_*.html
+perfil_respaldo_*.html
+
+# Datos y fotografías privadas
+reparaciones_datos.json
+static/img/perfiles/
+
+# Scripts temporales de actualización
+actualizar_flask.py

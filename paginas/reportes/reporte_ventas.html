@@ -1,1105 +1,263 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reporte de ventas | Manzanita Store</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <style>
-:root {
-    --verde: #183d32;
-    --medio: #326b43;
-    --limon: #a3d900;
-    --boton: #75ad16;
-    --fondo: #f3f6f1;
-    --texto: #26352c;
-    --gris: #78827a;
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;color:#26352c;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+header{background:#173f32;color:#fff;padding:13px 24px}
+.barra{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.marca{font-size:20px;font-weight:700}
+a{text-decoration:none}
+.btn{display:inline-block;background:#173f32;color:#fff;border:0;border-radius:6px;padding:10px 15px;font-size:12px;font-weight:700;cursor:pointer}
+.btn:hover{background:#245442}
+.btn-blanco{background:#fff;color:#173f32}
+.btn-blanco:hover{background:#e8f0ea}
+main{max-width:1050px;margin:28px auto;padding:0 20px}
+h1{font-size:24px;color:#173f32;margin:0 0 8px}
+.descripcion{font-size:13px;color:#65746b;margin:0 0 20px}
+.panel{background:#fff;border:1px solid #dce3de;border-radius:8px;padding:18px;margin-bottom:15px}
+.herramientas{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input,select{background:#fff;border:1px solid #ccd9d0;border-radius:6px;padding:10px 12px;font-size:13px;min-height:38px}
+input[type=search]{width:290px;max-width:100%}
+.filtros{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:12px;font-weight:700;color:#173f32}
+.tabla-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#e9f2eb;color:#173f32;text-align:left;padding:11px;font-weight:700;white-space:nowrap}
+td{padding:11px;border-bottom:1px solid #e5ebe6}
+tbody tr:hover{background:#f7faf7}
+.nota{color:#65746b;font-size:12px;margin:13px 0 0}
+.vacio{text-align:center;color:#65746b;padding:25px}
+@media(max-width:650px){
+header{padding:12px}
+.marca{font-size:17px}
+main{padding:0 12px;margin:20px auto}
+h1{font-size:21px}
+.panel{padding:12px}
 }
-
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-/* ENCABEZADO */
-
-.header {
-    background: var(--verde);
-    color: white;
-    padding: 18px 0;
-    box-shadow: 0 4px 15px rgba(24,61,50,.12);
-}
-
-.header-content {
-    max-width: 1280px;
-    margin: auto;
-    padding: 0 25px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.brand-icon {
-    width: 48px;
-    height: 48px;
-    background: var(--limon);
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 27px;
-}
-
-.brand h1 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 750;
-}
-
-.brand h1 span { color: var(--limon); }
-
-.brand p {
-    margin: 4px 0 0;
-    color: #b6cfbe;
-    font-size: 12px;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.btn-inicio, .salir {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 20px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 10px;
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: .2s;
-}
-
-.btn-inicio { background: var(--medio); }
-.btn-inicio:hover { background: var(--boton); }
-.salir:hover { background: var(--medio); }
-
-/* CONTENIDO */
-
-.contenido {
-    max-width: 1280px;
-    margin: auto;
-    padding: 38px 25px;
-}
-
-.volver {
-    display: inline-block;
-    color: #548b1a;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.volver:hover { text-decoration: underline; }
-
-.page-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin: 22px 0 27px;
-}
-
-.page-title small, .welcome small {
-    color: var(--boton);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 2px;
-}
-
-.page-title h2 {
-    margin: 9px 0;
-    color: var(--verde);
-    font-size: 34px;
-    font-weight: 800;
-}
-
-.page-title p {
-    color: var(--gris);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.btn-imprimir {
-    padding: 14px 23px;
-    border: none;
-    border-radius: 11px;
-    background: var(--boton);
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.btn-imprimir:hover { background: #608f12; }
-
-/* BIENVENIDA */
-
-.welcome {
-    background: linear-gradient(115deg, var(--verde), var(--medio));
-    border-radius: 19px;
-    padding: 30px 35px;
-    margin-bottom: 25px;
-    color: white;
-    position: relative;
-    overflow: hidden;
-}
-
-.welcome::after {
-    content: "📈";
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 90px;
-    opacity: .15;
-    pointer-events: none;
-}
-
-.welcome small { color: var(--limon); }
-
-.welcome h3 {
-    position: relative;
-    z-index: 1;
-    margin: 10px 0;
-    font-size: 24px;
-}
-
-.welcome p {
-    position: relative;
-    z-index: 1;
-    color: #d8e7dc;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.aviso-demo {
-    background: #fff7e6;
-    border: 1px solid #f4d79d;
-    border-radius: 11px;
-    padding: 14px 19px;
-    margin-bottom: 25px;
-    color: #875b13;
-    font-size: 13px;
-}
-
-/* TARJETAS */
-
-.card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    padding: 27px;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-    margin-bottom: 25px;
-}
-
-.card-title {
-    color: var(--verde);
-    font-size: 19px;
-    font-weight: 750;
-    margin: 0 0 20px;
-}
-
-.card-subtitle {
-    margin: -12px 0 20px;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-/* FILTROS */
-
-.filtros {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 17px;
-    align-items: end;
-}
-
-.campo label {
-    display: block;
-    margin-bottom: 9px;
-    color: #35473a;
-    font-size: 13px;
-    font-weight: 650;
-}
-
-.campo input, .campo select {
-    display: block;
-    width: 100%;
-    padding: 14px 15px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: #fbfcfa;
-    color: var(--texto);
-    font: inherit;
-    font-size: 13px;
-    outline: none;
-}
-
-.campo input:focus, .campo select:focus {
-    border-color: var(--boton);
-    box-shadow: 0 0 0 3px rgba(117,173,22,.12);
-}
-
-.btn-filtrar {
-    width: 100%;
-    padding: 14px 17px;
-    border: none;
-    border-radius: 11px;
-    background: var(--verde);
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.btn-filtrar:hover { background: var(--medio); }
-
-.aviso {
-    color: #b91c1c;
-    font-size: 13px;
-    margin: 13px 0 0;
-    min-height: 18px;
-}
-
-/* ESTADÍSTICAS */
-
-.resumen {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-bottom: 28px;
-}
-
-.resumen-card {
-    display: flex;
-    align-items: center;
-    gap: 19px;
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 17px;
-    padding: 25px;
-    box-shadow: 0 5px 18px rgba(24,61,50,.035);
-}
-
-.resumen-icon {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    border-radius: 15px;
-    background: #eff8dc;
-    font-size: 25px;
-}
-
-.resumen-card:nth-child(2) .resumen-icon {
-    background: #e4f3e9;
-}
-
-.resumen-card:nth-child(3) .resumen-icon {
-    background: #e7f3fa;
-}
-
-.resumen-card p {
-    margin: 0 0 7px;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-.resumen-card h3 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 27px;
-    font-weight: 800;
-    overflow-wrap: anywhere;
-}
-
-#ingresos { color: #159447; }
-#promedio { color: var(--medio); }
-
-/* GRÁFICAS */
-
-.graficas {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 23px;
-    margin-bottom: 27px;
-}
-
-.grafica-card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    padding: 27px;
-    min-width: 0;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.grafica-card h3 {
-    color: var(--verde);
-    font-size: 18px;
-    font-weight: 750;
-    margin: 0 0 6px;
-}
-
-.grafica-card p {
-    color: var(--gris);
-    font-size: 13px;
-    margin: 0 0 20px;
-}
-
-.grafica-area {
-    height: 290px;
-    position: relative;
-}
-
-/* TABLA */
-
-.tabla-card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.tabla-heading {
-    padding: 25px 27px;
-    border-bottom: 1px solid #edf1eb;
-}
-
-.tabla-heading h3 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 19px;
-    font-weight: 750;
-}
-
-.tabla-heading p {
-    margin: 6px 0 0;
-    color: var(--gris);
-    font-size: 13px;
-}
-
-.tabla-scroll { overflow-x: auto; }
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-thead { background: #f5f8f3; }
-
-th {
-    padding: 18px 21px;
-    color: #718177;
-    font-size: 11px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-td {
-    padding: 19px 21px;
-    border-top: 1px solid #eef2ed;
-    font-size: 14px;
-    white-space: nowrap;
-}
-
-tbody tr:hover { background: #f7faf4; }
-
-.folio {
-    color: var(--verde);
-    font-weight: 750;
-}
-
-.total-venta {
-    color: #16813a;
-    font-weight: 750;
-}
-
-.text-right { text-align: right; }
-
-.tabla-footer {
-    padding: 17px 27px;
-    border-top: 1px solid #edf1eb;
-    color: var(--gris);
-    font-size: 12px;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #929b93;
-    font-size: 12px;
-}
-
-/* RESPONSIVO */
-
-@media(max-width: 1000px) {
-    .filtros {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 800px) {
-    .graficas {
-        grid-template-columns: 1fr;
-    }
-
-    .resumen {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width: 650px) {
-    .contenido {
-        padding: 25px 15px;
-    }
-
-    .page-title h2 {
-        font-size: 28px;
-    }
-
-    .welcome {
-        padding: 25px;
-    }
-
-    .welcome::after { display: none; }
-
-    .card, .grafica-card { padding: 21px; }
-
-    .filtros {
-        grid-template-columns: 1fr;
-    }
-
-    .grafica-area { height: 260px; }
-}
-
-@media(max-width: 480px) {
-    .header-content { padding: 0 12px; }
-    .header-actions { gap: 7px; }
-
-    .btn-inicio, .salir {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-}
-
-/* IMPRESIÓN */
-
-@media print {
-    @page { margin: 15mm; }
-
-    body {
-        background: white !important;
-        color: #222 !important;
-    }
-
-    .header, footer, .volver,
-    .btn-imprimir, .btn-filtrar {
-        display: none !important;
-    }
-
-    .contenido {
-        max-width: 100%;
-        padding: 0;
-    }
-
-    .welcome {
-        background: white !important;
-        color: #183d32 !important;
-        border: 1px solid #ddd;
-    }
-
-    .welcome p { color: #555 !important; }
-    .welcome::after { display: none; }
-
-    .card, .grafica-card, .tabla-card {
-        box-shadow: none !important;
-        border: 1px solid #ddd;
-        break-inside: avoid;
-    }
-
-    .tabla-card { break-inside: auto; }
-    tr { break-inside: avoid; }
-    .aviso-demo { border: 1px solid #ddd; }
+@media print{
+@page{margin:15mm}
+header,.herramientas,.descripcion,.filtros{display:none!important}
+body{background:#fff}
+main{max-width:100%;margin:0;padding:0}
+.panel{border:0;padding:0}
+h1{font-size:20px}
+tr{break-inside:avoid}
 }
 </style>
 
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
+<style id="estilos-impresion-manzanita">
+#logo-impresion-manzanita {
+    display: none;
 }
 
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
-}
+@media print {
+    #logo-impresion-manzanita {
+        display: flex !important;
+        align-items: center;
+        gap: 14px;
+        padding: 0 0 15px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #173f32;
+    }
 
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
+    #logo-impresion-manzanita svg {
+        display: block;
+        width: 65px !important;
+        height: 65px !important;
+        min-width: 65px;
+        opacity: 1 !important;
+        filter: none !important;
+    }
+
+    #logo-impresion-manzanita strong {
+        display: block;
+        font-size: 22px;
+        color: #173f32;
+    }
+
+    #logo-impresion-manzanita span {
+        display: block;
+        margin-top: 5px;
+        font-size: 12px;
+        color: #65746b;
+    }
 }
 </style>
 
 </head>
-
 <body>
 
-<!-- ENCABEZADO -->
-
-<header class="header">
-    <div class="header-content">
-
-        <div class="brand">
-            <div class="brand-icon">🍏</div>
-            <div>
-                <h1>Manzanita <span>Store</span></h1>
-                <p>Sistema de gestión</p>
-            </div>
-        </div>
-
-        <div class="header-actions">
-
-            <a href="{{ url_for('dashboard') }}" class="btn-inicio">
-                🏠 Inicio
-            </a>
-
-            <a href="{{ url_for('logout') }}" class="salir">
-                Salir
-            </a>
-
-        </div>
-
-    </div>
+<header>
+<div class="barra">
+<div class="marca">Manzanita Store</div>
+<a class="btn btn-blanco" href="{{ url_for('reportes') }}">Regresar a reportes</a>
+</div>
 </header>
 
-<main class="contenido">
+<main>
 
-    <!-- VOLVER -->
-
-    <a href="{{ url_for('reportes') }}" class="volver">
-        ← Volver a reportes
-    </a>
-
-    <!-- TÍTULO -->
-
-    <div class="page-title">
-
-        <div>
-            <small>ADMINISTRACIÓN</small>
-            <h2>Reporte de ventas</h2>
-            <p>
-                Analiza ingresos, transacciones
-                y métodos de pago.
-            </p>
-        </div>
-
-        <button id="imprimir" type="button" class="btn-imprimir">
-            🖨️ Imprimir reporte
-        </button>
-
+<div id="logo-impresion-manzanita">
+    <svg class="apple-mark" viewBox="0 0 120 120" aria-label="Manzana, logotipo ilustrativo" role="img"><path d="M66 28c0-13 10-22 24-23-1 14-10 23-24 23Z" fill="#9fec1a"/><path d="M62 38C43 25 18 38 17 64c-1 26 19 49 33 49 8 0 12-5 21-5 8 0 13 5 20 4 11-2 21-19 25-33-15-6-20-25-8-37-13-12-28-11-46-4Z" fill="none" stroke="#9fec1a" stroke-width="7" stroke-linejoin="round"/></svg>
+    <div class="datos-empresa">
+        <strong>Manzanita Store</strong>
+        <span>Sistema de gesti&oacute;n</span>
     </div>
+</div>
 
-    <!-- BIENVENIDA -->
+<h1>Reporte de ventas</h1>
+<p class="descripcion">Consulta las operaciones, clientes e importes registrados.</p>
 
-    <section class="welcome">
-        <small>ANÁLISIS COMERCIAL</small>
-        <h3>Estadísticas de ventas</h3>
-        <p>
-            Consulta las operaciones registradas,
-            filtra por fecha y método de pago
-            y revisa el comportamiento de los ingresos.
-        </p>
-    </section>
+<section class="panel">
+<div class="herramientas">
+<input type="search" id="buscar" placeholder="Buscar registro..." aria-label="Buscar registro">
+<button type="button" class="btn" onclick="window.print()">Imprimir reporte</button>
+</div>
+<div class="filtros" style="margin-top:15px">
+<div class="campo">
+<label for="inicio">Fecha inicial</label>
+<input id="inicio" type="date">
+</div>
+<div class="campo">
+<label for="fin">Fecha final</label>
+<input id="fin" type="date">
+</div>
+<div class="campo">
+<label for="metodo">Método de pago</label>
+<select id="metodo">
+<option value="">Todos los métodos</option>
+<option>Efectivo</option>
+<option>Tarjeta</option>
+<option>Transferencia</option>
+</select>
+</div>
+</div>
+</section>
 
-    <div class="aviso-demo">
-        ℹ️ Los datos mostrados son de demostración.
-        Todavía no se consultan desde MySQL.
-    </div>
-
-    <!-- FILTROS -->
-
-    <section class="card">
-
-        <h3 class="card-title">🔎 Filtrar operaciones</h3>
-
-        <div class="filtros">
-
-            <div class="campo">
-                <label for="inicio">Fecha inicial</label>
-                <input id="inicio"
-                       type="date"
-                       value="2026-11-01">
-            </div>
-
-            <div class="campo">
-                <label for="fin">Fecha final</label>
-                <input id="fin"
-                       type="date"
-                       value="2026-11-30">
-            </div>
-
-            <div class="campo">
-                <label for="metodo">Método de pago</label>
-
-                <select id="metodo">
-                    <option value="">Todos los métodos</option>
-                    <option value="Efectivo">Efectivo</option>
-                    <option value="Tarjeta">Tarjeta</option>
-                    <option value="Transferencia">Transferencia</option>
-                </select>
-            </div>
-
-            <div>
-                <button id="aplicar"
-                        type="button"
-                        class="btn-filtrar">
-                    Aplicar filtros
-                </button>
-            </div>
-
-        </div>
-
-        <p id="aviso" class="aviso" role="alert"></p>
-
-    </section>
-
-    <!-- RESUMEN -->
-
-    <section class="resumen">
-
-        <div class="resumen-card">
-            <div class="resumen-icon">🛍️</div>
-            <div>
-                <p>Ventas realizadas</p>
-                <h3 id="cantidad">0</h3>
-            </div>
-        </div>
-
-        <div class="resumen-card">
-            <div class="resumen-icon">💰</div>
-            <div>
-                <p>Ingresos totales</p>
-                <h3 id="ingresos">$0.00</h3>
-            </div>
-        </div>
-
-        <div class="resumen-card">
-            <div class="resumen-icon">📊</div>
-            <div>
-                <p>Ticket promedio</p>
-                <h3 id="promedio">$0.00</h3>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- GRÁFICAS -->
-
-    <section class="graficas">
-
-        <div class="grafica-card">
-            <h3>📈 Ingresos por fecha</h3>
-            <p>Comparativo de ingresos diarios.</p>
-
-            <div class="grafica-area">
-                <canvas id="graficaIngresos"></canvas>
-            </div>
-        </div>
-
-        <div class="grafica-card">
-            <h3>💳 Ventas por método de pago</h3>
-            <p>Distribución de las operaciones.</p>
-
-            <div class="grafica-area">
-                <canvas id="graficaMetodos"></canvas>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- HISTORIAL -->
-
-    <section class="tabla-card">
-
-        <div class="tabla-heading">
-            <h3>Historial de operaciones</h3>
-            <p>
-                Ventas que coinciden con los filtros seleccionados.
-            </p>
-        </div>
-
-        <div class="tabla-scroll">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Folio</th>
-                        <th>Fecha</th>
-                        <th>Cliente</th>
-                        <th>Vendedor</th>
-                        <th>Método</th>
-                        <th class="text-right">Total</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tabla"></tbody>
-            </table>
-        </div>
-
-        <div class="tabla-footer">
-            <span id="resultados">Mostrando 0 ventas</span>
-        </div>
-
-    </section>
-
+<section class="panel">
+<div class="tabla-scroll">
+<table>
+<thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Vendedor</th><th>Método</th><th>Total</th></tr></thead>
+<tbody id="datos"></tbody>
+</table>
+</div>
+<p class="nota" id="nota"></p>
+</section>
 </main>
 
-<footer>Manzanita Store · 2026</footer>
-
 <script>
-    // DATOS DE DEMOSTRACIÓN.
-    // NO PROVIENEN DE MYSQL.
+const columnas = ["folio","fecha","cliente","vendedor","metodo","total"];
 
-    const ventas = [
-        {
-            folio: "VTA-001",
-            fecha: "2026-11-10",
-            cliente: "Juan Pérez",
-            vendedor: "Carlos Fernando",
-            metodo: "Tarjeta",
-            total: 9500
-        },
-        {
-            folio: "VTA-002",
-            fecha: "2026-11-11",
-            cliente: "María González",
-            vendedor: "Axel Gael",
-            metodo: "Transferencia",
-            total: 18500
-        },
-        {
-            folio: "VTA-003",
-            fecha: "2026-11-12",
-            cliente: "Carlos López",
-            vendedor: "Carlos Fernando",
-            metodo: "Efectivo",
-            total: 450
-        },
-        {
-            folio: "VTA-004",
-            fecha: "2026-11-12",
-            cliente: "Ana Martínez",
-            vendedor: "Axel Gael",
-            metodo: "Tarjeta",
-            total: 1200
-        }
-    ];
-
-    // FORMATO MONEDA.
-
-    function moneda(valor) {
-        return valor.toLocaleString("es-MX", {
-            style: "currency",
-            currency: "MXN"
-        });
+const registros = [
+    {
+        folio:"VTA-001",
+        fecha:"2026-11-10",
+        cliente:"Juan Pérez",
+        vendedor:"Carlos Fernando",
+        metodo:"Tarjeta",
+        total:9500
+    },
+    {
+        folio:"VTA-002",
+        fecha:"2026-11-11",
+        cliente:"María González",
+        vendedor:"Axel Gael",
+        metodo:"Transferencia",
+        total:18500
+    },
+    {
+        folio:"VTA-003",
+        fecha:"2026-11-12",
+        cliente:"Carlos López",
+        vendedor:"Carlos Fernando",
+        metodo:"Efectivo",
+        total:450
+    },
+    {
+        folio:"VTA-004",
+        fecha:"2026-11-12",
+        cliente:"Ana Martínez",
+        vendedor:"Axel Gael",
+        metodo:"Tarjeta",
+        total:1200
     }
+];
 
-    let graficaIngresos = null;
-    let graficaMetodos = null;
+registros.forEach(registro => {
+    registro.total = Number(registro.total).toLocaleString("es-MX", {
+        style:"currency",
+        currency:"MXN"
+    });
+});
 
-    // APLICAR FILTROS.
+function filtroAdicional(registro) {
+    const inicio = document.getElementById("inicio").value;
+    const fin = document.getElementById("fin").value;
+    const metodo = document.getElementById("metodo").value;
 
-    function filtrar() {
-        const inicio = document.getElementById("inicio").value;
-        const fin = document.getElementById("fin").value;
-        const metodo = document.getElementById("metodo").value;
-        const aviso = document.getElementById("aviso");
+    return (!inicio || registro.fecha >= inicio) &&
+           (!fin || registro.fecha <= fin) &&
+           (!metodo || registro.metodo === metodo);
+}
 
-        aviso.textContent = "";
+["inicio","fin","metodo"].forEach(id => {
+    document.getElementById(id).addEventListener("change", pintar);
+});
 
-        if (inicio && fin && inicio > fin) {
-            aviso.textContent =
-                "La fecha inicial no puede ser posterior a la final.";
-            return;
-        }
+const cuerpo = document.getElementById("datos");
+const nota = document.getElementById("nota");
+const buscar = document.getElementById("buscar");
 
-        const datos = ventas.filter(v =>
-            (!inicio || v.fecha >= inicio) &&
-            (!fin || v.fecha <= fin) &&
-            (!metodo || v.metodo === metodo)
+function pintar() {
+    const texto = buscar.value.trim().toLocaleLowerCase("es");
+    const filtrados = registros.filter(registro => {
+        return columnas.some(columna =>
+            String(registro[columna] ?? "")
+            .toLocaleLowerCase("es")
+            .includes(texto)
         );
+    }).filter(registro => {
+        if (typeof filtroAdicional === "function") {
+            return filtroAdicional(registro);
+        }
+        return true;
+    });
 
-        actualizar(datos);
-    }
+    cuerpo.replaceChildren();
 
-    // CREAR CELDA SEGURA.
+    filtrados.forEach(registro => {
+        const fila = document.createElement("tr");
 
-    function agregarCelda(fila, valor, clase = "") {
+        columnas.forEach(columna => {
+            const celda = document.createElement("td");
+            celda.textContent = registro[columna] ?? "Sin registrar";
+            fila.appendChild(celda);
+        });
+
+        cuerpo.appendChild(fila);
+    });
+
+    if (!filtrados.length) {
+        const fila = document.createElement("tr");
         const celda = document.createElement("td");
-
-        celda.className = clase;
-        celda.textContent = valor;
-
+        celda.colSpan = columnas.length;
+        celda.className = "vacio";
+        celda.textContent = "No se encontraron registros.";
         fila.appendChild(celda);
-        return celda;
+        cuerpo.appendChild(fila);
     }
 
-    // ACTUALIZAR ESTADÍSTICAS, TABLA Y GRÁFICAS.
+    nota.textContent = filtrados.length +
+        " de " + registros.length +
+        " registros mostrados. Datos de demostración.";
+}
 
-    function actualizar(datos) {
-        const total = datos.reduce(
-            (suma, venta) => suma + venta.total,
-            0
-        );
-
-        document.getElementById("cantidad").textContent =
-            datos.length;
-
-        document.getElementById("ingresos").textContent =
-            moneda(total);
-
-        document.getElementById("promedio").textContent =
-            moneda(datos.length  total / datos.length : 0);
-
-        document.getElementById("resultados").textContent =
-            "Mostrando " + datos.length +
-            " de " + ventas.length + " ventas";
-
-        const tabla = document.getElementById("tabla");
-        tabla.replaceChildren();
-
-        // MOSTRAR FILAS.
-
-        datos.forEach(v => {
-            const fila = document.createElement("tr");
-
-            agregarCelda(fila, v.folio, "folio");
-            agregarCelda(fila, v.fecha);
-            agregarCelda(fila, v.cliente);
-            agregarCelda(fila, v.vendedor);
-            agregarCelda(fila, v.metodo);
-
-            agregarCelda(
-                fila,
-                moneda(v.total),
-                "total-venta text-right"
-            );
-
-            tabla.appendChild(fila);
-        });
-
-        // SIN RESULTADOS.
-
-        if (!datos.length) {
-            const fila = document.createElement("tr");
-            const celda = agregarCelda(
-                fila,
-                "No hay ventas en este periodo."
-            );
-
-            celda.colSpan = 6;
-            celda.style.textAlign = "center";
-            celda.style.color = "#78827a";
-            celda.style.padding = "28px";
-
-            tabla.appendChild(fila);
-        }
-
-        // ACTUALIZAR GRÁFICAS.
-
-        actualizarGraficas(datos);
-    }
-
-    function actualizarGraficas(datos) {
-        if (typeof Chart === "undefined") {
-            const aviso = document.getElementById("aviso");
-            aviso.textContent =
-                "No se pudo cargar Chart.js. " +
-                "Revisa tu conexión a internet.";
-            return;
-        }
-
-        // AGRUPAR INGRESOS POR FECHA.
-
-        const porFecha = {};
-
-        datos.forEach(v => {
-            porFecha[v.fecha] =
-                (porFecha[v.fecha] || 0) + v.total;
-        });
-
-        const fechas = Object.keys(porFecha).sort();
-
-        const ingresos = fechas.map(fecha =>
-            porFecha[fecha]
-        );
-
-        const etiquetas = fechas.map(fecha => {
-            const partes = fecha.split("-");
-            return partes[2] + "/" + partes[1];
-        });
-
-        // EVITAR GRÁFICAS DUPLICADAS.
-
-        if (graficaIngresos) {
-            graficaIngresos.destroy();
-        }
-
-        if (graficaMetodos) {
-            graficaMetodos.destroy();
-        }
-
-        // GRÁFICA DE INGRESOS.
-
-        graficaIngresos = new Chart(
-            document.getElementById("graficaIngresos"),
-            {
-                type: "bar",
-                data: {
-                    labels: etiquetas,
-                    datasets: [{
-                        label: "Ingresos (MXN)",
-                        data: ingresos,
-                        backgroundColor: "#75ad16",
-                        borderRadius: 7,
-                        maxBarThickness: 65
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                callback: valor => moneda(valor)
-                            }
-                        }
-                    }
-                }
-            }
-        );
-
-        // CONTAR MÉTODOS DE PAGO.
-
-        const metodos = [
-            "Efectivo",
-            "Tarjeta",
-            "Transferencia"
-        ];
-
-        const cantidades = metodos.map(m =>
-            datos.filter(v => v.metodo === m).length
-        );
-
-        // GRÁFICA DE MÉTODOS.
-
-        graficaMetodos = new Chart(
-            document.getElementById("graficaMetodos"),
-            {
-                type: "doughnut",
-                data: {
-                    labels: metodos,
-                    datasets: [{
-                        data: cantidades,
-                        backgroundColor: [
-                            "#75ad16",
-                            "#326b43",
-                            "#e2a448"
-                        ],
-                        borderColor: "#ffffff",
-                        borderWidth: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: "65%",
-                    plugins: {
-                        legend: {
-                            position: "bottom"
-                        },
-                        title: {
-                            display: datos.length === 0,
-                            text: "Sin ventas para mostrar"
-                        }
-                    }
-                }
-            }
-        );
-    }
-
-    // EVENTOS.
-
-    document.getElementById("aplicar")
-        .addEventListener("click", filtrar);
-
-    document.getElementById("inicio")
-        .addEventListener("change", filtrar);
-
-    document.getElementById("fin")
-        .addEventListener("change", filtrar);
-
-    document.getElementById("metodo")
-        .addEventListener("change", filtrar);
-
-    document.getElementById("imprimir")
-        .addEventListener("click", () => {
-            const inicio = document.getElementById("inicio").value;
-            const fin = document.getElementById("fin").value;
-
-            if (inicio && fin && inicio > fin) {
-                document.getElementById("aviso").textContent =
-                    "Corrige las fechas antes de imprimir.";
-                return;
-            }
-
-            filtrar();
-            window.print();
-        });
-
-    // CARGA INICIAL.
-
-    filtrar();
+buscar.addEventListener("input", pintar);
+pintar();
 </script>
-
 </body>
 </html>

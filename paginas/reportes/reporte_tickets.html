@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporte de tickets | Manzanita Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;color:#26352c;font-family:Arial,Helvetica,sans-serif;font-size:13px}
+header{background:#173f32;color:#fff;padding:13px 24px}
+.barra{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.marca{font-size:20px;font-weight:700}
+a{text-decoration:none}
+.btn{display:inline-block;background:#173f32;color:#fff;border:0;border-radius:6px;padding:10px 15px;font-size:12px;font-weight:700;cursor:pointer}
+.btn:hover{background:#245442}
+.btn-blanco{background:#fff;color:#173f32}
+.btn-blanco:hover{background:#e8f0ea}
+main{max-width:1050px;margin:28px auto;padding:0 20px}
+h1{font-size:24px;color:#173f32;margin:0 0 8px}
+.descripcion{font-size:13px;color:#65746b;margin:0 0 20px}
+.panel{background:#fff;border:1px solid #dce3de;border-radius:8px;padding:18px;margin-bottom:15px}
+.herramientas{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input,select{background:#fff;border:1px solid #ccd9d0;border-radius:6px;padding:10px 12px;font-size:13px;min-height:38px}
+input[type=search]{width:290px;max-width:100%}
+.filtros{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo label{font-size:12px;font-weight:700;color:#173f32}
+.tabla-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#e9f2eb;color:#173f32;text-align:left;padding:11px;font-weight:700;white-space:nowrap}
+td{padding:11px;border-bottom:1px solid #e5ebe6}
+tbody tr:hover{background:#f7faf7}
+.nota{color:#65746b;font-size:12px;margin:13px 0 0}
+.vacio{text-align:center;color:#65746b;padding:25px}
+@media(max-width:650px){
+header{padding:12px}
+.marca{font-size:17px}
+main{padding:0 12px;margin:20px auto}
+h1{font-size:21px}
+.panel{padding:12px}
+}
+@media print{
+@page{margin:15mm}
+header,.herramientas,.descripcion,.filtros{display:none!important}
+body{background:#fff}
+main{max-width:100%;margin:0;padding:0}
+.panel{border:0;padding:0}
+h1{font-size:20px}
+tr{break-inside:avoid}
+}
+</style>
+
+<style id="estilos-impresion-manzanita">
+#logo-impresion-manzanita {
+    display: none;
+}
+
+@media print {
+    #logo-impresion-manzanita {
+        display: flex !important;
+        align-items: center;
+        gap: 14px;
+        padding: 0 0 15px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #173f32;
+    }
+
+    #logo-impresion-manzanita svg {
+        display: block;
+        width: 65px !important;
+        height: 65px !important;
+        min-width: 65px;
+        opacity: 1 !important;
+        filter: none !important;
+    }
+
+    #logo-impresion-manzanita strong {
+        display: block;
+        font-size: 22px;
+        color: #173f32;
+    }
+
+    #logo-impresion-manzanita span {
+        display: block;
+        margin-top: 5px;
+        font-size: 12px;
+        color: #65746b;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<div class="barra">
+<div class="marca">Manzanita Store</div>
+<a class="btn btn-blanco" href="{{ url_for('reportes') }}">Regresar a reportes</a>
+</div>
+</header>
+
+<main>
+
+<div id="logo-impresion-manzanita">
+    <svg class="apple-mark" viewBox="0 0 120 120" aria-label="Manzana, logotipo ilustrativo" role="img"><path d="M66 28c0-13 10-22 24-23-1 14-10 23-24 23Z" fill="#9fec1a"/><path d="M62 38C43 25 18 38 17 64c-1 26 19 49 33 49 8 0 12-5 21-5 8 0 13 5 20 4 11-2 21-19 25-33-15-6-20-25-8-37-13-12-28-11-46-4Z" fill="none" stroke="#9fec1a" stroke-width="7" stroke-linejoin="round"/></svg>
+    <div class="datos-empresa">
+        <strong>Manzanita Store</strong>
+        <span>Sistema de gesti&oacute;n</span>
+    </div>
+</div>
+
+<h1>Reporte de tickets</h1>
+<p class="descripcion">Consulta las solicitudes, prioridades y estados registrados.</p>
+
+<section class="panel">
+<div class="herramientas">
+<input type="search" id="buscar" placeholder="Buscar registro..." aria-label="Buscar registro">
+<button type="button" class="btn" onclick="window.print()">Imprimir reporte</button>
+</div>
+
+</section>
+
+<section class="panel">
+<div class="tabla-scroll">
+<table>
+<thead><tr><th>Folio</th><th>Cliente</th><th>Asunto</th><th>Prioridad</th><th>Estado</th></tr></thead>
+<tbody id="datos"></tbody>
+</table>
+</div>
+<p class="nota" id="nota"></p>
+</section>
+</main>
+
+<script>
+const columnas = ["folio","cliente","asunto","prioridad","estado"];
+
+const registros = [
+    {
+        folio:"TCK-001",
+        cliente:"Juan Pérez",
+        asunto:"Problema con reparación",
+        prioridad:"Alta",
+        estado:"Abierto"
+    },
+    {
+        folio:"TCK-002",
+        cliente:"María González",
+        asunto:"Consulta sobre garantía",
+        prioridad:"Media",
+        estado:"En proceso"
+    },
+    {
+        folio:"TCK-003",
+        cliente:"Carlos López",
+        asunto:"Información de producto",
+        prioridad:"Baja",
+        estado:"Cerrado"
+    }
+];
+
+const cuerpo = document.getElementById("datos");
+const nota = document.getElementById("nota");
+const buscar = document.getElementById("buscar");
+
+function pintar() {
+    const texto = buscar.value.trim().toLocaleLowerCase("es");
+    const filtrados = registros.filter(registro => {
+        return columnas.some(columna =>
+            String(registro[columna] ?? "")
+            .toLocaleLowerCase("es")
+            .includes(texto)
+        );
+    }).filter(registro => {
+        if (typeof filtroAdicional === "function") {
+            return filtroAdicional(registro);
+        }
+        return true;
+    });
+
+    cuerpo.replaceChildren();
+
+    filtrados.forEach(registro => {
+        const fila = document.createElement("tr");
+
+        columnas.forEach(columna => {
+            const celda = document.createElement("td");
+            celda.textContent = registro[columna] ?? "Sin registrar";
+            fila.appendChild(celda);
+        });
+
+        cuerpo.appendChild(fila);
+    });
+
+    if (!filtrados.length) {
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+        celda.colSpan = columnas.length;
+        celda.className = "vacio";
+        celda.textContent = "No se encontraron registros.";
+        fila.appendChild(celda);
+        cuerpo.appendChild(fila);
+    }
+
+    nota.textContent = filtrados.length +
+        " de " + registros.length +
+        " registros mostrados. Datos de demostración.";
+}
+
+buscar.addEventListener("input", pintar);
+pintar();
+</script>
+</body>
+</html>
