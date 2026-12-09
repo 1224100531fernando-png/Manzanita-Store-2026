@@ -116,23 +116,9 @@ def guardar_usuarios(usuarios):
 # ==========================================================
 
 def cargar_productos():
+    from conexion_bd import obtener_productos
 
-    if not os.path.exists(ARCHIVO_PRODUCTOS):
-        return []
-
-    try:
-        with open(
-            ARCHIVO_PRODUCTOS,
-            "r",
-            encoding="utf-8"
-        ) as archivo:
-
-            datos = json.load(archivo)
-
-            return datos if isinstance(datos, list) else []
-
-    except (json.JSONDecodeError, OSError):
-        return []
+    return obtener_productos()
 
 
 def guardar_productos(productos):
@@ -1917,7 +1903,14 @@ registrar_pagina(
 @requiere_rol("Administrador")
 def registrar_producto():
 
+    if "csrf_token_inventario" not in session:
+        session["csrf_token_inventario"] = secrets.token_urlsafe(32)
+
     if request.method == "POST":
+        token = request.form.get("csrf_token", "")
+        if not secrets.compare_digest(token, session["csrf_token_inventario"]):
+            flash("Solicitud inv?lida. Actualiza la p?gina e intenta nuevamente.", "error")
+            return redirect(url_for("registrar_producto"))
 
         codigo = request.form.get("codigo", "").strip()
         nombre = request.form.get("nombre", "").strip()
@@ -1960,11 +1953,18 @@ def registrar_producto():
         try:
             costo = float(request.form.get("costo", ""))
             precio = float(request.form.get("precio", ""))
-            stock = int(request.form.get("stock", ""))
-            minimo = int(request.form.get("minimo", ""))
+            stock_txt = request.form.get("stock", "")
+            minimo_txt = request.form.get("minimo", "")
+
+            if not stock_txt.isdecimal() or not minimo_txt.isdecimal():
+                raise ValueError("Las existencias deben ser enteros.")
+
+            stock = int(stock_txt)
+            minimo = int(minimo_txt)
 
             if (
-                costo < 0 or precio < 0
+                not math.isfinite(costo) or not math.isfinite(precio)
+                or costo < 0 or precio < 0
                 or costo > 999999999 or precio > 999999999
                 or stock < 0 or minimo < 0
                 or stock > 999999 or minimo > 999999
@@ -2008,8 +2008,37 @@ def registrar_producto():
             "activo": True
         }
 
-        productos.append(producto)
-        guardar_productos(productos)
+        from conexion_bd import insertar_producto
+        from psycopg import Error as ErrorPostgreSQL
+        from psycopg.errors import UniqueViolation
+
+        try:
+            insertar_producto(producto)
+        except UniqueViolation:
+            if nombre_imagen:
+                ruta_imagen = os.path.join(CARPETA_PRODUCTOS, nombre_imagen)
+                try:
+                    os.remove(ruta_imagen)
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    app.logger.exception("No se pudo eliminar la imagen temporal")
+
+            flash("Ya existe un producto con ese código.", "error")
+            return redirect(url_for("registrar_producto"))
+        except ErrorPostgreSQL:
+            if nombre_imagen:
+                ruta_imagen = os.path.join(CARPETA_PRODUCTOS, nombre_imagen)
+                try:
+                    os.remove(ruta_imagen)
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    app.logger.exception("No se pudo eliminar la imagen temporal")
+
+            app.logger.exception("Error al registrar producto en PostgreSQL")
+            flash("No fue posible guardar el producto.", "error")
+            return redirect(url_for("registrar_producto"))
 
         flash("Producto registrado correctamente.", "success")
         return redirect(url_for("inventario"))
@@ -2017,7 +2046,8 @@ def registrar_producto():
     return render_template(
         "inventario/registrar_producto.html",
         rol=obtener_rol(),
-        nombre=session.get("nombre")
+        nombre=session.get("nombre"),
+        csrf_token=session["csrf_token_inventario"]
     )
 
 @app.route("/inventario/editar/<string:id>", methods=["GET", "POST"])
@@ -2042,6 +2072,14 @@ def editar_producto(id):
         if not secrets.compare_digest(token, session["csrf_token_inventario"]):
             flash("Solicitud inválida. Actualiza la página e intenta nuevamente.", "error")
             return redirect(url_for("editar_producto", id=id))
+
+        version_txt = request.form.get("version", "")
+
+        if not version_txt.isdecimal() or int(version_txt) < 1:
+            flash("Versi?n del producto inv?lida.", "error")
+            return redirect(url_for("editar_producto", id=id))
+
+        version_original = int(version_txt)
 
         nombre = request.form.get("nombre", "").strip()
         categoria = request.form.get("categoria", "").strip()
@@ -2095,9 +2133,22 @@ def editar_producto(id):
             "activo": activo == "true"
         })
 
+        producto["version"] = version_original
+
+        from conexion_bd import actualizar_producto
+        from psycopg import Error as ErrorPostgreSQL
+
         try:
-            guardar_productos(productos)
-        except OSError:
+            actualizar_producto(producto)
+        except ValueError:
+            flash(
+                "Este producto fue modificado por otro usuario. "
+                "Actualiza la p?gina y revisa los cambios antes de guardar.",
+                "error"
+            )
+            return redirect(url_for("editar_producto", id=id))
+        except ErrorPostgreSQL:
+            app.logger.exception("Error al actualizar producto en PostgreSQL")
             flash("No fue posible guardar los cambios.", "error")
             return redirect(url_for("editar_producto", id=id))
 

@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -60,6 +60,9 @@
             type="hidden"
             name="csrf_token"
             value="{{ csrf_token }}">
+        <input type="hidden"
+               name="version"
+               value="{{ producto.version }}">
 
         <section class="panel">
 
