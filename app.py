@@ -1,4 +1,4 @@
-import json
+﻿import json
 import math
 import os
 import secrets
@@ -1252,7 +1252,8 @@ def usuarios():
 
             "correo": usuario.get("correo", ""),
 
-            "rol": usuario.get("rol", "Sin asignar")
+            "rol": usuario.get("rol", "Sin asignar"),
+            "activo": usuario.get("activo", True)
 
         })
 
@@ -1360,7 +1361,7 @@ def nuevo_usuario():
                 nombre=session.get("nombre")
             )
 
-        if rol not in ROLES_VALIDOS:
+        if rol not in ROLES_VALIDOS or rol == "Cliente":
             flash("El rol seleccionado no es válido.", "error")
             return render_template(
                 "usuarios/registrar_usuario.html",
@@ -1416,135 +1417,70 @@ def nuevo_usuario():
 # 15. EDITAR USUARIOS
 # ==========================================================
 
+# MODAL_USUARIOS_V1
 @app.route("/usuarios/editar/<int:id>", methods=["GET", "POST"])
 @requiere_rol("Administrador")
 def editar_usuario(id):
-
-    usuarios_registrados = cargar_usuarios()
-
-    if id < 1 or id > len(usuarios_registrados):
-        flash("El usuario seleccionado no existe.", "error")
+    cuentas = cargar_usuarios()
+    if id < 1 or id > len(cuentas):
+        flash("Usuario no encontrado.", "error")
         return redirect(url_for("usuarios"))
-
-    cuenta = usuarios_registrados[id - 1]
-
-    if request.method == "POST":
-
-        nombre = request.form.get("nombre", "").strip()
-        apellidos = request.form.get("apellidos", "").strip()
-        usuario = request.form.get("usuario", "").strip()
-        correo = request.form.get("correo", "").strip().lower()
-        nuevo_password = request.form.get("password", "")
-        nuevo_rol = request.form.get("rol", "")
-
-        if not all([nombre, apellidos, usuario, correo]):
-            flash("Completa todos los campos obligatorios.", "error")
-            return render_template(
-                "usuarios/editar_usuario.html",
-                usuario=cuenta,
-                id=id,
-                rol=obtener_rol(),
-                nombre=session.get("nombre")
-            )
-
-        for indice, otra_cuenta in enumerate(usuarios_registrados):
-
-            if indice == id - 1:
-                continue
-
-            if otra_cuenta.get("usuario", "").casefold() == usuario.casefold():
-                flash("Ese nombre de usuario ya está registrado.", "error")
-                return render_template(
-                    "usuarios/editar_usuario.html",
-                    usuario=cuenta,
-                    id=id,
-                    rol=obtener_rol(),
-                    nombre=session.get("nombre")
-                )
-
-            if otra_cuenta.get("correo", "").casefold() == correo.casefold():
-                flash("Ese correo electrónico ya está registrado.", "error")
-                return render_template(
-                    "usuarios/editar_usuario.html",
-                    usuario=cuenta,
-                    id=id,
-                    rol=obtener_rol(),
-                    nombre=session.get("nombre")
-                )
-
-        es_cuenta_actual = (
-            cuenta.get("usuario", "").casefold()
-            == session.get("usuario", "").casefold()
-        )
-
-        if es_cuenta_actual:
-            nuevo_rol = cuenta.get("rol", "Administrador")
-
-        elif nuevo_rol not in ROLES_VALIDOS:
-            flash("El rol seleccionado no es válido.", "error")
-            return render_template(
-                "usuarios/editar_usuario.html",
-                usuario=cuenta,
-                id=id,
-                rol=obtener_rol(),
-                nombre=session.get("nombre")
-            )
-
-        if (
-            cuenta.get("rol") == "Administrador"
-            and nuevo_rol != "Administrador"
-            and cuenta.get("activo", True)
-        ):
-
-            administradores_activos = sum(
-                1 for u in usuarios_registrados
-                if u.get("rol") == "Administrador"
-                and u.get("activo", True)
-            )
-
-            if administradores_activos <= 1:
-                flash(
-                    "No puedes quitar el rol al último administrador activo.",
-                    "error"
-                )
-                return redirect(url_for("usuarios"))
-
-        if nuevo_password and len(nuevo_password) < 8:
-            flash("La nueva contraseña debe tener al menos 8 caracteres.", "error")
-            return render_template(
-                "usuarios/editar_usuario.html",
-                usuario=cuenta,
-                id=id,
-                rol=obtener_rol(),
-                nombre=session.get("nombre")
-            )
-
-        cuenta["nombre"] = nombre
-        cuenta["apellidos"] = apellidos
-        cuenta["usuario"] = usuario
-        cuenta["correo"] = correo
-        cuenta["rol"] = nuevo_rol
-
-        if nuevo_password:
-            cuenta["password"] = generate_password_hash(nuevo_password)
-
-        guardar_usuarios(usuarios_registrados)
-
-        if es_cuenta_actual:
-            session["usuario"] = usuario
-            session["nombre"] = nombre
-            session["rol"] = nuevo_rol
-
-        flash("Los datos del usuario se actualizaron correctamente.", "success")
+    cuenta = cuentas[id - 1]
+    if request.method == "GET":
+        return render_template("usuarios/editar_usuario.html", usuario=cuenta, id=id,
+                               rol=obtener_rol(), nombre=session.get("nombre"))
+    nombre = request.form.get("nombre", "").strip()
+    apellidos = request.form.get("apellidos", "").strip()
+    usuario = request.form.get("usuario", "").strip()
+    correo = request.form.get("correo", "").strip().lower()
+    password = request.form.get("password", "")
+    rol = request.form.get("rol", cuenta.get("rol", "Sin asignar"))
+    estado = request.form.get("activo", "true" if cuenta.get("activo", True) else "false")
+    propia = cuenta.get("usuario", "").casefold() == session.get("usuario", "").casefold()
+    if not all([nombre, apellidos, usuario, correo]):
+        flash("Completa los campos obligatorios.", "error")
         return redirect(url_for("usuarios"))
-
-    return render_template(
-        "usuarios/editar_usuario.html",
-        usuario=cuenta,
-        id=id,
-        rol=obtener_rol(),
-        nombre=session.get("nombre")
-    )
+    if rol not in ROLES_VALIDOS and rol != "Sin asignar":
+        flash("Rol no válido.", "error")
+        return redirect(url_for("usuarios"))
+    if estado not in ("true", "false"):
+        flash("Estado no válido.", "error")
+        return redirect(url_for("usuarios"))
+    if password and len(password) < 8:
+        flash("La contraseña debe tener al menos 8 caracteres.", "error")
+        return redirect(url_for("usuarios"))
+    for i, otra in enumerate(cuentas):
+        if i == id - 1:
+            continue
+        if otra.get("usuario", "").casefold() == usuario.casefold():
+            flash("El nombre de usuario ya existe.", "error")
+            return redirect(url_for("usuarios"))
+        if otra.get("correo", "").casefold() == correo.casefold():
+            flash("El correo ya existe.", "error")
+            return redirect(url_for("usuarios"))
+    if propia and (rol != cuenta.get("rol", "Sin asignar") or estado != ("true" if cuenta.get("activo", True) else "false")):
+        flash("No puedes modificar tu propio rol o estado.", "error")
+        return redirect(url_for("usuarios"))
+    if cuenta.get("rol") == "Administrador" and cuenta.get("activo", True) and (rol != "Administrador" or estado == "false"):
+        administradores = sum(1 for c in cuentas if c.get("rol") == "Administrador" and c.get("activo", True))
+        if administradores <= 1:
+            flash("No puedes quitar el último administrador activo.", "error")
+            return redirect(url_for("usuarios"))
+    cuenta.update({"nombre": nombre, "apellidos": apellidos, "usuario": usuario,
+                   "correo": correo, "rol": rol, "activo": estado == "true"})
+    if password:
+        cuenta["password"] = generate_password_hash(password)
+    try:
+        guardar_usuarios(cuentas)
+    except OSError:
+        flash("No se pudieron guardar los cambios.", "error")
+        return redirect(url_for("usuarios"))
+    if propia:
+        session["usuario"] = usuario
+        session["nombre"] = nombre
+        session["rol"] = rol
+    flash("Usuario actualizado correctamente.", "success")
+    return redirect(url_for("usuarios"))
 
 
 # ==========================================================
@@ -1735,6 +1671,80 @@ def detalle_cliente(id):
     return render_template(
         "clientes/detalle_cliente.html",
         cliente=cliente,
+        rol=obtener_rol(),
+        nombre=session.get("nombre")
+    )
+
+
+# ==========================================================
+# EDITAR CLIENTE - GUARDAR Y REGRESAR A CLIENTES
+# ==========================================================
+
+@app.route("/clientes/editar/<int:id>", methods=["GET", "POST"])
+def editar_cliente(id):
+    if "usuario" not in session:
+        flash("Primero debes iniciar sesión.", "error")
+        return redirect(url_for("login"))
+
+    if not tiene_rol("Administrador", "Vendedor", "Técnico"):
+        return inicio_por_rol()
+
+    usuarios_registrados = cargar_usuarios()
+    if id < 1 or id > len(usuarios_registrados):
+        flash("Cliente no encontrado.", "error")
+        return redirect(url_for("clientes"))
+
+    cuenta = usuarios_registrados[id - 1]
+    if cuenta.get("rol") != "Cliente":
+        flash("La cuenta seleccionada no es un cliente.", "error")
+        return redirect(url_for("clientes"))
+
+    if request.method == "POST":
+        # Acepta nombre y apellidos separados, sin modificar otros datos.
+        nombre = request.form.get("nombre", cuenta.get("nombre", "")).strip()
+        apellidos = request.form.get("apellidos", cuenta.get("apellidos", "")).strip()
+        correo = request.form.get("correo", cuenta.get("correo", "")).strip().lower()
+        telefono = request.form.get("telefono", cuenta.get("telefono", "")).strip()
+
+        if not nombre or not apellidos or not correo:
+            flash("Completa nombre, apellidos y correo.", "error")
+            return redirect(url_for("editar_cliente", id=id))
+
+        if telefono and (not telefono.isdigit() or len(telefono) != 10):
+            flash("El teléfono debe contener exactamente 10 dígitos.", "error")
+            return redirect(url_for("editar_cliente", id=id))
+
+        for indice, otra_cuenta in enumerate(usuarios_registrados):
+            if indice != id - 1 and otra_cuenta.get("correo", "").casefold() == correo.casefold():
+                flash("Ese correo ya está registrado.", "error")
+                return redirect(url_for("editar_cliente", id=id))
+
+        cuenta["nombre"] = nombre
+        cuenta["apellidos"] = apellidos
+        cuenta["correo"] = correo
+        cuenta["telefono"] = telefono
+        try:
+            guardar_usuarios(usuarios_registrados)
+        except OSError:
+            flash("No fue posible guardar los cambios del cliente.", "error")
+            return redirect(url_for("editar_cliente", id=id))
+
+        flash("Cliente actualizado correctamente.", "success")
+        return redirect(url_for("clientes"))
+
+    cliente = {
+        **cuenta,
+        "id": id,
+        "nombre_completo": (cuenta.get("nombre", "") + " " + cuenta.get("apellidos", "")).strip(),
+        "estado": "activo" if cuenta.get("activo", True) else "inactivo",
+        "fecha": cuenta.get("fecha_registro", ""),
+    }
+    return render_template(
+        "clientes/editar_cliente.html",
+        cliente=cliente,
+        cuenta=cuenta,
+        id=id,
+        cliente_id=id,
         rol=obtener_rol(),
         nombre=session.get("nombre")
     )
@@ -2114,3 +2124,5 @@ if __name__ == "__main__":
         port=5000,
         debug=False
     )
+
+

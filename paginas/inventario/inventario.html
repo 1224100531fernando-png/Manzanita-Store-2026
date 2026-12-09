@@ -444,6 +444,190 @@
             }
         }
     </style>
+<style id="inventario-modulos-estilo">
+.modulos-inventario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 850px;
+}
+
+.modulo-inventario {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+    text-align: left;
+    background: #dceee1;
+    border: 1px solid #c2dbc9;
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    font: inherit;
+    color: #173f32;
+}
+
+.modulo-inventario:hover {
+    background: #d1e8d8;
+}
+
+.modulo-titulo {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.modulo-cantidad,
+.modulo-descripcion {
+    font-size: 12px;
+    color: #526f5e;
+}
+
+.modulo-ver {
+    display: block;
+    background: white;
+    border: 1px solid #c2dbc9;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 7px;
+}
+
+.inventario-fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(12,30,23,.65);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.inventario-fondo.activo {
+    display: flex;
+}
+
+.inventario-ventana {
+    width: 580px;
+    max-width: 95vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.inventario-cabecera {
+    background: #173f32;
+    color: white;
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.inventario-cabecera h2 {
+    margin: 0;
+    font-size: 19px;
+    color: white;
+}
+
+.inventario-cabecera button {
+    border: 1px solid #c2dbc9;
+    border-radius: 8px;
+    background: white;
+    color: #173f32;
+    padding: 8px 13px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.inventario-cuerpo {
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#buscarModalInventario {
+    width: 250px;
+    max-width: 100%;
+    height: 38px;
+    border: 1px solid #d5e2d8;
+    border-radius: 8px;
+    padding: 0 11px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+.producto-compacto {
+    display: grid;
+    grid-template-columns: 65px minmax(0,1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e1e9e3;
+}
+
+.producto-compacto[hidden],
+#sinProductosModal[hidden] {
+    display: none !important;
+}
+
+.producto-compacto .foto-producto,
+.producto-compacto .foto-placeholder {
+    width: 60px;
+    height: 60px;
+    font-size: 10px;
+}
+
+.producto-datos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    font-size: 12px;
+    color: #65746b;
+}
+
+.producto-datos strong {
+    font-size: 14px;
+    color: #173f32;
+    overflow-wrap: anywhere;
+}
+
+.producto-datos .estado {
+    background: white;
+    border: 1px solid #c2dbc9;
+}
+
+.btn-editar-inventario {
+    display: inline-block;
+    background: #dceee1;
+    color: #173f32;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media(max-width:650px) {
+    .modulos-inventario {
+        grid-template-columns: 1fr;
+    }
+    .producto-compacto {
+        grid-template-columns: 55px minmax(0,1fr);
+    }
+    .producto-accion {
+        grid-column: 2;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -487,197 +671,138 @@
         </a>
     </div>
 
-    <section class="panel">
-        <input
-            id="buscar"
-            class="buscador"
-            type="search"
-            placeholder="Buscar producto, código, marca o categoría..."
-            aria-label="Buscar productos">
-    </section>
-
     {% set productos = inventario_productos
-        | default([], true)
-        | select('mapping')
-        | list %}
+        | default([], true) | select('mapping') | list %}
 
-    {% set categorias = productos
-        | map(attribute='categoria', default='Sin categoría')
-        | unique
-        | list %}
+    {% set grupos = [
+        ('Apple', 'Productos Apple'),
+        ('Otros', 'Accesorios y otros')
+    ] %}
 
     <p class="resumen">
         Total de productos registrados:
         <strong>{{ productos | length }}</strong>
     </p>
 
-    <div id="contenedorCategorias">
+    <div class="modulos-inventario">
+        {% for clave, titulo in grupos %}
+            {% if clave == 'Apple' %}
+                {% set items = productos | selectattr('categoria', 'in',
+                    ['iPhone','iPad','MacBook','Mac','Apple Watch','AirPods'])
+                    | list %}
+            {% else %}
+                {% set items = productos | rejectattr('categoria', 'in',
+                    ['iPhone','iPad','MacBook','Mac','Apple Watch','AirPods'])
+                    | list %}
+            {% endif %}
 
-        {% for categoria_actual in categorias %}
-
-            {% set productos_categoria = productos
-                | selectattr('categoria', 'equalto', categoria_actual)
-                | list %}
-
-            <details class="categoria seccion-categoria"
-                     {% if loop.first %}open{% endif %}>
-
-                <summary>
-                    <span class="categoria-nombre">
-                        {{ categoria_actual }}
-
-                        <span class="contador">
-                            <span class="cantidad">
-                                {{ productos_categoria | length }}
-                            </span>
-                            productos
-                        </span>
-                    </span>
-
-                    <span class="flecha">▼</span>
-                </summary>
-
-                <div class="tabla-contenedor">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Fotografía</th>
-                                <th>Código</th>
-                                <th>Producto</th>
-                                <th>Marca</th>
-                                <th>Precio</th>
-                                <th>Existencias</th>
-                                <th>Estado</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            {% for producto in productos_categoria %}
-
-                                {% set stock = producto.get('stock', 0) | int %}
-                                {% set minimo = producto.get('minimo', 0) | int %}
-                                {% set activo = producto.get('activo', true) %}
-                                {% set imagen = producto.get('imagen', '') %}
-
-                                <tr class="fila-producto"
-                                    data-busqueda="{{ (
-                                        (producto.get('codigo', '') | string) ~ ' ' ~
-                                        (producto.get('nombre', '') | string) ~ ' ' ~
-                                        (producto.get('marca', '') | string) ~ ' ' ~
-                                        (categoria_actual | string)
-                                    ) | lower | e }}">
-
-                                    <td>
-
-                                        {% if imagen %}
-
-                                            <img
-                                                class="foto-producto"
-                                                src="{{ url_for(
-                                                    'static',
-                                                    filename='img/productos/' ~ imagen
-                                                ) }}"
-                                                alt="Foto de {{ producto.get('nombre', 'Producto') }}"
-                                                title="Clic para ampliar fotografía"
-                                                loading="lazy"
-                                                tabindex="0"
-                                                role="button"
-                                                onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
-
-                                            <div class="foto-placeholder" hidden>
-                                                Sin foto
-                                            </div>
-
-                                        {% else %}
-
-                                            <div class="foto-placeholder">
-                                                Sin foto
-                                            </div>
-
-                                        {% endif %}
-
-                                    </td>
-
-                                    <td class="producto-codigo">
-                                        {{ producto.get('codigo', '') }}
-                                    </td>
-
-                                    <td class="producto-nombre">
-                                        {{ producto.get('nombre', 'Sin nombre') }}
-                                    </td>
-
-                                    <td>
-                                        {{ producto.get('marca', '') }}
-                                    </td>
-
-                                    <td>
-                                        ${{ "%.2f"|format(
-                                            producto.get('precio', 0) | float
-                                        ) }}
-                                    </td>
-
-                                    <td>{{ stock }}</td>
-
-                                    <td>
-
-                                        {% if not activo %}
-                                            <span class="estado inactivo">
-                                                Inactivo
-                                            </span>
-
-                                        {% elif stock == 0 %}
-                                            <span class="estado agotado">
-                                                Agotado
-                                            </span>
-
-                                        {% elif stock <= minimo %}
-                                            <span class="estado bajo">
-                                                Stock bajo
-                                            </span>
-
-                                        {% else %}
-                                            <span class="estado disponible">
-                                                Disponible
-                                            </span>
-                                        {% endif %}
-
-                                    </td>
-
-                                    <td>
-                                        {% if producto.get('id') %}
-                                            <a class="enlace"
-                                               href="{{ url_for(
-                                                   'editar_producto',
-                                                   id=producto['id']
-                                               ) }}">
-                                                Editar
-                                            </a>
-                                        {% else %}
-                                            <span class="producto-codigo">
-                                                Sin ID
-                                            </span>
-                                        {% endif %}
-                                    </td>
-
-                                </tr>
-
-                            {% endfor %}
-
-                        </tbody>
-                    </table>
-
-                    <div class="sin-productos mensaje-categoria" hidden>
-                        No se encontraron productos.
-                    </div>
-                </div>
-            </details>
-
+            <button type="button"
+                    class="modulo-inventario"
+                    data-grupo="{{ clave }}">
+                <span class="modulo-titulo">{{ titulo }}</span>
+                <span class="modulo-cantidad">
+                    {{ items | length }} productos
+                </span>
+                <span class="modulo-descripcion">
+                    {% if clave == 'Apple' %}
+                        iPhone, iPad, MacBook y otros equipos.
+                    {% else %}
+                        Accesorios, repuestos y demás productos.
+                    {% endif %}
+                </span>
+                <span class="modulo-ver">Ver productos</span>
+            </button>
         {% endfor %}
-
     </div>
 
+    <div id="modalInventario" class="inventario-fondo"
+         role="dialog" aria-modal="true"
+         aria-labelledby="tituloModalInventario"
+         aria-hidden="true">
+        <div class="inventario-ventana">
+            <div class="inventario-cabecera">
+                <h2 id="tituloModalInventario">Productos</h2>
+                <button type="button" id="cerrarInventario"
+                        aria-label="Cerrar ventana">Cerrar</button>
+            </div>
+
+            <div class="inventario-cuerpo">
+                <input id="buscarModalInventario"
+                       type="search"
+                       placeholder="Buscar producto..."
+                       aria-label="Buscar producto">
+
+                {% for producto in productos %}
+                    {% set categoria = producto.get('categoria', '') %}
+                    {% set grupo = 'Apple' if categoria in
+                        ['iPhone','iPad','MacBook','Mac','Apple Watch','AirPods']
+                        else 'Otros' %}
+                    {% set stock = producto.get('stock', 0) | int %}
+                    {% set minimo = producto.get('minimo', 0) | int %}
+                    {% set activo = producto.get('activo', true) %}
+                    {% set imagen = producto.get('imagen', '') %}
+
+                    <article class="producto-compacto"
+                             data-grupo="{{ grupo }}"
+                             data-busqueda="{{ (
+                                (producto.get('codigo','') | string) ~ ' ' ~
+                                (producto.get('nombre','') | string) ~ ' ' ~
+                                (producto.get('marca','') | string) ~ ' ' ~
+                                (categoria | string)
+                             ) | lower | e }}">
+
+                        <div class="producto-imagen">
+                            {% if imagen %}
+                                <img class="foto-producto"
+                                     src="{{ url_for('static',
+                                        filename='img/productos/' ~ imagen) }}"
+                                     alt="Foto de {{ producto.get('nombre','Producto') }}"
+                                     tabindex="0"
+                                     role="button"
+                                     loading="lazy"
+                                     onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+                                <div class="foto-placeholder" hidden>Sin foto</div>
+                            {% else %}
+                                <div class="foto-placeholder">Sin foto</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="producto-datos">
+                            <strong>{{ producto.get('nombre','Sin nombre') }}</strong>
+                            <span>Código: {{ producto.get('codigo','') }}</span>
+                            <span>Marca: {{ producto.get('marca','') }}</span>
+                            <span>Precio: ${{ "%.2f"|format(producto.get('precio',0)|float) }}</span>
+                            <span>Existencias: {{ stock }}</span>
+
+                            {% if not activo %}
+                                <span class="estado inactivo">Inactivo</span>
+                            {% elif stock == 0 %}
+                                <span class="estado agotado">Agotado</span>
+                            {% elif stock <= minimo %}
+                                <span class="estado bajo">Stock bajo</span>
+                            {% else %}
+                                <span class="estado disponible">Disponible</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="producto-accion">
+                            {% if producto.get('id') %}
+                                <a href="{{ url_for('editar_producto',
+                                    id=producto['id']) }}"
+                                   class="btn-editar-inventario">Editar</a>
+                            {% else %}
+                                <span class="producto-codigo">Sin ID</span>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+
+                <p id="sinProductosModal" class="sin-productos" hidden>
+                    No se encontraron productos.
+                </p>
+            </div>
+        </div>
+    </div>
     {% if not productos %}
         <div class="sin-productos">
             No hay productos registrados.
@@ -716,63 +841,88 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
 
-    const buscador = document.getElementById("buscar");
-    const secciones = document.querySelectorAll(".seccion-categoria");
-    const sinResultados = document.getElementById("sinResultados");
+    const modalInventario = document.getElementById("modalInventario");
+    const cerrarInventario = document.getElementById("cerrarInventario");
+    const buscarInventario = document.getElementById("buscarModalInventario");
+    const filasInventario = document.querySelectorAll(".producto-compacto");
+    const sinProductos = document.getElementById("sinProductosModal");
+    let grupoActual = "";
+    let focoAnterior = null;
 
-    function filtrarProductos() {
+    function filtrarInventario() {
+        const texto = buscarInventario.value.toLocaleLowerCase("es-MX").trim();
+        let encontrados = 0;
 
-        const texto = buscador.value
-            .toLocaleLowerCase("es-MX")
-            .trim();
-
-        let totalVisibles = 0;
-
-        secciones.forEach(function (seccion) {
-
-            const filas = seccion.querySelectorAll(".fila-producto");
-            const contador = seccion.querySelector(".cantidad");
-            const mensaje = seccion.querySelector(".mensaje-categoria");
-
-            let visibles = 0;
-
-            filas.forEach(function (fila) {
-
-                const coincide = fila.dataset.busqueda
-                    .toLocaleLowerCase("es-MX")
-                    .includes(texto);
-
-                fila.hidden = !coincide;
-
-                if (coincide) {
-                    visibles++;
-                    totalVisibles++;
-                }
-            });
-
-            contador.textContent = visibles;
-            mensaje.hidden = visibles > 0;
-
-            if (texto !== "") {
-
-                seccion.hidden = visibles === 0;
-
-                if (visibles > 0) {
-                    seccion.open = true;
-                }
-
-            } else {
-                seccion.hidden = false;
-            }
+        filasInventario.forEach(function (fila) {
+            const visible = fila.dataset.grupo === grupoActual &&
+                fila.dataset.busqueda.toLocaleLowerCase("es-MX").includes(texto);
+            fila.hidden = !visible;
+            if (visible) encontrados++;
         });
 
-        sinResultados.hidden =
-            totalVisibles > 0 || texto === "" || secciones.length === 0;
+        sinProductos.hidden = encontrados > 0;
     }
 
-    buscador.addEventListener("input", filtrarProductos);
-    filtrarProductos();
+    function abrirInventario(grupo, titulo) {
+        focoAnterior = document.activeElement;
+        grupoActual = grupo;
+        document.getElementById("tituloModalInventario").textContent = titulo;
+        buscarInventario.value = "";
+        filtrarInventario();
+        modalInventario.classList.add("activo");
+        modalInventario.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        buscarInventario.focus();
+    }
 
+    function cerrarModalInventario() {
+        modalInventario.classList.remove("activo");
+        modalInventario.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (focoAnterior) focoAnterior.focus();
+    }
+
+    document.querySelectorAll(".modulo-inventario").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            abrirInventario(boton.dataset.grupo,
+                boton.querySelector(".modulo-titulo").textContent.trim());
+        });
+    });
+
+    buscarInventario.addEventListener("input", filtrarInventario);
+    cerrarInventario.addEventListener("click", cerrarModalInventario);
+
+    modalInventario.addEventListener("click", function (evento) {
+        if (evento.target === modalInventario) cerrarModalInventario();
+    });
+
+    document.addEventListener("keydown", function (evento) {
+        if (!modalInventario.classList.contains("activo")) return;
+
+        if (evento.key === "Escape") {
+            cerrarModalInventario();
+            return;
+        }
+
+        if (evento.key === "Tab") {
+            const controles = Array.from(modalInventario.querySelectorAll(
+                'button:not(:disabled), input:not(:disabled), a[href]'
+            )).filter(el => el.getClientRects().length);
+
+            if (!controles.length) return;
+            const primero = controles[0];
+            const ultimo = controles[controles.length - 1];
+
+            if (evento.shiftKey && document.activeElement === primero) {
+                evento.preventDefault();
+                ultimo.focus();
+            } else if (!evento.shiftKey &&
+                       document.activeElement === ultimo) {
+                evento.preventDefault();
+                primero.focus();
+            }
+        }
+    });
     /* AMPLIAR FOTOGRAFÍAS */
 
     const visor = document.getElementById("visor");
@@ -853,4 +1003,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </body>
 </html>
+
 

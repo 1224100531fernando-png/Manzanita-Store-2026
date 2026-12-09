@@ -2,1015 +2,304 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Registrar producto | Manzanita Store</title>
-
-<style>
-:root {
-    --verde: #183d32;
-    --medio: #326b43;
-    --limon: #a3d900;
-    --boton: #75ad16;
-    --fondo: #f3f6f1;
-    --texto: #26352c;
-    --gris: #78827a;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-/* ENCABEZADO */
-
-.header {
-    background: var(--verde);
-    color: white;
-    padding: 18px 0;
-    box-shadow: 0 4px 15px rgba(24,61,50,.12);
-}
-
-.header-content {
-    max-width: 1280px;
-    margin: auto;
-    padding: 0 25px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.brand-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    background: var(--limon);
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 27px;
-}
-
-.brand h1 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 750;
-}
-
-.brand h1 span {
-    color: var(--limon);
-}
-
-.brand p {
-    margin: 4px 0 0;
-    color: #b6cfbe;
-    font-size: 12px;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.btn-inicio,
-.btn-salir {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 18px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 10px;
-    color: white;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: .2s;
-}
-
-.btn-inicio {
-    background: var(--medio);
-}
-
-.btn-inicio:hover {
-    background: var(--boton);
-}
-
-.btn-salir:hover {
-    background: var(--medio);
-}
-
-/* CONTENIDO */
-
-.container {
-    max-width: 1050px;
-    margin: auto;
-    padding: 38px 25px;
-}
-
-.volver {
-    display: inline-block;
-    margin-bottom: 22px;
-    color: #548b1a;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.volver:hover {
-    text-decoration: underline;
-}
-
-.eyebrow {
-    color: var(--boton);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 2px;
-}
-
-h2 {
-    margin: 9px 0;
-    color: var(--verde);
-    font-size: 34px;
-    font-weight: 800;
-}
-
-.page-description {
-    margin: 9px 0 28px;
-    color: var(--gris);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* BIENVENIDA */
-
-.welcome {
-    position: relative;
-    overflow: hidden;
-    padding: 30px 35px;
-    margin-bottom: 27px;
-    border-radius: 19px;
-    background: linear-gradient(115deg,var(--verde),var(--medio));
-    color: white;
-}
-
-.welcome::after {
-    content: "📦";
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 90px;
-    opacity: .15;
-    pointer-events: none;
-}
-
-.welcome small {
-    display: block;
-    color: var(--limon);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 3px;
-}
-
-.welcome h3 {
-    position: relative;
-    z-index: 1;
-    margin: 10px 0;
-    font-size: 24px;
-    font-weight: 750;
-}
-
-.welcome p {
-    position: relative;
-    z-index: 1;
-    color: #d8e7dc;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* TARJETAS */
-
-.card {
-    padding: 30px;
-    margin-bottom: 24px;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    background: white;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding-bottom: 19px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid #e8eee7;
-}
-
-.section-icon {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    border-radius: 13px;
-    background: #eff8dc;
-    font-size: 23px;
-}
-
-.section-heading h3 {
-    margin: 0;
-    color: var(--verde);
-    font-size: 19px;
-    font-weight: 750;
-}
-
-.section-heading p {
-    margin: 5px 0 0;
-    color: var(--gris);
-    font-size: 12px;
-}
-
-/* FORMULARIO */
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 22px;
-}
-
-.formrow {
-    min-width: 0;
-}
-
-.formrow.full {
-    grid-column: 1 / -1;
-}
-
-.formrow label {
-    display: block;
-    margin-bottom: 9px;
-    color: #35473a;
-    font-size: 13px;
-    font-weight: 650;
-}
-
-.requerido {
-    color: var(--boton);
-}
-
-.field {
-    display: block;
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: #fbfcfa;
-    color: var(--texto);
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: .2s;
-}
-
-.field:focus {
-    border-color: var(--boton);
-    background: white;
-    box-shadow: 0 0 0 3px rgba(117,173,22,.12);
-}
-
-.field::placeholder {
-    color: #9ca89f;
-}
-
-textarea.field {
-    resize: vertical;
-    min-height: 115px;
-}
-
-.help {
-    margin: 8px 0 0;
-    color: var(--gris);
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-/* IMAGEN */
-
-.image-upload {
-    padding: 22px;
-    border: 2px dashed #cfe2c9;
-    border-radius: 15px;
-    background: #fafdf7;
-}
-
-#vistaPrevia {
-    display: block;
-    width: 180px;
-    height: 180px;
-    margin-top: 17px;
-    border: 1px solid #e2e9df;
-    border-radius: 13px;
-    object-fit: cover;
-}
-
-#vistaPrevia[hidden] {
-    display: none !important;
-}
-
-/* MENSAJES */
-
-.notice {
-    padding: 16px 20px;
-    margin-bottom: 22px;
-    border: 1px solid #cce7a9;
-    border-radius: 11px;
-    background: #eff8dc;
-    color: var(--verde);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.notice.error {
-    background: #fee2e2;
-    color: #b91c1c;
-    border-color: #fecaca;
-}
-
-.notice.success {
-    background: #e4f7e7;
-    color: #16813a;
-    border-color: #bde5c5;
-}
-
-.notice[hidden] {
-    display: none !important;
-}
-
-/* BOTONES */
-
-.formactions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 13px;
-    padding: 25px 0;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 23px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: white;
-    color: var(--medio);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.btn:hover {
-    background: #eff8dc;
-}
-
-.btn.primary {
-    background: var(--boton);
-    border-color: var(--boton);
-    color: white;
-}
-
-.btn.primary:hover {
-    background: #608f12;
-}
-
-.btn:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-}
-
-.footer {
-    padding: 25px;
-    text-align: center;
-    color: #929b93;
-    font-size: 12px;
-}
-
-/* RESPONSIVO */
-
-@media(max-width:700px) {
-    .container {
-        padding: 25px 15px;
-    }
-
-    h2 {
-        font-size: 28px;
-    }
-
-    .welcome {
-        padding: 25px;
-    }
-
-    .welcome::after {
-        display: none;
-    }
-
-    .card {
-        padding: 23px 19px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .formrow.full {
-        grid-column: auto;
-    }
-
-    .formactions {
-        flex-direction: column-reverse;
-    }
-
-    .formactions .btn {
-        width: 100%;
-    }
-}
-
-@media(max-width:480px) {
-    .header-content {
-        padding: 0 12px;
-    }
-
-    .brand h1 {
-        font-size: 16px;
-    }
-
-    .header-actions {
-        gap: 7px;
-    }
-
-    .btn-inicio,
-    .btn-salir {
-        padding: 10px 11px;
-        font-size: 12px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar producto | Manzanita Store</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/inventario_profesional.css') }}">
 </head>
 
 <body>
 
-<!-- ENCABEZADO -->
+<header class="encabezado">
+    <div class="encabezado-contenido">
+        <div class="marca">Manzanita Store</div>
 
-<header class="header">
-    <div class="header-content">
-
-        <div class="brand">
-            <div class="brand-icon">🍏</div>
-            <div>
-                <h1>Manzanita <span>Store</span></h1>
-                <p>Sistema de gestión</p>
-            </div>
-        </div>
-
-        <div class="header-actions">
-
-            <a href="{{ url_for('dashboard') }}"
-               class="btn-inicio">
-                🏠 Inicio
-            </a>
-
-            <a href="{{ url_for('logout') }}"
-               class="btn-salir">
-                Salir
-            </a>
-
-        </div>
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-secundario">
+            Regresar al menú
+        </a>
     </div>
 </header>
 
-<main class="container">
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+        <div class="notificaciones" role="status" aria-live="polite">
+            {% for categoria, mensaje in mensajes %}
+                <div class="mensaje {{ categoria }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
 
-    <a href="{{ url_for('inventario') }}"
-       class="volver">
-        ← Volver al inventario
-    </a>
+<main class="contenedor">
 
-    <div class="eyebrow">
-        ADMINISTRACIÓN / INVENTARIO
+    <div class="cabecera-pagina">
+        <div>
+            <h1>Registrar producto</h1>
+            <p class="descripcion">
+                Agrega un nuevo producto al inventario.
+            </p>
+        </div>
+
+        <a href="{{ url_for('inventario') }}"
+           class="btn btn-secundario">
+            Volver al inventario
+        </a>
     </div>
 
-    <h2>Registrar producto</h2>
-
-    <p class="page-description">
-        Agrega nuevos productos, accesorios
-        y refacciones al inventario.
-    </p>
-
-    <!-- BIENVENIDA -->
-
-    <section class="welcome">
-
-        <small>NUEVO PRODUCTO</small>
-
-        <h3>Agregar artículo al inventario</h3>
-
-        <p>
-            Completa la información del producto,
-            establece sus precios y existencias
-            y agrega una fotografía si lo deseas.
-        </p>
-
-    </section>
-
-    <!-- MENSAJES DE FLASK -->
-
-    {% with mensajes = get_flashed_messages(with_categories=true) %}
-        {% for categoria_mensaje, texto in mensajes %}
-
-            <div class="notice {{ categoria_mensaje }}"
-                 role="alert">
-                {{ texto }}
-            </div>
-
-        {% endfor %}
-    {% endwith %}
-
-    <!-- FORMULARIO CONECTADO A FLASK -->
-
     <form id="formulario"
-          method="POST"
           action="{{ url_for('registrar_producto') }}"
+          method="POST"
           enctype="multipart/form-data">
 
-        <!-- INFORMACIÓN GENERAL -->
+        <section class="panel">
 
-        <section class="card">
-
-            <div class="section-heading">
-
-                <div class="section-icon">📦</div>
-
-                <div>
-                    <h3>Información del producto</h3>
-                    <p>Datos generales del artículo</p>
-                </div>
-
+            <div class="panel-superior">
+                <h2 class="panel-titulo">
+                    Información del producto
+                </h2>
+                <p class="panel-descripcion">
+                    Completa los datos del artículo.
+                </p>
             </div>
 
-            <div class="form-grid">
+            <div class="panel-contenido">
 
-                <div class="formrow">
+                <div class="form-grid">
 
-                    <label for="codigo">
-                        Código del producto
-                        <span class="requerido">*</span>
-                    </label>
-
-                    <input
-                        id="codigo"
-                        name="codigo"
-                        class="field"
-                        type="text"
-                        required
-                        maxlength="30"
-                        pattern="[A-Za-z0-9_-]+"
-                        placeholder="Ej. PROD-005">
-
-                </div>
-
-                <div class="formrow">
-
-                    <label for="nombre">
-                        Nombre del producto
-                        <span class="requerido">*</span>
-                    </label>
-
-                    <input
-                        id="nombre"
-                        name="nombre"
-                        class="field"
-                        type="text"
-                        required
-                        maxlength="120"
-                        placeholder="Ej. iPhone 15 Pro">
-
-                </div>
-
-                <div class="formrow">
-
-                    <label for="categoria">
-                        Categoría
-                        <span class="requerido">*</span>
-                    </label>
-
-                    <select id="categoria"
-                            name="categoria"
-                            class="field"
+                    <div class="campo">
+                        <label for="codigo">Código *</label>
+                        <input
+                            id="codigo"
+                            name="codigo"
+                            type="text"
+                            maxlength="30"
+                            pattern="[A-Za-z0-9_-]+"
+                            placeholder="Ej. PROD-005"
                             required>
+                    </div>
 
-                        <option value="">
-                            Selecciona una categoría
-                        </option>
+                    <div class="campo">
+                        <label for="nombre">Nombre del producto *</label>
+                        <input
+                            id="nombre"
+                            name="nombre"
+                            type="text"
+                            maxlength="120"
+                            placeholder="Ej. iPhone 15 Pro"
+                            required>
+                    </div>
 
-                        <option value="iPhone">iPhone</option>
-                        <option value="Mac">Mac</option>
-                        <option value="Accesorios">Accesorios</option>
-                        <option value="Refacciones">Refacciones</option>
+                    <div class="campo">
+                        <label for="categoria">Categoría *</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option value="iPhone">iPhone</option>
+                            <option value="Mac">Mac</option>
+                            <option value="Accesorios">Accesorios</option>
+                            <option value="Refacciones">Refacciones</option>
+                        </select>
+                    </div>
 
-                    </select>
+                    <div class="campo">
+                        <label for="marca">Marca *</label>
+                        <input
+                            id="marca"
+                            name="marca"
+                            type="text"
+                            maxlength="80"
+                            placeholder="Ej. Apple"
+                            required>
+                    </div>
 
                 </div>
 
-                <div class="formrow">
+                <hr class="separador">
 
-                    <label for="marca">
-                        Marca
-                        <span class="requerido">*</span>
-                    </label>
+                <h3 class="subtitulo-form">
+                    Precios
+                </h3>
 
-                    <input
-                        id="marca"
-                        name="marca"
-                        class="field"
-                        type="text"
-                        required
-                        maxlength="80"
-                        placeholder="Ej. Apple">
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="costo">Costo de compra (MXN) *</label>
+                        <input
+                            id="costo"
+                            name="costo"
+                            type="number"
+                            min="0"
+                            max="999999999"
+                            step="0.01"
+                            placeholder="0.00"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="precio">Precio de venta (MXN) *</label>
+                        <input
+                            id="precio"
+                            name="precio"
+                            type="number"
+                            min="0"
+                            max="999999999"
+                            step="0.01"
+                            placeholder="0.00"
+                            required>
+                    </div>
 
                 </div>
 
+                <hr class="separador">
+
+                <h3 class="subtitulo-form">
+                    Control de existencias
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="stock">Existencias iniciales *</label>
+                        <input
+                            id="stock"
+                            name="stock"
+                            type="number"
+                            min="0"
+                            max="999999"
+                            step="1"
+                            placeholder="Ej. 10"
+                            required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="minimo">Stock mínimo *</label>
+                        <input
+                            id="minimo"
+                            name="minimo"
+                            type="number"
+                            min="0"
+                            max="999999"
+                            step="1"
+                            placeholder="Ej. 3"
+                            required>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="proveedor">Proveedor</label>
+                        <input
+                            id="proveedor"
+                            name="proveedor"
+                            type="text"
+                            maxlength="120"
+                            placeholder="Nombre del proveedor">
+                    </div>
+
+                </div>
+
+                <hr class="separador">
+
+                <h3 class="subtitulo-form">
+                    Información adicional
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="campo campo-completo">
+                        <label for="imagen">Fotografía del producto</label>
+                        <input
+                            id="imagen"
+                            name="imagen"
+                            type="file"
+                            accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+
+                        <p class="ayuda">
+                            Opcional. Formatos PNG, JPG, JPEG o WEBP.
+                        </p>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="descripcion">Descripción</label>
+                        <textarea
+                            id="descripcion"
+                            name="descripcion"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="Características del producto..."></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="acciones">
+                <a href="{{ url_for('inventario') }}"
+                   class="btn btn-secundario">
+                    Cancelar
+                </a>
+
+                <button id="btnGuardar"
+                        type="submit"
+                        class="btn btn-principal">
+                    Guardar producto
+                </button>
             </div>
 
         </section>
-
-        <!-- PRECIOS -->
-
-        <section class="card">
-
-            <div class="section-heading">
-
-                <div class="section-icon">💰</div>
-
-                <div>
-                    <h3>Precios del producto</h3>
-                    <p>Costo de adquisición y precio de venta</p>
-                </div>
-
-            </div>
-
-            <div class="form-grid">
-
-                <div class="formrow">
-
-                    <label for="costo">
-                        Costo de compra (MXN)
-                        <span class="requerido">*</span>
-                    </label>
-
-                    <input
-                        id="costo"
-                        name="costo"
-                        class="field"
-                        type="number"
-                        min="0"
-                        max="999999999"
-                        step="0.01"
-                        required
-                        placeholder="0.00">
-
-                </div>
-
-                <div class="formrow">
-
-                    <label for="precio">
-                        Precio de venta (MXN)
-                        <span class="requerido">*</span>
-                    </label>
-
-                    <input
-                        id="precio"
-                        name="precio"
-                        class="field"
-                        type="number"
-                        min="0"
-                        max="999999999"
-                        step="0.01"
-                        required
-                        placeholder="0.00">
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- EXISTENCIAS -->
-
-        <section class="card">
-
-            <div class="section-heading">
-
-                <div class="section-icon">📊</div>
-
-                <div>
-                    <h3>Control de existencias</h3>
-                    <p>Cantidades y proveedor del producto</p>
-                </div>
-
-            </div>
-
-            <div class="form-grid">
-
-                <div class="formrow">
-
-                    <label for="stock">
-                        Existencias iniciales
-                        <span class="requerido">*</span>
-                    </label>
-
-                    <input
-                        id="stock"
-                        name="stock"
-                        class="field"
-                        type="number"
-                        min="0"
-                        max="999999"
-                        step="1"
-                        required
-                        placeholder="Ej. 10">
-
-                </div>
-
-                <div class="formrow">
-
-                    <label for="minimo">
-                        Stock mínimo
-                        <span class="requerido">*</span>
-                    </label>
-
-                    <input
-                        id="minimo"
-                        name="minimo"
-                        class="field"
-                        type="number"
-                        min="0"
-                        max="999999"
-                        step="1"
-                        required
-                        placeholder="Ej. 3">
-
-                </div>
-
-                <div class="formrow full">
-
-                    <label for="proveedor">
-                        Proveedor
-                    </label>
-
-                    <input
-                        id="proveedor"
-                        name="proveedor"
-                        class="field"
-                        type="text"
-                        maxlength="120"
-                        placeholder="Nombre del proveedor">
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- FOTOGRAFÍA -->
-
-        <section class="card">
-
-            <div class="section-heading">
-
-                <div class="section-icon">📷</div>
-
-                <div>
-                    <h3>Fotografía del producto</h3>
-                    <p>Imagen opcional para identificar el artículo</p>
-                </div>
-
-            </div>
-
-            <div class="image-upload">
-
-                <div class="formrow">
-
-                    <label for="imagen">
-                        Seleccionar imagen
-                    </label>
-
-                    <input
-                        id="imagen"
-                        name="imagen"
-                        class="field"
-                        type="file"
-                        accept=".png,.jpg,.jpeg,.webp">
-
-                    <p class="help">
-                        Formatos permitidos:
-                        PNG, JPG, JPEG y WEBP.
-                    </p>
-
-                    <img
-                        id="vistaPrevia"
-                        alt="Vista previa del producto"
-                        hidden>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- DESCRIPCIÓN -->
-
-        <section class="card">
-
-            <div class="section-heading">
-
-                <div class="section-icon">📝</div>
-
-                <div>
-                    <h3>Información adicional</h3>
-                    <p>Características y detalles del producto</p>
-                </div>
-
-            </div>
-
-            <div class="formrow">
-
-                <label for="descripcion">
-                    Descripción
-                </label>
-
-                <textarea
-                    id="descripcion"
-                    name="descripcion"
-                    class="field"
-                    rows="4"
-                    maxlength="1000"
-                    placeholder="Características y detalles del producto..."></textarea>
-
-            </div>
-
-        </section>
-
-        <!-- MENSAJE DE VALIDACIÓN -->
-
-        <div id="mensaje"
-             class="notice"
-             role="status"
-             aria-live="polite"
-             hidden></div>
-
-        <!-- BOTONES -->
-
-        <div class="formactions">
-
-            <a href="{{ url_for('inventario') }}"
-               class="btn">
-                Cancelar
-            </a>
-
-            <button id="btnGuardar"
-                    class="btn primary"
-                    type="submit">
-                💾 Guardar producto
-            </button>
-
-        </div>
 
     </form>
 
 </main>
 
-<footer class="footer">
+<footer class="pie">
     Manzanita Store · 2026
 </footer>
 
 <script>
-const formulario = document.getElementById("formulario");
-const mensaje = document.getElementById("mensaje");
-const imagen = document.getElementById("imagen");
-const vistaPrevia = document.getElementById("vistaPrevia");
-const botonGuardar = document.getElementById("btnGuardar");
+document.addEventListener("DOMContentLoaded", function () {
 
-let urlPrevia = null;
+    const formulario = document.getElementById("formulario");
+    const boton = document.getElementById("btnGuardar");
 
-function mostrarMensaje(texto, tipo = "error") {
-    mensaje.textContent = texto;
-    mensaje.className = "notice " + tipo;
-    mensaje.hidden = false;
-}
+    formulario.addEventListener("submit", function (evento) {
 
-// VISTA PREVIA DE LA FOTOGRAFÍA
+        if (!formulario.reportValidity()) {
+            evento.preventDefault();
+            return;
+        }
 
-imagen.addEventListener("change", function () {
+        const costo = Number(document.getElementById("costo").value);
+        const precio = Number(document.getElementById("precio").value);
 
-    const archivo = imagen.files[0];
+        if (precio < costo) {
+            evento.preventDefault();
+            alert("El precio de venta no puede ser menor al costo.");
+            document.getElementById("precio").focus();
+            return;
+        }
 
-    if (urlPrevia) {
-        URL.revokeObjectURL(urlPrevia);
-        urlPrevia = null;
-    }
+        if (formulario.dataset.enviando === "true") {
+            evento.preventDefault();
+            return;
+        }
 
-    if (!archivo) {
-        vistaPrevia.hidden = true;
-        vistaPrevia.removeAttribute("src");
-        return;
-    }
+        formulario.dataset.enviando = "true";
+        boton.disabled = true;
+        boton.textContent = "Guardando...";
+    });
 
-    const formatos = [
-        "image/png",
-        "image/jpeg",
-        "image/webp"
-    ];
+    document.querySelectorAll(".mensaje").forEach(function (mensaje) {
+        setTimeout(function () {
+            mensaje.classList.add("ocultando");
+            setTimeout(function () {
+                mensaje.remove();
+            }, 300);
+        }, 5000);
+    });
 
-    if (!formatos.includes(archivo.type)) {
-
-        mostrarMensaje(
-            "Selecciona una imagen PNG, JPG, JPEG o WEBP."
-        );
-
-        imagen.value = "";
-        vistaPrevia.hidden = true;
-        vistaPrevia.removeAttribute("src");
-        return;
-    }
-
-    urlPrevia = URL.createObjectURL(archivo);
-    vistaPrevia.src = urlPrevia;
-    vistaPrevia.hidden = false;
-    mensaje.hidden = true;
-});
-
-// VALIDACIONES ANTES DE GUARDAR
-
-formulario.addEventListener("submit", function (evento) {
-
-    if (!formulario.reportValidity()) {
-        evento.preventDefault();
-        return;
-    }
-
-    const costo = Number(
-        document.getElementById("costo").value
-    );
-
-    const precio = Number(
-        document.getElementById("precio").value
-    );
-
-    if (precio < costo) {
-
-        evento.preventDefault();
-
-        mostrarMensaje(
-            "El precio de venta no puede ser menor al costo."
-        );
-
-        document.getElementById("precio").focus();
-        return;
-    }
-
-    // EVITAR ENVIAR DOS VECES EL MISMO FORMULARIO
-
-    if (formulario.dataset.enviando === "true") {
-        evento.preventDefault();
-        return;
-    }
-
-    formulario.dataset.enviando = "true";
-    botonGuardar.disabled = true;
-    botonGuardar.textContent = "Guardando...";
 });
 </script>
 

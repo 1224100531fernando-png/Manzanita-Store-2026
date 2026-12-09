@@ -534,7 +534,7 @@ a:has(> svg:only-child) > svg {
 
     <!-- FORMULARIO ORIGINAL -->
 
-    <form id="formCliente" class="card formcard">
+    <form id="formCliente" class="card formcard" action="{{ url_for('editar_cliente', id=id) }}">
 
         <div class="form-heading">
 
@@ -611,7 +611,7 @@ a:has(> svg:only-child) > svg {
 
         <div class="formactions">
 
-            <a class="btn" href="/clientes">
+            <a class="btn" href="{{ url_for('clientes') }}">
                 Cancelar
             </a>
 
@@ -634,5 +634,7 @@ a:has(> svg:only-child) > svg {
 
 </body>
 </html>
+
+
 
 

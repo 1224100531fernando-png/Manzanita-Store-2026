@@ -1,362 +1,48 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Registrar usuario | Manzanita Store</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
-}
-
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
-}
-
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
-}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar usuario | Manzanita Store</title>
+<style>
+:root{--verde:#174b38;--verde2:#216748;--fondo:#f4f7f5;--borde:#dce6df;--texto:#20392e;--gris:#66796f}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto)}header{background:#123e2f;color:white;padding:18px 28px}.barra{max-width:1100px;margin:auto;font-size:20px;font-weight:700}main{max-width:1100px;margin:38px auto;padding:0 22px}.cabecera{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}.ruta{font-size:12px;color:var(--verde2);font-weight:700;letter-spacing:.6px;margin:0 0 10px}h1{font-size:29px;margin:0 0 8px;color:var(--verde)}.descripcion{font-size:14px;color:var(--gris);margin:0;line-height:1.5}.btn{font:700 13px Arial, sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:43px;border-radius:8px;padding:11px 17px;text-decoration:none;cursor:pointer;border:1px solid var(--borde);white-space:nowrap}.btn-blanco{background:white;color:var(--verde)}.btn-blanco:hover{background:#edf5ef}.btn-verde{background:var(--verde);color:white;border-color:var(--verde)}.btn-verde:hover{background:var(--verde2)}.paneles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--borde);border-radius:14px;padding:27px;box-shadow:0 3px 14px rgba(20,60,40,.035)}.titulo-panel{display:flex;align-items:center;justify-content:space-between;gap:10px}.titulo-panel h2{font-size:18px;margin:0}.indice{font-size:11px;color:#8c9c93}.subtitulo{font-size:13px;color:var(--gris);margin:8px 0 21px}.linea{border:0;border-top:1px solid var(--borde);margin:0 0 21px}.campo{margin-bottom:18px}label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}input,select{width:100%;height:45px;border:1px solid #ccdcd1;border-radius:8px;padding:0 13px;font:14px Arial,sans-serif;color:var(--texto);background:white}input:focus,select:focus{outline:2px solid #a3d5b6;outline-offset:1px}input::placeholder{color:#95a69b}.ayuda{font-size:11px;color:var(--gris);margin:7px 0 0}.rol-descripcion{padding:12px 14px;background:#edf6ef;border:1px solid #d7e9db;border-radius:8px;margin:-3px 0 18px}.rol-descripcion strong{display:block;font-size:13px;color:var(--verde)}.rol-descripcion span{display:block;font-size:12px;color:#51715d;margin-top:4px}.password-wrap{display:flex;gap:7px}.password-wrap input{min-width:0}.mostrar{border:1px solid var(--borde);background:white;border-radius:8px;padding:0 10px;cursor:pointer;font-size:12px;color:var(--verde)}.estado{font-size:12px;margin:7px 0 0}.estado.error{color:#b42318}.estado.ok{color:#176c43}.pie{background:white;border:1px solid var(--borde);border-radius:13px;padding:20px 26px;margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.pie strong{font-size:14px}.pie p{font-size:12px;color:var(--gris);margin:6px 0 0}.acciones{display:flex;gap:10px;flex-wrap:wrap}.aviso{display:none;padding:13px 15px;margin-top:16px;border-radius:8px;background:#fff5e8;border:1px solid #f1d4a4;color:#775018;font-size:13px}.aviso.visible{display:block}@media(max-width:780px){.paneles{grid-template-columns:1fr}.cabecera,.pie{align-items:stretch;flex-direction:column}.cabecera .btn{align-self:flex-start}main{margin:25px auto}.panel{padding:22px}h1{font-size:25px}}
 </style>
-
 </head>
+<body>
+<header><div class="barra">Manzanita Store</div></header>
+<main>
+<div class="cabecera"><div><p class="ruta">ADMINISTRACIÓN / USUARIOS</p><h1>Registrar usuario</h1><p class="descripcion">Crea una cuenta y asigna su acceso al sistema.</p></div><a class="btn btn-blanco" href="{{ url_for('usuarios') }}">Volver a usuarios</a></div>
+<form id="registroUsuario" action="{{ url_for('nuevo_usuario') }}" method="post">
+<div class="paneles">
+<section class="panel"><div class="titulo-panel"><h2>Información personal</h2><span class="indice">01 / 02</span></div><p class="subtitulo">Datos de identificación del usuario.</p><hr class="linea">
+<div class="campo"><label for="nombre">Nombre(s)</label><input id="nombre" name="nombre" autocomplete="given-name" placeholder="Ej. Juan Carlos" required maxlength="80"></div>
+<div class="campo"><label for="apellidos">Apellidos</label><input id="apellidos" name="apellidos" autocomplete="family-name" placeholder="Ej. Hernández López" required maxlength="100"></div>
+<div class="campo"><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="email" placeholder="usuario@correo.com" required maxlength="150"></div>
+<div class="rol-descripcion" style="background:#f6f8f6"><strong>Nombre que se mostrará en el sistema</strong><span id="nombreVista">Nombre del usuario</span></div>
+</section>
+<section class="panel"><div class="titulo-panel"><h2>Acceso y seguridad</h2><span class="indice">02 / 02</span></div><p class="subtitulo">Credenciales y nivel de acceso.</p><hr class="linea">
+<div class="campo"><label for="usuario">Nombre de usuario</label><input id="usuario" name="usuario" autocomplete="username" placeholder="Ej. juan123" required maxlength="60"></div>
+<div class="campo"><label for="rol">Rol del usuario</label><select id="rol" name="rol" required><option value="" selected disabled>Seleccionar rol</option><option value="Administrador">Administrador</option><option value="Técnico">Técnico</option><option value="Vendedor">Vendedor</option></select></div>
+<div class="rol-descripcion"><strong id="rolNombre">Selecciona un rol</strong><span id="rolTexto">Elige el perfil de acceso que tendrá esta cuenta.</span></div>
+<div class="campo"><label for="contrasena">Contraseña</label><div class="password-wrap"><input id="contrasena" name="contrasena" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" minlength="8" required><button type="button" class="mostrar" data-target="contrasena">Mostrar</button></div></div>
+<div class="campo"><label for="confirmar_contrasena">Confirmar contraseña</label><div class="password-wrap"><input id="confirmar_contrasena" name="confirmar_contrasena" type="password" autocomplete="new-password" placeholder="Repite la contraseña" minlength="8" required><button type="button" class="mostrar" data-target="confirmar_contrasena">Mostrar</button></div><p id="coincidencia" class="estado" aria-live="polite"></p></div>
+</section></div>
+<div class="pie"><div><strong>Finalizar registro</strong><p>Verifica la información antes de crear la cuenta.</p></div><div class="acciones"><button type="reset" class="btn btn-blanco">Limpiar</button><button type="submit" class="btn btn-verde">Crear usuario</button></div></div>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+</form>
+</main>
+<script>
+const formulario=document.getElementById('registroUsuario');
+const nombre=document.getElementById('nombre');const apellidos=document.getElementById('apellidos');const rol=document.getElementById('rol');const clave=document.getElementById('contrasena');const confirmar=document.getElementById('confirmar_contrasena');
+const roles={Administrador:'Administración general del sistema.',Técnico:'Atención de reparaciones y soporte.',Vendedor:'Atención a clientes y ventas.',Cliente:'Consulta de información y servicios propios.'};
+function actualizarNombre(){document.getElementById('nombreVista').textContent=([nombre.value.trim(),apellidos.value.trim()].filter(Boolean).join(' '))||'Nombre del usuario'}
+nombre.addEventListener('input',actualizarNombre);apellidos.addEventListener('input',actualizarNombre);
+rol.addEventListener('change',()=>{document.getElementById('rolNombre').textContent=rol.value;document.getElementById('rolTexto').textContent=roles[rol.value]||''});
+function verificar(){const texto=document.getElementById('coincidencia');if(!confirmar.value){texto.textContent='';texto.className='estado';return}const igual=clave.value===confirmar.value;texto.textContent=igual?'Las contraseñas coinciden.':'Las contraseñas no coinciden.';texto.className='estado '+(igual?'ok':'error')}
+clave.addEventListener('input',verificar);confirmar.addEventListener('input',verificar);
+document.querySelectorAll('.mostrar').forEach(b=>b.addEventListener('click',()=>{const campo=document.getElementById(b.dataset.target);campo.type=campo.type==='password'?'text':'password';b.textContent=campo.type==='password'?'Mostrar':'Ocultar'}));
+formulario.addEventListener('reset',()=>setTimeout(()=>{actualizarNombre();document.getElementById('rolNombre').textContent='Selecciona un rol';document.getElementById('rolTexto').textContent='Elige el perfil de acceso que tendrá esta cuenta.';document.getElementById('coincidencia').textContent='';document.getElementById('aviso').classList.remove('visible')},0));
+formulario.addEventListener('submit',e=>{e.preventDefault();const aviso=document.getElementById('aviso');if(clave.value!==confirmar.value){confirmar.setCustomValidity('Las contraseñas no coinciden');confirmar.reportValidity();confirmar.setCustomValidity('');return}aviso.textContent='El formulario está validado visualmente, pero el registro aún no está habilitado en app.py. La ruta /usuarios/registrar necesita aceptar POST y guardar el usuario de forma segura.';aviso.classList.add('visible')});
+</script>
+</body></html>
 
-<body class="min-h-screen bg-slate-100 text-slate-800">
-
-    <!-- ENCABEZADO -->
-
-    <header class="bg-slate-950 text-white">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-
-            <div>
-                <h1 class="text-xl font-bold">
-                    Manzanita <span class="text-blue-400">Store</span>
-                </h1>
-
-                <p class="text-xs text-slate-400">
-                    Sistema de gestión
-                </p>
-            </div>
-
-            <a href="{{ url_for('usuarios') }}"
-            class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition">
-                ← Regresar
-            </a>
-
-        </div>
-    </header>
-
-
-    <!-- CONTENIDO -->
-
-    <main class="mx-auto max-w-3xl px-6 py-8">
-
-        <div class="mb-7">
-
-            <p class="text-sm font-medium text-blue-600">
-                Administración
-            </p>
-
-            <h2 class="text-3xl font-bold text-slate-900">
-                Registrar usuario
-            </h2>
-
-            <p class="mt-2 text-sm text-slate-500">
-                Registra una nueva cuenta para el personal de Manzanita Store.
-            </p>
-
-        </div>
-
-
-        <!-- MENSAJES -->
-
-        {% with mensajes = get_flashed_messages(with_categories=true) %}
-
-            {% if mensajes %}
-
-                <div class="mb-6 space-y-3">
-
-                    {% for categoria, mensaje in mensajes %}
-
-                        <div class="rounded-lg border px-4 py-3 text-sm
-                            {% if categoria == 'success' %}
-                                border-emerald-200 bg-emerald-50 text-emerald-700
-                            {% else %}
-                                border-red-200 bg-red-50 text-red-700
-                            {% endif %}">
-
-                            {{ mensaje }}
-
-                        </div>
-
-                    {% endfor %}
-
-                </div>
-
-            {% endif %}
-
-        {% endwith %}
-
-
-        <!-- FORMULARIO -->
-
-        <section class="rounded-xl bg-white p-6 shadow-sm sm:p-8">
-
-            <div class="mb-6 border-b border-slate-200 pb-5">
-
-                <h3 class="text-lg font-semibold text-slate-900">
-                    Información de la cuenta
-                </h3>
-
-                <p class="mt-1 text-sm text-slate-500">
-                    Completa los datos solicitados para crear el usuario.
-                </p>
-
-            </div>
-
-
-            <form action="{{ url_for('nuevo_usuario') }}"
-                method="POST"
-                class="space-y-5">
-
-
-                <!-- NOMBRE Y APELLIDOS -->
-
-                <div class="grid gap-5 sm:grid-cols-2">
-
-                    <div>
-
-                        <label for="nombre"
-                            class="mb-2 block text-sm font-semibold text-slate-700">
-                            Nombre(s)
-                        </label>
-
-                        <input
-                            type="text"
-                            id="nombre"
-                            name="nombre"
-                            required
-                            maxlength="80"
-                            placeholder="Nombre del usuario"
-                            class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                        >
-
-                    </div>
-
-
-                    <div>
-
-                        <label for="apellidos"
-                            class="mb-2 block text-sm font-semibold text-slate-700">
-                            Apellidos
-                        </label>
-
-                        <input
-                            type="text"
-                            id="apellidos"
-                            name="apellidos"
-                            required
-                            maxlength="100"
-                            placeholder="Apellidos del usuario"
-                            class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- NOMBRE DE USUARIO -->
-
-                <div>
-
-                    <label for="usuario"
-                        class="mb-2 block text-sm font-semibold text-slate-700">
-                        Nombre de usuario
-                    </label>
-
-                    <input
-                        type="text"
-                        id="usuario"
-                        name="usuario"
-                        required
-                        maxlength="40"
-                        autocomplete="username"
-                        placeholder="Ej. juan123"
-                        class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    >
-
-                    <p class="mt-1 text-xs text-slate-400">
-                        Este nombre se utilizará para iniciar sesión.
-                    </p>
-
-                </div>
-
-
-                <!-- CORREO -->
-
-                <div>
-
-                    <label for="correo"
-                        class="mb-2 block text-sm font-semibold text-slate-700">
-                        Correo electrónico
-                    </label>
-
-                    <input
-                        type="email"
-                        id="correo"
-                        name="correo"
-                        required
-                        maxlength="120"
-                        autocomplete="email"
-                        placeholder="usuario@ejemplo.com"
-                        class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    >
-
-                </div>
-
-
-                <!-- CONTRASEÑAS -->
-
-                <div class="grid gap-5 sm:grid-cols-2">
-
-                    <div>
-
-                        <label for="password"
-                            class="mb-2 block text-sm font-semibold text-slate-700">
-                            Contraseña
-                        </label>
-
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            required
-                            minlength="8"
-                            autocomplete="new-password"
-                            placeholder="Mínimo 8 caracteres"
-                            class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                        >
-
-                    </div>
-
-
-                    <div>
-
-                        <label for="confirmar_password"
-                            class="mb-2 block text-sm font-semibold text-slate-700">
-                            Confirmar contraseña
-                        </label>
-
-                        <input
-                            type="password"
-                            id="confirmar_password"
-                            name="confirmar_password"
-                            required
-                            minlength="8"
-                            autocomplete="new-password"
-                            placeholder="Repite la contraseña"
-                            class="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                        >
-
-                    </div>
-
-                </div>
-
-
-                <!-- ROL -->
-
-                <div>
-
-                    <label for="rol"
-                        class="mb-2 block text-sm font-semibold text-slate-700">
-                        Rol del usuario
-                    </label>
-
-                    <select
-                        id="rol"
-                        name="rol"
-                        required
-                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
-                    >
-
-                        <option value="" selected disabled>
-                            Selecciona un rol
-                        </option>
-
-                        <option value="Administrador">
-                            Administrador
-                        </option>
-
-                        <option value="Vendedor">
-                            Vendedor
-                        </option>
-
-                        <option value="Técnico">
-                            Técnico
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- INFORMACIÓN -->
-
-                <div class="rounded-lg border border-blue-100 bg-blue-50 p-4">
-
-                    <p class="text-sm font-semibold text-blue-800">
-                        Información importante
-                    </p>
-
-                    <p class="mt-1 text-sm leading-6 text-blue-700">
-                        El rol asignado determinará las funciones y permisos
-                        disponibles para esta cuenta dentro del sistema.
-                    </p>
-
-                </div>
-
-
-                <!-- BOTONES -->
-
-                <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
-
-                    <a href="{{ url_for('usuarios') }}"
-                    class="rounded-lg border border-slate-300 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                        Cancelar
-                    </a>
-
-                    <button
-                        type="submit"
-                        class="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition"
-                    >
-                        Registrar usuario
-                    </button>
-
-                </div>
-
-            </form>
-
-        </section>
-
-    </main>
-
-
-    <!-- PIE DE PÁGINA -->
-
-    <footer class="py-6 text-center text-xs text-slate-400">
-        Manzanita Store · 2026
-    </footer>
-
-</body>
-</html>

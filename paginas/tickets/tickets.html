@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -7,624 +6,455 @@
 <title>Tickets | Manzanita Store</title>
 
 <style>
-:root {
-    --verde: #183d32;
-    --medio: #326b43;
-    --limon: #a3d900;
-    --boton: #75ad16;
-    --fondo: #f3f6f1;
-    --texto: #26352c;
-    --gris: #78827a;
-}
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
+    background: #f4f7f5;
+    color: #173f32;
     font-family: 'Segoe UI', Arial, sans-serif;
 }
 
 .header {
-    background: var(--verde);
-    color: white;
-    padding: 18px 0;
+    background: #173f32;
+    padding: 15px 25px;
 }
 
 .header-content {
-    max-width: 1280px;
+    max-width: 1250px;
     margin: auto;
-    padding: 0 25px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-}
-
-.brand-icon {
-    width: 48px;
-    height: 48px;
-    background: var(--limon);
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 27px;
-}
-
-.brand h1 {
-    font-size: 21px;
-    font-weight: 750;
+.header h1 {
     margin: 0;
-}
-
-.brand h1 span { color: var(--limon); }
-
-.brand p {
-    color: #b6cfbe;
-    font-size: 12px;
-    margin: 4px 0 0;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.btn-inicio,
-.salir {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255,255,255,.25);
-    padding: 11px 20px;
-    border-radius: 10px;
+    font-size: 21px;
     color: white;
+    font-weight: 800;
+}
+
+.regresar {
+    background: white;
+    color: #173f32;
     text-decoration: none;
+    border-radius: 9px;
+    padding: 11px 16px;
     font-size: 13px;
     font-weight: 700;
-    transition: .2s;
 }
-
-.btn-inicio { background: var(--medio); }
-.btn-inicio:hover { background: var(--boton); }
-.salir:hover { background: var(--medio); }
 
 .contenido {
-    max-width: 1280px;
+    max-width: 1250px;
     margin: auto;
-    padding: 38px 25px;
+    padding: 28px 25px 45px;
 }
 
-.page-title {
+.titulo {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 28px;
 }
 
-.page-title small,
-.welcome small {
-    color: var(--boton);
+.titulo small {
+    color: #468062;
     font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
-.page-title h2 {
-    color: var(--verde);
-    font-size: 34px;
-    font-weight: 800;
+.titulo h2 {
+    font-size: 29px;
     margin: 8px 0;
 }
 
-.page-title p {
-    color: var(--gris);
-    font-size: 14px;
-    line-height: 1.6;
+.titulo p {
+    color: #718077;
+    font-size: 13px;
+    margin: 0;
 }
 
-.btn-nuevo {
-    display: inline-block;
-    background: var(--boton);
+.nuevo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #173f32;
     color: white;
-    padding: 14px 23px;
-    border-radius: 11px;
+    padding: 12px 16px;
+    border-radius: 9px;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    transition: .2s;
 }
 
-.btn-nuevo:hover {
-    background: #608f12;
-    transform: translateY(-2px);
+.nuevo:hover { background: #28614b; }
+
+.herramientas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
 }
 
-.welcome {
-    background: linear-gradient(115deg, var(--verde), var(--medio));
-    border-radius: 19px;
-    padding: 30px 35px;
-    margin-bottom: 28px;
-    color: white;
-    position: relative;
-    overflow: hidden;
+.herramientas input,
+.herramientas select {
+    height: 39px;
+    padding: 0 12px;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    background: white;
+    color: #173f32;
+    font-size: 13px;
+    outline: none;
 }
 
-.welcome::after {
-    content: "🎫";
-    position: absolute;
-    right: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 90px;
-    opacity: .14;
-    pointer-events: none;
+.herramientas input {
+    width: 250px;
+    max-width: 100%;
 }
 
-.welcome small { color: var(--limon); }
-
-.welcome h3 {
-    font-size: 24px;
-    font-weight: 750;
-    margin: 10px 0;
-    position: relative;
-    z-index: 1;
+.herramientas select {
+    width: 165px;
 }
 
-.welcome p {
-    color: #d8e7dc;
-    font-size: 14px;
-    line-height: 1.7;
-    position: relative;
-    z-index: 1;
+.contador {
+    margin-left: auto;
+    color: #718077;
+    font-size: 12px;
 }
 
-.resumen {
+.tarjetas {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin-bottom: 30px;
-}
-
-.resumen-card {
-    display: flex;
-    align-items: center;
-    gap: 19px;
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 17px;
-    padding: 25px;
-    box-shadow: 0 5px 18px rgba(24,61,50,.035);
-}
-
-.resumen-icon {
-    width: 59px;
-    height: 59px;
-    min-width: 59px;
-    display: grid;
-    place-items: center;
-    border-radius: 15px;
-    background: #eff8dc;
-    font-size: 27px;
-}
-
-.resumen-card:nth-child(2) .resumen-icon {
-    background: #fff3dc;
-}
-
-.resumen-card:nth-child(3) .resumen-icon {
-    background: #e4f3e9;
-}
-
-.resumen-card p {
-    color: var(--gris);
-    font-size: 13px;
-    margin: 0 0 6px;
-}
-
-.resumen-card h3 {
-    color: var(--verde);
-    font-size: 32px;
-    font-weight: 800;
-    margin: 0;
-}
-
-#abiertos { color: #d97706; }
-#cerrados { color: #159447; }
-
-.tabla-card {
-    background: white;
-    border: 1px solid #e5ede5;
-    border-radius: 19px;
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(24,61,50,.045);
-}
-
-.tabla-heading {
-    padding: 25px 27px;
-    border-bottom: 1px solid #edf1eb;
-}
-
-.tabla-heading h3 {
-    color: var(--verde);
-    font-size: 19px;
-    font-weight: 750;
-    margin: 0;
-}
-
-.tabla-heading p {
-    color: var(--gris);
-    font-size: 13px;
-    margin: 6px 0 0;
-}
-
-.buscador {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 14px;
-    padding: 23px 27px;
-    border-bottom: 1px solid #edf1eb;
 }
 
-.buscador input {
-    flex: 1;
-    min-width: 180px;
-    padding: 14px 17px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: #fbfcfa;
-    font-size: 14px;
-    outline: none;
+.tarjeta {
+    background: #dceee1;
+    border: 1px solid #c2dbc9;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
 }
 
-.buscador select {
-    padding: 14px 17px;
-    border: 1px solid #d5ded6;
-    border-radius: 11px;
-    background: #fbfcfa;
-    color: #26352c;
-    font-size: 14px;
-    outline: none;
+.tarjeta-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
 }
 
-.buscador input:focus,
-.buscador select:focus {
-    border-color: var(--boton);
-    box-shadow: 0 0 0 3px rgba(117,173,22,.12);
+.folio {
+    color: #315c43;
+    font-size: 12px;
+    font-weight: 800;
 }
 
-.btn-buscar {
-    background: var(--verde);
+.estado {
+    background: white;
+    color: #173f32;
+    border: 1px solid #c2dbc9;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.tarjeta h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.cliente {
+    color: #718077;
+    font-size: 13px;
+    margin: 0;
+}
+
+.tarjeta-inferior {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid #c2dbc9;
+    margin-top: 18px;
+    padding-top: 13px;
+}
+
+.prioridad-label {
+    color: #718077;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.prioridad {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ver-detalle {
+    background: white;
+    color: #173f32;
+    border: 1px solid #c2dbc9;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ver-detalle:hover {
+    background: #f4f7f5;
+}
+
+.vacio {
+    grid-column: 1 / -1;
+    padding: 35px;
+    background: white;
+    border: 1px solid #dce6df;
+    border-radius: 12px;
+    text-align: center;
+    color: #718077;
+}
+
+footer {
+    text-align: center;
+    color: #929b93;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+    .header { padding: 15px; }
+    .header h1 { font-size: 17px; }
+    .contenido { padding: 22px 15px; }
+    .tarjetas { grid-template-columns: 1fr; }
+    .herramientas input { width: 100%; }
+    .herramientas select { width: 100%; }
+    .contador { margin-left: 0; }
+}
+</style>
+<style id="estilo-modal-ticket">
+.modal-fondo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 30, 23, .65);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-fondo.activo {
+    display: flex;
+}
+
+.modal-ticket {
+    width: 580px;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.modal-cabecera {
+    background: #173f32;
     color: white;
-    padding: 14px 24px;
-    border: none;
-    border-radius: 11px;
+    padding: 17px 22px;
+    flex-shrink: 0;
+}
+
+.modal-cabecera h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.modal-cabecera p {
+    margin: 5px 0 0;
+    color: #dceee1;
+    font-size: 12px;
+}
+
+.modal-cuerpo {
+    padding: 20px 22px;
+    overflow-y: auto;
+}
+
+.ticket-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.ticket-campo {
+    min-width: 0;
+}
+
+.ticket-completo {
+    grid-column: 1 / -1;
+}
+
+.ticket-campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #173f32;
+}
+
+.ticket-campo input,
+.ticket-campo select,
+.ticket-campo textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 11px;
+    border: 1px solid #d5e2d8;
+    border-radius: 8px;
+    background: white;
+    color: #173f32;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.ticket-campo textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.ticket-campo input:focus,
+.ticket-campo select:focus,
+.ticket-campo textarea:focus {
+    border-color: #468062;
+}
+
+.modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #e1e9e3;
+}
+
+.modal-acciones button {
+    padding: 10px 16px;
+    border-radius: 8px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
 }
 
-.btn-buscar:hover { background: var(--medio); }
-
-.tabla-scroll { overflow-x: auto; }
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
+.ticket-cancelar {
+    background: white;
+    color: #173f32;
+    border: 1px solid #c2dbc9;
 }
 
-thead { background: #f5f8f3; }
-
-th {
-    padding: 18px 24px;
-    color: #718177;
-    font-size: 11px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.ticket-guardar {
+    background: #173f32;
+    color: white;
+    border: 1px solid #173f32;
 }
 
-td {
-    padding: 19px 24px;
-    border-top: 1px solid #eef2ed;
-    font-size: 14px;
-}
-
-tbody tr:hover { background: #f7faf4; }
-
-.folio {
-    color: var(--verde);
-    font-weight: 750;
-}
-
-.etiqueta {
-    display: inline-block;
-    padding: 8px 13px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 750;
-    white-space: nowrap;
-}
-
-.prioridad-alta {
-    background: #fee2e2;
-    color: #b91c1c;
-}
-
-.prioridad-media {
-    background: #fff3dc;
-    color: #b76b00;
-}
-
-.prioridad-baja {
-    background: #e4f7e7;
-    color: #16813a;
-}
-
-.estado-abierto {
-    background: #e0f2fe;
-    color: #0369a1;
-}
-
-.estado-proceso {
-    background: #fff3dc;
-    color: #b76b00;
-}
-
-.estado-cerrado {
-    background: #e4f7e7;
-    color: #16813a;
-}
-
-.ver-detalle {
-    color: #548b1a;
-    font-size: 13px;
-    font-weight: 750;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.ver-detalle:hover { text-decoration: underline; }
-
-.tabla-footer {
-    padding: 18px 27px;
-    border-top: 1px solid #edf1eb;
-    color: var(--gris);
+.ticket-aviso {
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 8px;
+    background: #fff7e5;
+    border: 1px solid #ebd7a6;
+    color: #745719;
     font-size: 12px;
 }
 
-.text-right { text-align: right; }
-.text-center { text-align: center; }
-.text-muted { color: var(--gris); }
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #929b93;
-    font-size: 12px;
+.ticket-aviso[hidden] {
+    display: none;
 }
 
-@media(max-width: 850px) {
-    .resumen { grid-template-columns: 1fr; }
-}
-
-@media(max-width: 650px) {
-    .header-content { padding: 0 12px; }
-    .header-actions { gap: 7px; }
-
-    .btn-inicio,
-    .salir {
-        padding: 10px 12px;
-        font-size: 12px;
+@media(max-width: 480px) {
+    .ticket-grid {
+        grid-template-columns: 1fr;
     }
-
-    .contenido { padding: 25px 15px; }
-    .page-title h2 { font-size: 28px; }
-    .welcome { padding: 25px; }
-    .welcome::after { display: none; }
-
-    .buscador {
-        flex-direction: column;
-        align-items: stretch;
+    .ticket-completo {
+        grid-column: auto;
     }
-
-    .buscador input,
-    .buscador select,
-    .btn-buscar {
-        width: 100%;
+    .modal-cuerpo {
+        padding: 15px;
     }
-
-    .resumen-card { padding: 20px; }
 }
 </style>
-
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
-}
-
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
-}
-
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
-}
-</style>
-
 </head>
 
 <body>
 
 <header class="header">
     <div class="header-content">
-
-        <div class="brand">
-            <div class="brand-icon">🍏</div>
-
-            <div>
-                <h1>Manzanita <span>Store</span></h1>
-                <p>Sistema de gestión</p>
-            </div>
-        </div>
-
-        <!-- BOTONES DE NAVEGACIÓN -->
-
-        <div class="header-actions">
-
-            <a href="{{ url_for('dashboard') if rol == 'Administrador' else url_for('reparaciones') }}"
-               class="btn-inicio">
-                🏠 Inicio
-            </a>
-
-            <a href="{{ url_for('logout') }}" class="salir">
-                Salir
-            </a>
-
-        </div>
-
+        <h1>Manzanita Store</h1>
+        <a class="regresar"
+           href="{{ url_for('dashboard') if rol == 'Administrador' else url_for('reparaciones') }}">
+            Regresar al menú
+        </a>
     </div>
 </header>
 
 <main class="contenido">
 
-    <div class="page-title">
+    <div class="titulo">
         <div>
-            <small>ADMINISTRACIÓN</small>
+            <small>ADMINISTRACIÓN / SOPORTE</small>
             <h2>Tickets de soporte</h2>
-            <p>
-                Administra las solicitudes e incidencias
-                de los clientes.
-            </p>
+            <p>Solicitudes, garantías e incidencias de clientes.</p>
         </div>
 
-        <a href="{{ url_for('crear_ticket') }}" class="btn-nuevo">
+        <a class="nuevo" id="abrirNuevoTicket" href="{{ url_for('crear_ticket') }}">
             + Nuevo ticket
         </a>
     </div>
 
-    <section class="welcome">
-        <small>CONTROL DE INCIDENCIAS</small>
-        <h3>Gestión de tickets de soporte</h3>
-        <p>
-            Consulta las solicitudes registradas,
-            revisa su prioridad y da seguimiento
-            a cada incidencia.
-        </p>
-    </section>
+    <div class="herramientas">
+        <input id="buscar"
+               type="search"
+               placeholder="Buscar folio o cliente..."
+               aria-label="Buscar tickets">
 
-    <section class="resumen">
+        <select id="filtro" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="Abierto">Abierto</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Cerrado">Cerrado</option>
+        </select>
 
-        <div class="resumen-card">
-            <div class="resumen-icon">🎫</div>
-            <div>
-                <p>Total de tickets</p>
-                <h3 id="total">0</h3>
-            </div>
-        </div>
+        <span class="contador" id="contador">0 tickets</span>
+    </div>
 
-        <div class="resumen-card">
-            <div class="resumen-icon">⏳</div>
-            <div>
-                <p>Tickets abiertos</p>
-                <h3 id="abiertos">0</h3>
-            </div>
-        </div>
-
-        <div class="resumen-card">
-            <div class="resumen-icon">✅</div>
-            <div>
-                <p>Tickets cerrados</p>
-                <h3 id="cerrados">0</h3>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="tabla-card">
-
-        <div class="tabla-heading">
-            <h3>Listado de tickets</h3>
-            <p>
-                Consulta los folios, clientes,
-                prioridades y estados del soporte técnico.
-            </p>
-        </div>
-
-        <div class="buscador">
-
-            <input id="buscar"
-                   type="search"
-                   placeholder="Buscar folio, cliente o asunto..."
-                   aria-label="Buscar tickets">
-
-            <select id="filtro" aria-label="Filtrar por estado">
-                <option value="">Todos los estados</option>
-                <option value="Abierto">Abierto</option>
-                <option value="En proceso">En proceso</option>
-                <option value="Cerrado">Cerrado</option>
-            </select>
-
-            <button id="btnBuscar"
-                    type="button"
-                    class="btn-buscar">
-                Buscar
-            </button>
-
-        </div>
-
-        <div class="tabla-scroll">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Folio</th>
-                        <th>Cliente</th>
-                        <th>Asunto</th>
-                        <th>Prioridad</th>
-                        <th>Estado</th>
-                        <th class="text-right">Acciones</th>
-                    </tr>
-                </thead>
-
-                <tbody id="tabla"></tbody>
-            </table>
-        </div>
-
-        <div class="tabla-footer">
-            <span id="resultados">Mostrando 0 tickets</span>
-        </div>
-
-    </section>
+    <section id="tarjetas" class="tarjetas"></section>
 
 </main>
 
 <footer>Manzanita Store · 2026</footer>
 
 <script>
-    // TICKETS DE DEMOSTRACIÓN.
-    // NO ESTÁN GUARDADOS EN MYSQL.
-
-    const tickets = [
+const tickets = [
         {
             id: 1,
             folio: "TCK-001",
@@ -651,148 +481,260 @@ a:has(> svg:only-child) > svg {
         }
     ];
 
-    // RUTA FLASK PARA EL DETALLE.
+const rutaDetalle = {{ url_for('detalle_ticket', id=0)|tojson }};
 
-    const rutaDetalle =
-        {{ url_for('detalle_ticket', id=0)|tojson }};
+const contenedor = document.getElementById('tarjetas');
+const buscar = document.getElementById('buscar');
+const filtro = document.getElementById('filtro');
+const contador = document.getElementById('contador');
 
-    const coloresPrioridad = {
-        "Alta": "prioridad-alta",
-        "Media": "prioridad-media",
-        "Baja": "prioridad-baja"
-    };
+function elemento(etiqueta, clase, contenido) {
+    const nodo = document.createElement(etiqueta);
+    if (clase) nodo.className = clase;
+    if (contenido !== undefined) nodo.textContent = contenido;
+    return nodo;
+}
 
-    const coloresEstado = {
-        "Abierto": "estado-abierto",
-        "En proceso": "estado-proceso",
-        "Cerrado": "estado-cerrado"
-    };
+function mostrar() {
+    const texto = buscar.value.toLowerCase().trim();
+    const estado = filtro.value;
 
-    function agregarCelda(fila, valor, clase = "") {
-        const celda = document.createElement("td");
-        celda.className = clase;
-        celda.textContent = valor;
-        fila.appendChild(celda);
-        return celda;
+    const filtrados = tickets.filter(ticket => {
+        const coincide = [
+            ticket.folio,
+            ticket.cliente,
+            ticket.asunto
+        ].some(valor =>
+            String(valor || '').toLowerCase().includes(texto)
+        );
+
+        return coincide && (!estado || ticket.estado === estado);
+    });
+
+    contenedor.replaceChildren();
+
+    filtrados.forEach(ticket => {
+        const tarjeta = elemento('article', 'tarjeta');
+
+        const superior = elemento('div', 'tarjeta-superior');
+        superior.appendChild(elemento('span', 'folio', ticket.folio));
+        superior.appendChild(elemento('span', 'estado', ticket.estado));
+
+        tarjeta.appendChild(superior);
+        tarjeta.appendChild(elemento('h3', '', ticket.asunto));
+        tarjeta.appendChild(elemento('p', 'cliente', ticket.cliente));
+
+        const inferior = elemento('div', 'tarjeta-inferior');
+        const info = elemento('div', '');
+
+        info.appendChild(
+            elemento('div', 'prioridad-label', 'Prioridad')
+        );
+        info.appendChild(
+            elemento('div', 'prioridad', ticket.prioridad)
+        );
+
+        const enlace = elemento('a', 'ver-detalle', 'Ver detalles');
+        enlace.href = rutaDetalle.replace(
+            /\/0$/,
+            '/' + encodeURIComponent(ticket.id)
+        );
+
+        inferior.appendChild(info);
+        inferior.appendChild(enlace);
+        tarjeta.appendChild(inferior);
+        contenedor.appendChild(tarjeta);
+    });
+
+    if (!filtrados.length) {
+        contenedor.appendChild(
+            elemento('div', 'vacio', 'No se encontraron tickets.')
+        );
     }
 
-    function agregarEtiqueta(fila, valor, colores) {
-        const celda = agregarCelda(fila, "");
-        const etiqueta = document.createElement("span");
+    contador.textContent = filtrados.length + ' tickets';
+}
 
-        etiqueta.className =
-            "etiqueta " +
-            (colores[valor] || "estado-abierto");
+buscar.addEventListener('input', mostrar);
+filtro.addEventListener('change', mostrar);
 
-        etiqueta.textContent = valor;
-        celda.appendChild(etiqueta);
+mostrar();
+</script>
+<div id="modalNuevoTicket" class="modal-fondo"
+     role="dialog" aria-modal="true"
+     aria-labelledby="tituloNuevoTicket">
+
+    <div class="modal-ticket">
+        <div class="modal-cabecera">
+            <h2 id="tituloNuevoTicket">Nuevo ticket</h2>
+            <p>Registra una solicitud de soporte.</p>
+        </div>
+
+        <div class="modal-cuerpo">
+            <form id="formNuevoTicket">
+                <div class="ticket-grid">
+
+                    <div class="ticket-campo ticket-completo">
+                        <label for="nuevoCliente">Nombre del cliente *</label>
+                        <input id="nuevoCliente" name="cliente"
+                               type="text" maxlength="100"
+                               required placeholder="Nombre completo">
+                    </div>
+
+                    <div class="ticket-campo">
+                        <label for="nuevoTelefono">Teléfono *</label>
+                        <input id="nuevoTelefono" name="telefono"
+                               type="tel" pattern="[0-9]{10}"
+                               maxlength="10" required
+                               placeholder="10 dígitos">
+                    </div>
+
+                    <div class="ticket-campo">
+                        <label for="nuevoCorreo">Correo electrónico</label>
+                        <input id="nuevoCorreo" name="correo"
+                               type="email" maxlength="150"
+                               placeholder="Opcional">
+                    </div>
+
+                    <div class="ticket-campo ticket-completo">
+                        <label for="nuevoAsunto">Asunto *</label>
+                        <input id="nuevoAsunto" name="asunto"
+                               type="text" maxlength="150"
+                               required placeholder="Motivo de la solicitud">
+                    </div>
+
+                    <div class="ticket-campo">
+                        <label for="nuevaCategoria">Categoría *</label>
+                        <select id="nuevaCategoria" name="categoria" required>
+                            <option value="">Seleccionar</option>
+                            <option value="Reparación">Reparación</option>
+                            <option value="Garantía">Garantía</option>
+                            <option value="Venta">Venta</option>
+                            <option value="Producto">Producto</option>
+                            <option value="Queja">Queja</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="ticket-campo">
+                        <label for="nuevaPrioridad">Prioridad *</label>
+                        <select id="nuevaPrioridad" name="prioridad" required>
+                            <option value="Baja">Baja</option>
+                            <option value="Media" selected>Media</option>
+                            <option value="Alta">Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="ticket-campo ticket-completo">
+                        <label for="nuevaDescripcion">Descripción *</label>
+                        <textarea id="nuevaDescripcion"
+                                  name="descripcion"
+                                  maxlength="2000" required
+                                  placeholder="Describe el problema..."></textarea>
+                    </div>
+
+                    <div class="ticket-campo ticket-completo">
+                        <label for="nuevoResponsable">Responsable asignado</label>
+                        <input id="nuevoResponsable" name="responsable"
+                               type="text" maxlength="100"
+                               placeholder="Opcional">
+                    </div>
+                </div>
+
+                <div id="avisoNuevoTicket"
+                     class="ticket-aviso"
+                     role="status" hidden></div>
+
+                <div class="modal-acciones">
+                    <button type="button" class="ticket-cancelar"
+                            id="cancelarNuevoTicket">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="ticket-guardar">
+                        Guardar ticket
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script id="funciones-modal-ticket">
+(function () {
+    const modal = document.getElementById('modalNuevoTicket');
+    const abrir = document.getElementById('abrirNuevoTicket');
+    const cancelar = document.getElementById('cancelarNuevoTicket');
+    const formulario = document.getElementById('formNuevoTicket');
+    const aviso = document.getElementById('avisoNuevoTicket');
+    let elementoAnterior = null;
+
+    function abrirModal() {
+        elementoAnterior = document.activeElement;
+        aviso.hidden = true;
+        modal.classList.add('activo');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('nuevoCliente').focus();
     }
 
-    function mostrar(datos) {
-        const tabla = document.getElementById("tabla");
-        tabla.replaceChildren();
+    function cerrarModal() {
+        modal.classList.remove('activo');
+        document.body.style.overflow = '';
+        if (elementoAnterior) elementoAnterior.focus();
+    }
 
-        datos.forEach(ticket => {
-            const fila = document.createElement("tr");
+    abrir.addEventListener('click', function (evento) {
+        evento.preventDefault();
+        abrirModal();
+    });
 
-            agregarCelda(fila, ticket.folio, "folio");
-            agregarCelda(fila, ticket.cliente);
-            agregarCelda(fila, ticket.asunto);
+    cancelar.addEventListener('click', cerrarModal);
 
-            agregarEtiqueta(
-                fila,
-                ticket.prioridad,
-                coloresPrioridad
-            );
+    modal.addEventListener('click', function (evento) {
+        if (evento.target === modal) cerrarModal();
+    });
 
-            agregarEtiqueta(
-                fila,
-                ticket.estado,
-                coloresEstado
-            );
+    document.addEventListener('keydown', function (evento) {
+        if (!modal.classList.contains('activo')) return;
 
-            const acciones = agregarCelda(
-                fila,
-                "",
-                "text-right"
-            );
-
-            const enlace = document.createElement("a");
-
-            enlace.href = rutaDetalle.replace(
-                /\/0$/,
-                "/" + encodeURIComponent(ticket.id)
-            );
-
-            enlace.className = "ver-detalle";
-            enlace.textContent = "Ver detalle";
-
-            acciones.appendChild(enlace);
-            tabla.appendChild(fila);
-        });
-
-        if (!datos.length) {
-            const fila = document.createElement("tr");
-            const celda = document.createElement("td");
-
-            celda.colSpan = 6;
-            celda.className = "text-center text-muted";
-            celda.textContent = "No se encontraron tickets.";
-
-            fila.appendChild(celda);
-            tabla.appendChild(fila);
+        if (evento.key === 'Escape') {
+            cerrarModal();
+            return;
         }
 
-        document.getElementById("resultados").textContent =
-            "Mostrando " + datos.length +
-            " de " + tickets.length + " tickets";
-    }
+        if (evento.key === 'Tab') {
+            const controles = Array.from(
+                modal.querySelectorAll(
+                    'input:not(:disabled), select:not(:disabled), ' +
+                    'textarea:not(:disabled), button:not(:disabled)'
+                )
+            ).filter(el => el.getClientRects().length);
 
-    function filtrar() {
-        const texto = document.getElementById("buscar")
-            .value.toLowerCase().trim();
+            if (!controles.length) return;
+            const primero = controles[0];
+            const ultimo = controles[controles.length - 1];
 
-        const estado = document.getElementById("filtro")
-            .value;
+            if (evento.shiftKey && document.activeElement === primero) {
+                evento.preventDefault();
+                ultimo.focus();
+            } else if (!evento.shiftKey &&
+                       document.activeElement === ultimo) {
+                evento.preventDefault();
+                primero.focus();
+            }
+        }
+    });
 
-        const resultados = tickets.filter(ticket => {
-            const coincideTexto = [
-                ticket.folio,
-                ticket.cliente,
-                ticket.asunto
-            ].some(valor =>
-                valor.toLowerCase().includes(texto)
-            );
+    formulario.addEventListener('submit', function (evento) {
+        evento.preventDefault();
 
-            const coincideEstado =
-                !estado || ticket.estado === estado;
+        if (!formulario.reportValidity()) return;
 
-            return coincideTexto && coincideEstado;
-        });
-
-        mostrar(resultados);
-    }
-
-    document.getElementById("buscar")
-        .addEventListener("input", filtrar);
-
-    document.getElementById("filtro")
-        .addEventListener("change", filtrar);
-
-    document.getElementById("btnBuscar")
-        .addEventListener("click", filtrar);
-
-    document.getElementById("total").textContent =
-        tickets.length;
-
-    document.getElementById("abiertos").textContent =
-        tickets.filter(t => t.estado !== "Cerrado").length;
-
-    document.getElementById("cerrados").textContent =
-        tickets.filter(t => t.estado === "Cerrado").length;
-
-    mostrar(tickets);
+        aviso.hidden = false;
+        aviso.textContent =
+            'Los datos son válidos, pero el ticket todavía no se ' +
+            'ha guardado. Falta conectar el formulario al servidor.';
+    });
+})();
 </script>
-
 </body>
 </html>
+

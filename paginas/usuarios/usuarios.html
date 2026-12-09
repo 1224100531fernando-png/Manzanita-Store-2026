@@ -1,379 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de usuarios | Manzanita Store</title>
+<style>
+:root{--g:#173f32;--bg:#f4f7f5;--line:#dce6df;--muted:#718077}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--g);font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}a{text-decoration:none;color:inherit}button{cursor:pointer}.top{background:var(--g);color:#fff;padding:20px 24px}.topin{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:700}.wrap{max-width:1160px;margin:38px auto;padding:0 22px}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--g);padding:11px 16px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}.btn:hover{background:#edf5ef}.btn.primary{background:var(--g);color:#fff}.btn.primary:hover{background:#28644d}.head{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:32px}.eyebrow{font-size:12px;letter-spacing:1px;color:#347153;font-weight:bold}h1{font-size:30px;margin:12px 0 8px}.sub{color:var(--muted);font-size:14px;margin:0}.actions,.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.section{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.section h2{font-size:18px;margin:0}.count{font-size:12px;color:var(--muted)}.toolbar{margin-bottom:20px}.search{width:min(100%,450px);height:46px;padding:0 15px;border:1px solid var(--line);border-radius:9px;background:white}.pop{position:relative}.dropdown{position:absolute;z-index:10;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px #173f3220;border-radius:12px;padding:20px;width:285px}.dropdown label{font-size:12px;display:block;margin:12px 0 6px}.dropdown select{width:100%;padding:9px;border:1px solid var(--line);border-radius:7px}.stat{display:flex;justify-content:space-between;padding:8px 0;font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}.person{display:flex;align-items:center;gap:12px}.avatar{width:44px;height:44px;border-radius:50%;background:#e6f3eb;display:grid;place-items:center;font-weight:bold;font-size:13px;flex-shrink:0}.ptext{min-width:0}.pname{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user{font-size:12px;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:20px 0 15px;font-size:12px}.role{background:#eaf3ed;border-radius:30px;padding:6px 9px;overflow:hidden;text-overflow:ellipsis}.status{color:#2b7952}.status.off{color:#9e5d35}.foot{border-top:1px solid var(--line);padding-top:13px;text-align:right}.small{padding:9px 13px}.notice{padding:12px 16px;background:#fff;border-left:4px solid #36885e;border-radius:8px;margin-bottom:16px;font-size:13px}.notice.error{border-left-color:#bf4539}.empty{padding:25px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted)}[hidden]{display:none!important}
+.overlay{position:fixed;inset:0;background:rgba(21,46,37,.20);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}.modal{width:min(100%,690px);max-height:calc(100vh - 40px);overflow:auto;background:#fbfdfb;border:1px solid #d6e6db;border-radius:19px;box-shadow:0 25px 75px #173f3238}.modalhead{background:linear-gradient(155deg,#173f32 0%,#24523f 66%,#e7f0e9 100%);padding:25px 30px 35px;color:white;position:relative}.modalhead h2{margin:10px 0 6px;font-size:25px}.modalhead p{margin:0;color:#d9e9df;font-size:13px}.closex{position:absolute;right:20px;top:20px;border:1px solid #ffffff90;border-radius:9px;background:#fff;color:var(--g);width:36px;height:36px;font-size:22px}.modalbody{padding:25px 30px 12px}.modalperson{padding:13px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;height:43px;border:1px solid #ceddd3;border-radius:8px;padding:0 12px;background:#fff;color:#173f32}.field input:focus,.field select:focus{outline:2px solid #9ac7aa}.hint{color:#718077;font-size:11px;margin-top:6px}.full{grid-column:1/-1}.modalfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 30px 24px;border-top:1px solid var(--line);margin-top:18px}.modalfoot .right{display:flex;gap:10px}.modalfoot span{font-size:12px;color:#7a8c80}body.lock{overflow:hidden}@media(max-width:1050px){.cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.head{align-items:flex-start}}@media(max-width:490px){.cards{grid-template-columns:1fr}.modalbody,.modalhead{padding-left:19px;padding-right:19px}.modalfoot{padding:16px 19px;flex-wrap:wrap}.modalfoot .right{width:100%}.modalfoot .right button{flex:1}}
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Usuarios | Manzanita Store</title>
-    <link rel="stylesheet" href="/static/clientes/clientes.css">
+/* DISEÑO DEFINITIVO — MANZANITA STORE / USUARIOS */
+:root{--g:#173f32;--bg:#f5f7f5;--line:#dce6df;--muted:#6e7e74;--accent:#a5d36e}
+body{background:var(--bg);color:#203c2f;font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.5}
+.top{background:#173f32;padding:0 28px;box-shadow:0 2px 12px #122e2514}
+.topin{max-width:1250px;min-height:78px;gap:16px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.6px}
+.wrap{max-width:1250px;margin:0 auto;padding:46px 28px 70px}
+.head{align-items:end;margin-bottom:34px;gap:22px}
+.eyebrow{color:#468062;font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.3px;margin:8px 0 6px;line-height:1.15}
+.sub{font-size:14px;color:#75867b}
+.btn,.btn.small{height:43px;min-height:43px;min-width:138px;padding:0 16px;border-radius:10px;border:1px solid #cad9cf;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}
+.btn:hover{background:#eaf2ec;border-color:#9fbba8;transform:translateY(-1px)}
+.btn.primary{background:#173f32;border-color:#173f32;color:#fff}
+.btn.primary:hover{background:#28614b;border-color:#28614b}
+.top .btn{background:#fff;color:#173f32;border-color:#fff}
+.top .btn:hover{background:#e7f0e9}
+.actions{gap:10px}
+.section{padding-top:26px;border-top:1px solid #dce6df;margin-bottom:18px}
+.section h2{font-size:19px;letter-spacing:-.4px}
+.count{background:#e7efe9;border:1px solid #d9e5dc;color:#41604c;padding:6px 12px;border-radius:99px;font-weight:700}
+.toolbar{gap:10px;margin-bottom:23px}
+.search{height:43px;max-width:430px;border-radius:10px;padding:0 15px;box-shadow:0 1px 3px #173f3208}
+.search:focus{outline:2px solid #a9cdb3;outline-offset:1px}
+.dropdown{border-radius:13px;box-shadow:0 18px 48px #173f3225;z-index:30}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{padding:23px;border-radius:15px;min-height:190px;box-shadow:0 7px 22px #173f3209;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:before{content:'';height:3px;position:absolute;top:0;left:0;right:0;background:#a4cfad}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #173f3215;border-color:#bdd2c3}
+.person{gap:14px}
+.avatar{height:49px;width:49px;border-radius:13px;background:#e5f1e8;color:#24533d;font-size:15px}
+.pname{font-size:15px;letter-spacing:-.2px}
+.user{font-size:12px}
+.meta{margin:22px 0 18px;justify-content:flex-start;gap:12px}
+.role{background:#edf4ef;color:#315c43;border:1px solid #d8e8dc;padding:6px 11px;font-weight:700}
+.status{font-weight:700;font-size:12px}
+.foot{margin-top:auto;text-align:left;padding-top:16px}
+.foot .btn{width:100%}
+.notice{border-radius:10px;padding:14px 18px}
+.overlay{background:rgba(13,36,27,.52);backdrop-filter:blur(4px);padding:16px}
+.modal{width:min(100%,660px);background:#fff;border:1px solid #d7e5dc;border-radius:18px;box-shadow:0 30px 90px #0d241b40}
+.modalhead{background:#173f32;padding:28px 30px 30px}
+.modalhead h2{font-size:26px;letter-spacing:-.5px}
+.modalhead p{color:#dbe9df}
+.closex{width:40px;height:40px;min-width:40px;border-radius:10px;font-size:22px}
+.modalbody{padding:26px 30px 10px}
+.field input,.field select{height:43px;border-radius:10px}
+.field input:focus,.field select:focus{outline:2px solid #9ac7aa;outline-offset:1px}
+.modalfoot{padding:20px 30px 26px}
+.modalfoot .right{gap:10px}
+.modalfoot .btn{min-width:145px}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start}}
+@media(max-width:750px){.wrap{padding:32px 20px 56px}.top{padding:0 20px}.head{flex-direction:column;align-items:stretch}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.actions>.pop,.actions>a{min-width:0}.actions .btn{width:100%;min-width:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}}
+@media(max-width:550px){.topin{min-height:69px}.brand{font-size:18px}.top .btn{min-width:0;font-size:12px;padding:0 10px}.wrap{padding:26px 16px 48px}.head{gap:18px;margin-bottom:25px}.actions{grid-template-columns:1fr 1fr}.actions>a:last-child{grid-column:1/-1}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto}.search{width:100%;min-width:0}.toolbar .btn{min-width:98px}.cards{grid-template-columns:1fr}.card{min-height:180px}.section{gap:10px}.modal{max-height:calc(100dvh - 24px)}.modalhead{padding:24px 20px}.modalbody{padding:20px 20px 10px}.modalfoot{padding:17px 20px 22px;flex-direction:column;align-items:stretch}.modalfoot .right{display:grid;grid-template-columns:1fr 1fr;width:100%}.modalfoot .btn{width:100%;min-width:0;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.btn,.card{transition:none}.btn:hover,.card:hover{transform:none}}
 
-<style id="manzanita-iconos-limpios">
-/* Ocultar iconos decorativos en botones con texto */
-button:has(> svg):not(:has(> svg:only-child)) > svg,
-a:has(> svg):not(:has(> svg:only-child)) > svg {
-    display: none !important;
+/* VISTA COMPACTA — sin encabezados duplicados ni espacios vacíos */
+.top{padding:0 20px}
+.topin{min-height:58px;max-width:1250px}
+.brand{font-size:19px}
+.top .btn{height:36px;min-height:36px;min-width:0;padding:0 14px}
+.wrap{max-width:1250px;margin:0 auto;padding:23px 28px 48px}
+.head{align-items:center;margin:0 0 17px;gap:14px}
+.head h1{font-size:clamp(24px,2.5vw,30px);margin:0;line-height:1.2;letter-spacing:-.6px}
+.actions{gap:8px}
+.actions .btn{height:39px;min-height:39px;min-width:135px;padding:0 13px}
+.toolbar{margin:0 0 16px;display:flex;gap:10px;align-items:center}
+.toolbar .search{height:39px;max-width:390px;flex:1 1 240px}
+.toolbar .btn{height:39px;min-height:39px;min-width:105px}
+.toolbar .count{order:3;margin-left:auto;background:transparent;border:0;padding:0;color:#61766a;white-space:nowrap}
+.cards{gap:13px}
+.card{padding:18px;min-height:165px;border-radius:12px}
+.card:before{display:none}
+.card:hover{transform:none}
+.avatar{width:43px;height:43px;border-radius:10px}
+.meta{margin:15px 0 13px}
+.foot{padding-top:12px}
+.foot .btn{height:37px;min-height:37px}
+@media(max-width:850px){.head{align-items:flex-start}.actions .btn{min-width:0}.wrap{padding:20px 18px 42px}}
+@media(max-width:600px){.topin{min-height:56px}.head{gap:13px}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.actions .btn{font-size:11px;padding:0 6px;min-width:0;height:38px}.actions>a:last-child{grid-column:auto}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.toolbar .search{width:100%;min-width:0}.toolbar .count{grid-column:1/-1;justify-self:start;order:3}.cards{grid-template-columns:1fr}.wrap{padding:18px 14px 35px}.card{min-height:0}.head h1{font-size:25px}}
+</style>
+<style id="ajustes-usuarios">
+/* Tarjetas verde elegante */
+.card {
+    background: #dceee1 !important;
+    border: 1px solid #c2dbc9 !important;
 }
 
-/* Iconos de bibliotecas dentro de botones con texto */
-button:has(> i):not(:has(> i:only-child)) > i,
-a:has(> i):not(:has(> i:only-child)) > i {
-    display: none !important;
+/* Buscador compacto */
+.search {
+    width: 240px !important;
+    max-width: 100% !important;
+    height: 38px !important;
+    padding: 0 12px !important;
 }
 
-/* Conservar iconos funcionales de botones sin texto */
-button:has(> svg:only-child) > svg,
-a:has(> svg:only-child) > svg {
-    display: inline-block !important;
+/* Título centrado y discreto */
+.head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.head h1 {
+    font-size: 21px !important;
+    margin: 5px 0 !important;
+    font-weight: 600 !important;
+}
+
+/* Mantener los botones organizados */
+.head .actions {
+    justify-content: center !important;
 }
 </style>
 
-</head>
+<style id="modales-uniformes">
+
+/* Tamaño estándar de todas las ventanas flotantes */
+.overlay .modal {
+    width: min(92vw, 580px) !important;
+    max-width: 580px !important;
+    max-height: 82vh !important;
+    border-radius: 14px !important;
+    overflow-y: auto !important;
+}
+
+/* Encabezado */
+.overlay .modalhead {
+    padding: 18px 24px 22px !important;
+}
+
+.overlay .modalhead h2 {
+    font-size: 21px !important;
+    margin: 5px 0 !important;
+}
+
+.overlay .modalhead p {
+    font-size: 12px !important;
+}
+
+/* Contenido */
+.overlay .modalbody {
+    padding: 18px 24px 10px !important;
+}
+
+.overlay .modalperson {
+    padding: 8px 0 14px !important;
+    margin-bottom: 16px !important;
+}
+
+/* Formularios */
+.overlay .formgrid {
+    gap: 12px !important;
+}
+
+.overlay .field input,
+.overlay .field select {
+    height: 38px !important;
+    font-size: 13px !important;
+}
+
+/* Parte inferior y botones */
+.overlay .modalfoot {
+    padding: 14px 24px !important;
+    margin-top: 12px !important;
+}
+
+.overlay .modalfoot .btn {
+    padding: 9px 14px !important;
+    font-size: 12px !important;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+    .overlay .modal {
+        width: 95vw !important;
+        max-height: 90vh !important;
+    }
+
+    .overlay .formgrid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+</style>
+</head><body>
+<header class="top"><div class="topin"><div class="brand">Manzanita Store</div><a class="btn" href="{{ url_for('dashboard') }}">Regresar al menú</a></div></header>
+<main class="wrap"><div class="head"><div><h1>Gestión de usuarios</h1></div><div class="actions"><div class="pop"><button class="btn" type="button" data-toggle="stats">Estadísticas</button><div class="dropdown" id="stats" hidden><strong>Resumen de cuentas</strong><div class="stat"><span>Total de usuarios</span><b id="stTotal">0</b></div><div class="stat"><span>Activos</span><b id="stActive">0</b></div><div class="stat"><span>Inactivos</span><b id="stInactive">0</b></div><div class="stat"><span>Sin rol</span><b id="stPending">0</b></div></div></div><a class="btn" href="{{ url_for('permisos') }}">Roles y permisos</a><a class="btn primary" href="{{ url_for('nuevo_usuario') }}">Nuevo usuario</a></div></div>
+{% with mensajes = get_flashed_messages(with_categories=true) %}{% for categoria, mensaje in mensajes %}<div class="notice {{ 'error' if categoria == 'error' else '' }}">{{ mensaje }}</div>{% endfor %}{% endwith %}
+<div class="toolbar"><span class="count" id="count">{{ usuarios|length }} registros</span><input class="search" id="search" type="search" placeholder="Buscar por nombre o usuario..."><div class="pop"><button class="btn" type="button" data-toggle="filters">Filtrar</button><div class="dropdown" id="filters" hidden><strong>Filtrar usuarios</strong><label for="roleFilter">Rol</label><select id="roleFilter"><option value="">Todos los roles</option><option>Administrador</option><option>Técnico</option><option>Vendedor</option><option>Cliente</option><option>Sin asignar</option></select><label for="statusFilter">Estado</label><select id="statusFilter"><option value="">Todos los estados</option><option>Activo</option><option>Inactivo</option></select><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:15px"><button class="btn small" id="clearFilters" type="button">Limpiar</button><button class="btn primary small" id="applyFilters" type="button">Aplicar</button></div></div></div></div>
+<div class="cards" id="cards">{% for u in usuarios %}{% set r=u.rol or 'Sin asignar' %}{% set active=u.activo|default(true) %}<article class="card usercard" data-search="{{ (u.nombre ~ ' ' ~ u.apellidos ~ ' ' ~ u.usuario ~ ' ' ~ r)|lower }}" data-role="{{ r }}" data-status="{{ 'Activo' if active else 'Inactivo' }}"><div class="person"><div class="avatar">{{ (u.nombre or 'U')[:1]|upper }}{{ (u.apellidos or '')[:1]|upper }}</div><div class="ptext"><div class="pname">{{ u.nombre }} {{ u.apellidos }}</div><div class="user">@{{ u.usuario }}</div></div></div><div class="meta"><span class="role">{{ r }}</span><span class="status {{ '' if active else 'off' }}">{{ 'Activo' if active else 'Inactivo' }}</span></div><div class="foot"><button class="btn small edit" type="button" data-url="{{ url_for('editar_usuario',id=u.id) }}" data-nombre="{{ u.nombre|e }}" data-apellidos="{{ u.apellidos|e }}" data-usuario="{{ u.usuario|e }}" data-correo="{{ u.correo|e }}" data-rol="{{ r|e }}" data-activo="{{ 'true' if active else 'false' }}" data-propia="{{ 'true' if u.usuario == usuario_actual else 'false' }}">Editar</button></div></article>{% endfor %}</div><div class="empty" id="empty" hidden>No se encontraron usuarios.</div></main>
+<div class="overlay" id="overlay" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><button type="button" class="closex" id="closeModal" aria-label="Cerrar">×</button><div style="font-size:12px;font-weight:bold;letter-spacing:1px;color:#a6dbb5">MANZANITA STORE / ADMINISTRACIÓN</div><h2 id="modalTitle">Editar usuario</h2><p>Actualiza los datos de la cuenta registrada.</p></div><form id="editForm" method="post"><div class="modalbody"><div class="modalperson"><strong id="displayName"></strong><div class="hint" id="displayUser"></div></div><div class="formgrid"><div class="field"><label for="fNombre">Nombre(s)</label><input id="fNombre" name="nombre" required maxlength="120"></div><div class="field"><label for="fApellidos">Apellidos</label><input id="fApellidos" name="apellidos" required maxlength="120"></div><div class="field"><label for="fUsuario">Nombre de usuario</label><input id="fUsuario" name="usuario" required maxlength="80"></div><div class="field"><label for="fCorreo">Correo electrónico</label><input id="fCorreo" name="correo" type="email" required maxlength="180"></div><div class="field"><label for="fRol">Rol del usuario</label><select id="fRol" name="rol"><option>Administrador</option><option>Técnico</option><option>Vendedor</option><option>Cliente</option><option>Sin asignar</option></select></div><div class="field"><label for="fActivo">Estado de la cuenta</label><select id="fActivo" name="activo"><option value="true">Activo</option><option value="false">Inactivo</option></select></div><div class="field full"><label for="fPassword">Nueva contraseña (opcional)</label><input id="fPassword" type="password" name="password" minlength="8" autocomplete="new-password" placeholder="Dejar en blanco para conservar la contraseña"><div class="hint">La contraseña actual no se modifica si dejas este campo vacío.</div></div></div></div><div class="modalfoot"><span>Los cambios se guardarán en la cuenta existente.</span><div class="right"><button type="button" class="btn" id="cancelModal">Cancelar</button><button type="submit" class="btn primary">Guardar cambios</button></div></div></form></section></div>
+<script>
+(()=>{const cards=[...document.querySelectorAll('.usercard')],search=document.getElementById('search'),rf=document.getElementById('roleFilter'),sf=document.getElementById('statusFilter'),count=document.getElementById('count'),empty=document.getElementById('empty');let role='',status='';document.getElementById('stTotal').textContent=cards.length;document.getElementById('stActive').textContent=cards.filter(c=>c.dataset.status==='Activo').length;document.getElementById('stInactive').textContent=cards.filter(c=>c.dataset.status==='Inactivo').length;document.getElementById('stPending').textContent=cards.filter(c=>c.dataset.role==='Sin asignar').length;function update(){let n=0;const q=search.value.trim().toLocaleLowerCase('es');cards.forEach(c=>{const yes=c.dataset.search.includes(q)&&(!role||c.dataset.role===role)&&(!status||c.dataset.status===status);c.hidden=!yes;if(yes)n++});count.textContent=n+' de '+cards.length+' registros';empty.hidden=n!==0}search.addEventListener('input',update);const dropdowns=[...document.querySelectorAll('.dropdown')];function closeDropdowns(){dropdowns.forEach(d=>d.hidden=true)}document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const d=document.getElementById(b.dataset.toggle),show=d.hidden;closeDropdowns();d.hidden=!show}));document.getElementById('applyFilters').onclick=()=>{role=rf.value;status=sf.value;update();closeDropdowns()};document.getElementById('clearFilters').onclick=()=>{rf.value='';sf.value='';role='';status='';update();closeDropdowns()};document.addEventListener('click',e=>{if(!e.target.closest('.pop'))closeDropdowns()});const overlay=document.getElementById('overlay'),form=document.getElementById('editForm');let last=null;function close(){overlay.hidden=true;document.body.classList.remove('lock');if(last)last.focus()}document.querySelectorAll('.edit').forEach(b=>b.addEventListener('click',()=>{last=b;form.action=b.dataset.url;form.reset();const d=b.dataset;document.getElementById('fNombre').value=d.nombre;document.getElementById('fApellidos').value=d.apellidos;document.getElementById('fUsuario').value=d.usuario;document.getElementById('fCorreo').value=d.correo;document.getElementById('fRol').value=d.rol;document.getElementById('fActivo').value=d.activo;document.getElementById('fRol').disabled=d.propia==='true';document.getElementById('fActivo').disabled=d.propia==='true';document.getElementById('displayName').textContent=d.nombre+' '+d.apellidos;document.getElementById('displayUser').textContent='@'+d.usuario;overlay.hidden=false;document.body.classList.add('lock');document.getElementById('fNombre').focus()}));document.getElementById('closeModal').onclick=close;document.getElementById('cancelModal').onclick=close;overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDropdowns();if(!overlay.hidden)close()}});update()})();
+</script></body></html>
 
-<body data-pagina="usuarios">
-
-    <!-- ENCABEZADO -->
-
-    <header class="topbar">
-        <div class="topinner">
-            <div class="brand">
-                🍏 Manzanita Store
-                <small>Gestión de usuarios</small>
-            </div>
-
-            <a href="{{ url_for('dashboard') }}" class="btn">
-                ← Regresar al menú
-            </a>
-        </div>
-    </header>
-
-    <!-- CONTENIDO PRINCIPAL -->
-
-    <main class="container">
-
-        <div class="heading">
-            <div>
-                <div class="eyebrow">ADMINISTRACIÓN / USUARIOS</div>
-                <h1>Gestión de Usuarios</h1>
-                <p class="muted">
-                    Administración de cuentas, personal y roles del sistema.
-                </p>
-            </div>
-
-            <div class="actions">
-                <a href="{{ url_for('permisos') }}" class="btn">
-                    Roles y permisos
-                </a>
-
-                <a href="{{ url_for('nuevo_usuario') }}" class="btn primary">
-                    + Nuevo usuario
-                </a>
-            </div>
-        </div>
-
-        <!-- MENSAJES -->
-
-        {% with mensajes = get_flashed_messages(with_categories=true) %}
-            {% if mensajes %}
-                <section class="card" style="margin-bottom:20px;">
-                    {% for categoria, mensaje in mensajes %}
-                        <div class="pill {% if categoria != 'success' %}off{% endif %}"
-                             style="display:block; margin-bottom:8px;">
-                            {{ mensaje }}
-                        </div>
-                    {% endfor %}
-                </section>
-            {% endif %}
-        {% endwith %}
-
-        <!-- ESTADÍSTICAS -->
-
-        <section class="stats">
-
-            <div class="card stat">
-                <div class="muted">Total de usuarios</div>
-                <div class="value">
-                    {{ usuarios|length }}
-                </div>
-            </div>
-
-            <div class="card stat">
-                <div class="muted">Administradores</div>
-                <div class="value green">
-                    {{ usuarios|selectattr('rol', 'equalto', 'Administrador')|list|length }}
-                </div>
-            </div>
-
-            <div class="card stat">
-                <div class="muted">Vendedores</div>
-                <div class="value">
-                    {{ usuarios|selectattr('rol', 'equalto', 'Vendedor')|list|length }}
-                </div>
-            </div>
-
-            <div class="card stat">
-                <div class="muted">Técnicos</div>
-                <div class="value">
-                    {{ usuarios|selectattr('rol', 'equalto', 'Técnico')|list|length }}
-                </div>
-            </div>
-
-        </section>
-
-        <!-- TABLA DE USUARIOS -->
-
-        <section class="card">
-
-            <div class="heading">
-                <div>
-                    <h2>Personal registrado</h2>
-                    <p class="muted">
-                        Consulta las cuentas y administra los permisos de acceso.
-                    </p>
-                </div>
-            </div>
-
-            {% if usuarios %}
-
-                <div class="table-wrap">
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Nombre</th>
-                                <th>Usuario</th>
-                                <th>Rol actual</th>
-                                <th>Asignar rol</th>
-                                <th>Acciones</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            {% for usuario in usuarios %}
-
-                                <tr>
-
-                                    <!-- ID -->
-
-                                    <td>
-                                        #{{ usuario.id }}
-                                    </td>
-
-                                    <!-- NOMBRE -->
-
-                                    <td>
-                                        <strong>
-                                            {{ usuario.nombre }} {{ usuario.apellidos }}
-                                        </strong>
-                                    </td>
-
-                                    <!-- USUARIO -->
-
-                                    <td>
-                                        {{ usuario.usuario }}
-                                    </td>
-
-                                    <!-- ROL ACTUAL -->
-
-                                    <td>
-
-                                        {% if usuario.rol == "Administrador" %}
-
-                                            <span class="pill">
-                                                Administrador
-                                            </span>
-
-                                        {% elif usuario.rol == "Vendedor" %}
-
-                                            <span class="pill">
-                                                Vendedor
-                                            </span>
-
-                                        {% elif usuario.rol == "Técnico" %}
-
-                                            <span class="pill">
-                                                Técnico
-                                            </span>
-
-                                        {% else %}
-
-                                            <span class="pill off">
-                                                Sin asignar
-                                            </span>
-
-                                        {% endif %}
-
-                                    </td>
-
-                                    <!-- ASIGNAR ROL -->
-
-                                    <td>
-
-                                        {% if usuario.usuario != usuario_actual %}
-
-                                            <form
-                                                action="{{ url_for('actualizar_rol_usuario', id=usuario.id) }}"
-                                                method="POST"
-                                                class="actions"
-                                            >
-
-                                                <select
-                                                    name="rol"
-                                                    required
-                                                    class="field"
-                                                >
-
-                                                    <option
-                                                        value=""
-                                                        disabled
-                                                        {% if usuario.rol not in ["Administrador", "Vendedor", "Técnico"] %}
-                                                            selected
-                                                        {% endif %}
-                                                    >
-                                                        Seleccionar rol
-                                                    </option>
-
-                                                    <option
-                                                        value="Administrador"
-                                                        {% if usuario.rol == "Administrador" %}selected{% endif %}
-                                                    >
-                                                        Administrador
-                                                    </option>
-
-                                                    <option
-                                                        value="Vendedor"
-                                                        {% if usuario.rol == "Vendedor" %}selected{% endif %}
-                                                    >
-                                                        Vendedor
-                                                    </option>
-
-                                                    <option
-                                                        value="Técnico"
-                                                        {% if usuario.rol == "Técnico" %}selected{% endif %}
-                                                    >
-                                                        Técnico
-                                                    </option>
-
-                                                </select>
-
-                                                <button
-                                                    type="submit"
-                                                    class="btn primary"
-                                                >
-                                                    Guardar
-                                                </button>
-
-                                            </form>
-
-                                        {% else %}
-
-                                            <span class="muted">
-                                                Cuenta actual
-                                            </span>
-
-                                        {% endif %}
-
-                                    </td>
-
-                                    <!-- ACCIONES -->
-
-                                    <td>
-
-                                        <a
-                                            href="{{ url_for('editar_usuario', id=usuario.id) }}"
-                                            class="btn small"
-                                        >
-                                            Editar
-                                        </a>
-
-                                    </td>
-
-                                </tr>
-
-                            {% endfor %}
-
-                        </tbody>
-                    </table>
-
-                </div>
-
-            {% else %}
-
-                <div class="empty">
-
-                    <div class="emoji">👤</div>
-
-                    <h2>No hay usuarios registrados</h2>
-
-                    <p class="muted">
-                        Comienza registrando al personal del sistema.
-                    </p>
-
-                    <a
-                        href="{{ url_for('nuevo_usuario') }}"
-                        class="btn primary"
-                    >
-                        + Registrar usuario
-                    </a>
-
-                </div>
-
-            {% endif %}
-
-            <div class="foot">
-                Total de usuarios:
-                <strong>{{ usuarios|length }}</strong>
-            </div>
-
-        </section>
-
-        <!-- INFORMACIÓN DE ROLES -->
-
-        <section class="card" style="margin-top:20px;">
-
-            <h2>Roles del sistema</h2>
-
-            <div class="stats" style="margin-top:15px;">
-
-                <div>
-                    <span class="pill">Administrador</span>
-
-                    <p class="muted">
-                        Administra las cuentas, asigna permisos y supervisa
-                        el funcionamiento general del sistema.
-                    </p>
-                </div>
-
-                <div>
-                    <span class="pill">Vendedor</span>
-
-                    <p class="muted">
-                        Registra ventas y consulta información de clientes
-                        e inventario.
-                    </p>
-                </div>
-
-                <div>
-                    <span class="pill">Técnico</span>
-
-                    <p class="muted">
-                        Gestiona las reparaciones y atiende los tickets
-                        de soporte.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- PIE DE PÁGINA -->
-
-    <footer class="foot" style="text-align:center; padding:25px;">
-        Manzanita Store · 2026
-    </footer>
-
-</body>
-</html>
